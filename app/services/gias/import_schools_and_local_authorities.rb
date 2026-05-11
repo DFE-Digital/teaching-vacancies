@@ -119,13 +119,13 @@ class Gias::ImportSchoolsAndLocalAuthorities
       )
     end
 
-    def group_data(row)
-      {
-        local_authority_code: row["LA (code)"],
-        name: row["LA (name)"],
-        group_type: "local_authority",
-      }
-    end
+  def group_data(row)
+    {
+      local_authority_code: row["LA (code)"],
+      name: row["LA (name)"],
+      group_type: "local_authority",
+    }
+  end
 
     def school_data(row)
       SCHOOL_MAPPINGS.to_h { |key, row_key|
@@ -141,8 +141,7 @@ class Gias::ImportSchoolsAndLocalAuthorities
                   raw_value
                 end
         [key, value]
-      }.merge(gias_data: row.to_h)
-                     .merge(school_location_data(row))
+      }.merge(school_location_data(row))
                      .transform_values(&:presence)
     end
 

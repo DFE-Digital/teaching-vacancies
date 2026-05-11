@@ -200,7 +200,6 @@
     - last_sign_in_ip_plaintext
     - current_sign_in_ip_plaintext
   :organisations:
-    - gias_data_hash
     - religious_character
     - slug
     - searchable_content

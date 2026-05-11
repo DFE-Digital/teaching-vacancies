@@ -8,12 +8,8 @@ FactoryBot.define do
 
     # make default inside the U.K.
     geopoint { "POINT(-1 51.5)" }
-    gias_data do
-      {
-        NumberOfPupils: Faker::Number.number(digits: 3),
-        SchoolCapacity: Faker::Number.number(digits: 4),
-      }
-    end
+    number_of_pupils { Faker::Number.number(digits: 3) }
+    school_capacity { Faker::Number.number(digits: 4) }
     religious_character { "None" }
     detailed_school_type { "Voluntary aided school" }
     minimum_age { 11 }

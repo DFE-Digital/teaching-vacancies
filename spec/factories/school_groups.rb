@@ -9,19 +9,6 @@ FactoryBot.define do
     description { Faker::Lorem.paragraph(sentence_count: 1) }
     email { Faker::Internet.email(domain: "contoso.com") }
     establishment_status { "Open" }
-    gias_data do
-      {
-        "Group UID": uid,
-        "Group Name": name,
-        "Group Type": "Trust type",
-        "Group Postcode": postcode,
-        "Group Type (code)": "06",
-        "Group Locality": address,
-        "Group Town": town,
-        "Group County": county,
-        "Group Status": "Open",
-      }
-    end
     group_type { "Multi-academy trust" }
     name { "#{Faker::Company.name.delete("'")} Trust" }
     postcode { Faker::Address.postcode }

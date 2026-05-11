@@ -52,7 +52,7 @@ class Organisation < ApplicationRecord
   scope :schools, -> { where(type: "School") }
   scope :school_groups, -> { where(type: "SchoolGroup") }
   scope :trusts, -> { school_groups.where.not(uid: nil) }
-  scope :trusts_not_closed, -> { trusts.where.not("gias_data ->> 'Group Status' IN (?)", CLOSED_ESTABLISHMENT_STATUSES) }
+  scope :trusts_not_closed, -> { trusts.where.not(establishment_status: CLOSED_ESTABLISHMENT_STATUSES) }
   scope :local_authorities, -> { school_groups.where.not(local_authority_code: nil) }
   scope :in_vacancy_ids, ->(ids) { joins(:organisation_vacancies).where(organisation_vacancies: { vacancy_id: ids }).distinct }
 
@@ -108,6 +108,8 @@ class Organisation < ApplicationRecord
 
   self.ignored_columns += %i[locality address3]
 
+  self.ignored_columns += %i[gias_data gias_data_hash]
+
   def live_group_vacancies
     Vacancy.none
   end
@@ -161,13 +163,6 @@ class Organisation < ApplicationRecord
 
   def trust_or_la?
     trust? || local_authority?
-  end
-
-  def refresh_gias_data_hash
-    computed_hash = gias_data.presence && Digest::SHA256.hexdigest(gias_data.to_s)
-    return if gias_data_hash == computed_hash
-
-    update(gias_data_hash: computed_hash)
   end
 
   def has_ofsted_report?
