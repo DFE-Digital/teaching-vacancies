@@ -1,6 +1,6 @@
 require "rails_helper"
 
-RSpec.describe "Jobseekers can create a job alert from a search", :stub_google_maps do
+RSpec.describe "Jobseekers can create a job alert from a search", :stub_ordnance_survey do
   let(:location) { "London" }
   let!(:location_polygon) { create(:location_polygon, name: "london") }
 
