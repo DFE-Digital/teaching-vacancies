@@ -2,9 +2,7 @@ require "rails_helper"
 
 RSpec.describe VacancyFormPageHeadingComponent, type: :component do
   let(:organisation) { create(:school, name: "Teaching Vacancies Academy") }
-  let(:back_path) { "/" }
   let(:current_step) { :job_location }
-  let(:fieldset) { false }
   let(:progress_percentage) { 25 }
 
   let(:vacancy_step_process) do
@@ -14,7 +12,7 @@ RSpec.describe VacancyFormPageHeadingComponent, type: :component do
                                                                progress_percentage: progress_percentage)
   end
 
-  subject { described_class.new(vacancy, vacancy_step_process, back_path: back_path, fieldset: fieldset) }
+  subject { described_class.new(vacancy, vacancy_step_process) }
 
   before do
     allow(subject).to receive(:current_organisation).and_return(organisation)
@@ -31,14 +29,6 @@ RSpec.describe VacancyFormPageHeadingComponent, type: :component do
 
     it "shows a progress bar hidden from assistive technology" do
       expect(page).to have_css(".vacancy-progress-bar[aria-hidden='true'] .vacancy-progress-bar__fill[style='width: 25%']")
-    end
-
-    context "when rendered as a fieldset legend" do
-      let(:fieldset) { true }
-
-      it "shows the progress bar" do
-        expect(page).to have_css(".vacancy-progress-bar__fill[style='width: 25%']")
-      end
     end
 
     context "when the current step is not part of the listing" do
@@ -59,14 +49,6 @@ RSpec.describe VacancyFormPageHeadingComponent, type: :component do
 
     it "does not show a progress bar" do
       expect(page).to have_no_css(".vacancy-progress-bar")
-    end
-
-    context "when rendered as a fieldset legend" do
-      let(:fieldset) { true }
-
-      it "does not show a progress bar" do
-        expect(page).to have_no_css(".vacancy-progress-bar")
-      end
     end
 
     it "shows the step heading" do

@@ -2,14 +2,16 @@ require "rails_helper"
 
 RSpec.describe "Creating a vacancy" do
   let(:publisher) { create(:publisher, organisations: [school_group]) }
-  let!(:publisher_preference) { create(:publisher_preference, publisher: publisher, organisation: school_group, schools: [school1, school2]) }
-  let(:school_group) { create(:local_authority, schools: [school1, school2]) }
-  let(:school1) { create(:school, phase: :not_applicable, name: "First school") }
-  let(:school2) { create(:school, phase: :not_applicable, name: "Second school") }
+  let!(:publisher_preference) do
+    create(:publisher_preference, publisher: publisher,
+                                  organisation: school_group, schools: schools)
+  end
+  let(:school_group) { create(:local_authority, schools: schools) }
+  let(:schools) { create_list(:school, 10, phase: :not_applicable) }
   let(:vacancy) do
     build(:vacancy, :apply_via_website, :secondary, :fixed_term, :ect_suitable, job_roles: ["teacher"],
                                                                                 working_patterns: %w[full_time part_time], hourly_rate: nil,
-                                                                                organisations: [school1, school2],
+                                                                                organisations: schools.take(2),
                                                                                 contact_email: publisher.email,
                                                                                 publisher: publisher)
   end
