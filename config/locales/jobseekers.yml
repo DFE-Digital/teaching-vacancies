@@ -36,7 +36,6 @@ en:
       help:
         close_account: Close account
         close_account_explanation: If you do not want to use your Teaching Vacancies account any more you can close your account.
-        delete_account: Delete your account
         page_title: Help with your account
         change_details_link_text: Change your sign in details in your GOV.UK One Login.
         data_to_change_in_govuk_one_login:
