@@ -28,7 +28,7 @@ RSpec.describe "Jobseekers can close and reactivate their account" do
     find("a.govuk-button[href='/jobseekers/sign-in']").click
     sign_in_jobseeker_govuk_one_login(jobseeker)
 
-    expect(current_path).to eq(jobseekers_job_applications_path)
+    expect(current_path).to eq(jobseekers_account_path)
   end
   # rubocop:enable Capybara/SpecificActions
 end

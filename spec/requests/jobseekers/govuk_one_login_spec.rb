@@ -166,10 +166,10 @@ RSpec.describe "Govuk One Login authentication response" do
         context "with no explicitly allowed url location to redirect to in devise session" do
           let(:devise_stored_location) { jobseeker_root_path }
 
-          it "redirects the jobseeker to their applications page" do
+          it "redirects the jobseeker to their account page" do
             get auth_govuk_one_login_callback_path
 
-            expect(response).to redirect_to(jobseekers_job_applications_path)
+            expect(response).to redirect_to(jobseekers_account_path)
           end
         end
       end
@@ -194,10 +194,10 @@ RSpec.describe "Govuk One Login authentication response" do
         context "with no explicitly allowed url location to redirect to in devise session" do
           let(:devise_stored_location) { jobseeker_root_path }
 
-          it "redirects the jobseeker to their applications page" do
+          it "redirects the jobseeker to their account page" do
             get auth_govuk_one_login_callback_path
 
-            expect(response).to redirect_to(jobseekers_job_applications_path)
+            expect(response).to redirect_to(jobseekers_account_path)
           end
         end
       end
@@ -214,10 +214,10 @@ RSpec.describe "Govuk One Login authentication response" do
             expect(:jobseeker_changed_govuk_one_login_email).to have_been_enqueued_as_analytics_events # Rubocop:disable RSpec/ExpectActual
           end
 
-          it "redirects the jobseeker to their applications page" do
+          it "redirects the jobseeker to their account page" do
             get auth_govuk_one_login_callback_path
 
-            expect(response).to redirect_to(jobseekers_job_applications_path)
+            expect(response).to redirect_to(jobseekers_account_path)
           end
         end
 
@@ -242,10 +242,10 @@ RSpec.describe "Govuk One Login authentication response" do
               expect { get auth_govuk_one_login_callback_path }.not_to change(Jobseeker, :count)
             end
 
-            it "redirects the jobseeker to their applications page" do
+            it "redirects the jobseeker to their account page" do
               get auth_govuk_one_login_callback_path
 
-              expect(response).to redirect_to(jobseekers_job_applications_path)
+              expect(response).to redirect_to(jobseekers_account_path)
             end
           end
 
@@ -265,10 +265,10 @@ RSpec.describe "Govuk One Login authentication response" do
               expect { legacy_jobseeker.reload }.to raise_error(ActiveRecord::RecordNotFound)
             end
 
-            it "redirects the jobseeker to their applications page" do
+            it "redirects the jobseeker to their account page" do
               get auth_govuk_one_login_callback_path
 
-              expect(response).to redirect_to(jobseekers_job_applications_path)
+              expect(response).to redirect_to(jobseekers_account_path)
             end
           end
         end
