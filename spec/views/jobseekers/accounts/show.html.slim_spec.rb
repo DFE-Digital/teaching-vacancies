@@ -22,7 +22,8 @@ RSpec.describe "jobseekers/accounts/show" do
     let(:unread_notifications_count) { 3 }
 
     it "shows the unread count next to the notifications link" do
-      expect(rendered).to have_link("Notifications (3 unread)", href: jobseekers_notifications_path, exact_text: true)
+      link_text = strip_tags(I18n.t("jobseekers.accounts.show.notifications.link_with_unread_html", count: unread_notifications_count))
+      expect(rendered).to have_link(link_text, href: jobseekers_notifications_path, exact_text: true)
     end
   end
 
