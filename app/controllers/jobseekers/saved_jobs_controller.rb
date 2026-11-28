@@ -2,9 +2,7 @@ class Jobseekers::SavedJobsController < Jobseekers::BaseController
   helper_method :sort
   before_action :set_saved_jobs, only: %i[index]
 
-  def index
-    redirect_to jobseekers_account_path if session.delete(:after_sign_in)
-  end
+  def index; end
 
   # This action is not 'create' because we need to redirect here when an unauthenticated jobseeker attempts to save a job
   def new

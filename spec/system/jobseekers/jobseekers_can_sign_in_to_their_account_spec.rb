@@ -10,6 +10,12 @@ RSpec.describe "Jobseekers can sign in to their account" do
       expect(page).to have_css("h1", text: I18n.t("jobseekers.accounts.show.page_title"))
       expect(page).to have_link(text: I18n.t("nav.sign_out"))
     end
+
+    scenario "can go to their saved jobs from their account page" do
+      sign_in_jobseeker_govuk_one_login(jobseeker, navigate: true)
+      click_link I18n.t("jobseekers.accounts.show.saved_jobs.link")
+      expect(page).to have_current_path(jobseekers_saved_jobs_path)
+    end
   end
 
   context "when signing in a user that has a closed account" do
