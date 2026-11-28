@@ -15,9 +15,10 @@ p.govuk-body = t(".lead_in")
 
 ul.govuk-list
   - sections.each do |key, path|
+    - slug = key.to_s.dasherize
     li class="govuk-section-break govuk-section-break--visible govuk-!-padding-top-3 govuk-!-padding-bottom-3"
       .account-section
-        span class="icon icon--account-#{key.to_s.dasherize} account-section__icon account-section__icon--#{key}"
+        span class="icon icon--account-#{slug} account-section__icon account-section__icon--#{slug}"
         div
           h2.govuk-body class="govuk-!-margin-bottom-1" = govuk_link_to link_text_overrides[key] || t(".#{key}.link"), path
           p.govuk-body class="govuk-!-margin-bottom-0" = t(".#{key}.description")
