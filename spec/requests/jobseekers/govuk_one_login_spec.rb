@@ -42,6 +42,16 @@ RSpec.describe "Govuk One Login authentication response" do
         end
       end
 
+      context "with a job application page from an email link to redirect to in devise session" do
+        let(:devise_stored_location) { jobseekers_job_application_path(SecureRandom.uuid) }
+
+        it "redirects the jobseeker to the job application page" do
+          get auth_govuk_one_login_callback_path
+
+          expect(response).to redirect_to(devise_stored_location)
+        end
+      end
+
       context "with a saving/unsaving job action to redirect to in devise session" do
         let(:vacancy) { create(:vacancy) }
         let(:devise_stored_location) { new_jobseekers_saved_job_path(vacancy) }

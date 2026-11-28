@@ -95,6 +95,7 @@ class Jobseekers::GovukOneLoginCallbacksController < Devise::OmniauthCallbacksCo
       stored_location.include?("/jobseekers/subscriptions") || # Signed-in from a job alert email link.
       stored_location.include?("/self_disclosure/#{Wicked::FIRST_STEP}") || # Signed-in from self-disclosure email link.
       stored_location.include?("/jobseekers/account/email_preferences/edit") || # Signed-in from a peak times email.
+      stored_location.include?("/jobseekers/job_applications") || # Signed-in from a job application email link.
       stored_location.include?("/apply") # Signed-in from an apply link on vacancy with uploaded form.
   end
 
