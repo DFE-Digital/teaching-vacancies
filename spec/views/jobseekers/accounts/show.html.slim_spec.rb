@@ -28,7 +28,7 @@ RSpec.describe "jobseekers/accounts/show" do
   end
 
   it "shows an icon for each section" do
-    %w[work bookmark notifications chat person help].each do |icon|
+    %w[applications saved-jobs job-alerts notifications profile help].each do |icon|
       expect(rendered).to have_css("span.icon.icon--account-#{icon}")
     end
   end
