@@ -81,15 +81,16 @@ en:
       index:
         heading: Service data
         jobseeker_profiles_link: Jobseeker profiles
-        fe_colleges_without_publishers_link: FE colleges without active publishers
+        fe_colleges_without_publishers_link: FE colleges with no accepted publisher terms and no vacancies
         title: Service data
       fe_colleges_without_publishers:
         index:
-          title: FE colleges without a publisher who has accepted the terms and conditions
+          title: FE colleges with no accepted publisher terms and no vacancies
+          description: Colleges updated in the last week with no publisher who has accepted the current terms and conditions and no vacancy records. Vacancy records include drafts and scheduled, live, expired or imported adverts, as well as retained records of deleted adverts.
           count:
-            one: "%{count} FE college with no publisher who has accepted the terms and conditions"
-            other: "%{count} FE colleges with no publisher who has accepted the terms and conditions"
-          no_results: All FE colleges have a publisher who has accepted the terms and conditions.
+            one: "%{count} FE college with no accepted publisher terms and no vacancies"
+            other: "%{count} FE colleges with no accepted publisher terms and no vacancies"
+          no_results: No FE colleges updated in the last week have both no accepted publisher terms and no vacancy records.
       jobseeker_profiles:
         index:
           title: Service Jobseeker Profiles

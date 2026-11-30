@@ -1,8 +1,8 @@
 require "rails_helper"
 
-RSpec.describe "Accessing the service data FE colleges without publishers who have accepted the terms and conditions" do
+RSpec.describe "Accessing the service data FE colleges with no accepted publisher terms and no vacancies" do
   context "when signed in as a support user" do
-    let(:support_user) { create(:support_user, email: "test@example.com") }
+    let(:support_user) { create(:support_user, email: "test@contoso.com") }
     let!(:college_without_publishers) { create(:college, name: "College Without Publishers") }
     let!(:college_with_accepted_publisher) { create(:college, name: "College With Accepted Publisher") }
     let!(:college_with_unaccepted_publisher) { create(:college, name: "College With Unaccepted Publisher") }
@@ -12,6 +12,7 @@ RSpec.describe "Accessing the service data FE colleges without publishers who ha
       create(:college, :discarded, name: "Discarded College")
       create(:school, name: "A School")
       create(:publisher, accepted_terms_at: Time.current, organisations: [college_with_accepted_publisher])
+      create(:publisher, accepted_terms_at: nil, organisations: [college_with_accepted_publisher])
       create(:publisher, accepted_terms_at: nil, organisations: [college_with_unaccepted_publisher])
       # update_column bypasses the ActionText `touch: true` callback that would otherwise reset this to now.
       old_college.update_column(:updated_at, 2.weeks.ago)
@@ -20,7 +21,7 @@ RSpec.describe "Accessing the service data FE colleges without publishers who ha
 
     after { sign_out(support_user) }
 
-    it "lists FE colleges updated in the last week with no publisher who has accepted the terms and conditions" do
+    it "lists eligible FE colleges with neither accepted publisher terms nor vacancies in alphabetical order" do
       get support_users_service_data_fe_colleges_without_publishers_path
 
       expect(response).to have_http_status(:success)
@@ -31,11 +32,84 @@ RSpec.describe "Accessing the service data FE colleges without publishers who ha
       expect(response.body).not_to include("Discarded College")
       expect(response.body).not_to include("Old College")
       expect(response.body).not_to include("A School")
+      expect(response.body).to match(/College With Unaccepted Publisher.*College Without Publishers/m)
     end
 
-    context "when every FE college has a publisher who has accepted the terms and conditions" do
+    it "explains the selection criteria and shows the count" do
+      get support_users_service_data_fe_colleges_without_publishers_path
+
+      expect(response.body).to include(I18n.t("support_users.service_data.fe_colleges_without_publishers.index.title"))
+      expect(response.body).to include(I18n.t("support_users.service_data.fe_colleges_without_publishers.index.description"))
+      expect(response.body).to include(I18n.t("support_users.service_data.fe_colleges_without_publishers.index.count", count: 2))
+    end
+
+    [
+      ["draft", :draft_vacancy, [], {}],
+      ["scheduled", :vacancy, [:future_publish], {}],
+      ["live", :vacancy, [:live], {}],
+      ["expired", :vacancy, [:expired], {}],
+      ["soft-deleted", :vacancy, [], { discarded_at: Time.current }],
+      ["ATS API", :external_vacancy, [], { external_source: nil }],
+      ["external feed", :external_vacancy, [], { publisher_ats_api_client: nil }],
+    ].each do |description, factory, traits, attributes|
+      context "when a college has a #{description} vacancy but no accepted publisher terms" do
+        before do
+          create(factory, *traits, **attributes,
+                 publisher: college_with_unaccepted_publisher.publishers.first,
+                 organisations: [college_with_unaccepted_publisher])
+        end
+
+        it "excludes the college with the vacancy" do
+          get support_users_service_data_fe_colleges_without_publishers_path
+
+          expect(response.body).not_to include(college_with_unaccepted_publisher.name)
+          expect(response.body).to include(college_without_publishers.name)
+        end
+      end
+    end
+
+    it "does not attribute a publisher's vacancy to their other colleges" do
+      create(:draft_vacancy, publisher: college_with_unaccepted_publisher.publishers.first,
+                             organisations: [college_with_accepted_publisher])
+
+      get support_users_service_data_fe_colleges_without_publishers_path
+
+      expect(response.body).to include(college_with_unaccepted_publisher.name)
+    end
+
+    it "keeps colleges with vacancies excluded after a terms reset but lists those with no vacancies" do
+      publisher = college_with_unaccepted_publisher.publishers.first
+      publisher.update!(accepted_terms_at: Time.current)
+      create(:vacancy, publisher: publisher,
+                       organisations: [college_with_unaccepted_publisher])
+      get support_users_service_data_fe_colleges_without_publishers_path
+
+      expect(response.body).not_to include(college_with_accepted_publisher.name, college_with_unaccepted_publisher.name)
+
+      Publisher.update_all(accepted_terms_at: nil)
+      get support_users_service_data_fe_colleges_without_publishers_path
+
+      expect(response.body).to include(college_with_accepted_publisher.name)
+      expect(response.body).not_to include(college_with_unaccepted_publisher.name)
+    end
+
+    it "lists a college again when its only vacancy is a permanently deleted draft" do
+      vacancy = create(:draft_vacancy, publisher: college_with_unaccepted_publisher.publishers.first,
+                                       organisations: [college_with_unaccepted_publisher])
+      get support_users_service_data_fe_colleges_without_publishers_path
+
+      expect(response.body).not_to include(college_with_unaccepted_publisher.name)
+
+      vacancy.trash!
+      get support_users_service_data_fe_colleges_without_publishers_path
+
+      expect(response.body).to include(college_with_unaccepted_publisher.name)
+    end
+
+    context "when every eligible FE college has accepted publisher terms or vacancies" do
       before do
-        create(:publisher, accepted_terms_at: Time.current, organisations: [college_without_publishers, college_with_unaccepted_publisher])
+        create(:vacancy, publisher: college_with_unaccepted_publisher.publishers.first,
+                         organisations: [college_without_publishers, college_with_unaccepted_publisher])
       end
 
       it "shows an empty state" do
