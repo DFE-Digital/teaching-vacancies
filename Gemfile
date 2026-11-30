@@ -174,7 +174,7 @@ group :development, :test do
   gem "axe-core-rspec"
   gem "brakeman"
   gem "byebug", platforms: %i[mri windows]
-  gem "database_consistency", require: false
+  gem "database_consistency", "< 3", require: false
   gem "debug", ">= 1.0.0", require: false
   gem "dotenv-rails"
   gem "fantaskspec"
