@@ -453,6 +453,19 @@ RSpec.describe Publishers::AtsApi::CreateVacancyService do
       end
     end
 
+    context "when the given trust does not exist and no school URNs are given" do
+      let(:organisations) { { trust_uid: "unknown-trust-uid" } }
+
+      before { create(:trust) }
+
+      it "raises InvalidOrganisationError without linking organisations that have no URN" do
+        expect { create_vacancy_service }.to raise_error(
+          Publishers::AtsApi::OrganisationFetcher::InvalidOrganisationError,
+          "No valid organisations found",
+        )
+      end
+    end
+
     context "when the school has an excluded detailed_school_type" do
       let(:excluded_school) { create(:school, detailed_school_type: "Other independent school") }
       let(:school_urns) { { school_urns: [excluded_school.urn] } }
