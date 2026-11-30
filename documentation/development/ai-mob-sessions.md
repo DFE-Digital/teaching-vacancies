@@ -97,13 +97,28 @@ from "by hand in every session" to "once, when the rule is written".
 ### Skills
 
 The skills, and who maintains them, are listed in the
-[Skills and AI compounding section of AGENTS.md](/AGENTS.md#skills-and-ai-compounding). Developers
-maintain all of them, using feedback from product and design. Claude Code and the Copilot cloud
+[Skills and AI compounding section of AGENTS.md](/AGENTS.md#skills-and-ai-compounding). The UCD
+team decides what goes in or out of `ucd-principles` and `accessibility-review`; developers
+maintain the other skills and the accessibility specs, and approve and merge every pull request.
+A rule can change through a pull request you open yourself, by asking a developer outside git, or
+by deciding it during a session. Claude Code and the Copilot cloud
 agent, CLI and VS Code all read project skills from `.claude/skills/`
 ([GitHub docs](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-cloud-agent/add-skills)),
 so there is one copy. Visual Studio reads only `.github/skills/`. Check that the Copilot desktop
 app lists these skills before the first session. If it doesn't, move them to `.github/skills/`
 and symlink `.claude/skills/` to it.
+
+How each skill is used in a session:
+
+| Skill | What it does | How it loads in a session |
+|---|---|---|
+| `ai-mob-session` | The session checklist | Starts when the operator says it is an AI mob session |
+| `grill-me` | Asks the team the open questions | Called by the checklist in step 1, or when someone types `/grill-me` |
+| `verify-against-plan` | Checks each agreed outcome in the running app | Called by the checklist in step 4 |
+| `how-to-check` | Writes test steps for non-developers | Called by the checklist in step 5 |
+| `ai-compound` | Proposes rules from the session | Called by the checklist in step 7 |
+| `ucd-principles` | Design and content principles | Loaded when a change is user-facing, because the agent matches the skill's description; step 1 also tells it to check |
+| `accessibility-review` | Accessibility rules and checks | Loaded when a change touches views, components or front end; step 1 also tells it to check |
 
 `grill-me` is a reviewed copy of a third-party skill. Update it only by re-vendoring it in an
 `AI compound:` pull request, never with an installer.

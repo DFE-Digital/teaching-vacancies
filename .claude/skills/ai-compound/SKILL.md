@@ -33,6 +33,9 @@ For each rule worth keeping, give:
 
 Also list any existing rules that were wrong or unused, and propose removing or rewording them.
 
+Rules for `ucd-principles` and `accessibility-review` come from the UCD team: only propose the
+ones they chose or agreed in the session. Developers still approve and merge the pull request.
+
 Every proposal must be safe to publish: no names, internal URLs, colleague or participant quotes,
 or unpublished research. State the principle, not the evidence behind it.
 

@@ -150,8 +150,8 @@ design, accessibility and other discipline rules. Universal rules stay in this f
 | `verify-against-plan` | Check agreed outcomes by hand in the running app | Developers |
 | `how-to-check` | Plain-language test steps for non-developers | Developers, with product and design |
 | `grill-me` | Clarifying questions; copied from a third party (MIT) | Developers |
-| `ucd-principles` | User-facing changes | Developers, with designers |
-| `accessibility-review` | Views, components, front end | Developers, with designers |
+| `ucd-principles` | User-facing changes | UCD team, with developers |
+| `accessibility-review` | Views, components, front end | UCD team and developers |
 
 - Change a skill only in a separate pull request titled `AI compound: <summary>`. Never change
   one as part of feature work. A developer approves before it merges.

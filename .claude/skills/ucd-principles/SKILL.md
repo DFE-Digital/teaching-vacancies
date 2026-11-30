@@ -1,11 +1,12 @@
 ---
 name: ucd-principles
-description: User-centred design, content and research principles the Teaching Vacancies squad has agreed. Use for any change a jobseeker, publisher or support user will see, including page flows, forms, wording and emails.
+description: User-centred design, content and research principles the Teaching Vacancies squad follows. Use for any change a jobseeker, publisher or support user will see, including page flows, forms, wording and emails.
 ---
 
 # User-centred design principles
 
-Maintained by developers, with designers. Last reviewed: 2026-11-27.
+Maintained by the UCD team, with developers. The UCD team decides what goes in or out;
+developers approve and merge the pull requests.
 
 This skill grows through AI compounding. See
 `documentation/development/ai-mob-sessions.md` for how rules get here.
@@ -16,10 +17,13 @@ This skill grows through AI compounding. See
 - Write it as an instruction the agent can follow, with a short reason.
 - Keep it public-safe: state the principle, not the evidence behind it. No names, participant
   quotes or unpublished research findings.
-- Propose it in an `AI compound:` pull request.
+- Change it through a pull request you open yourself, by asking a developer to do it outside
+  git, or by deciding it during a session. Pull requests are titled `AI compound:`.
 - Remove rules that turn out to be wrong or that nobody uses.
 
 ## Baseline
+
+Drafted by the AI agent from the codebase. Not yet reviewed by UCD.
 
 - Use GOV.UK Design System components and patterns, through the `govuk-components` gem and the
   repository's own components in `app/components/` (see

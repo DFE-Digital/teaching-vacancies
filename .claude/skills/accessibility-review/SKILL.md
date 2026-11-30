@@ -1,11 +1,12 @@
 ---
 name: accessibility-review
-description: Accessibility rules and checks the Teaching Vacancies squad has agreed. Use when adding or changing views, components, forms, styles or front-end JavaScript, and before showing a user-facing change to the team.
+description: Accessibility rules and checks the Teaching Vacancies squad follows. Use when adding or changing views, components, forms, styles or front-end JavaScript, and before showing a user-facing change to the team.
 ---
 
 # Accessibility review
 
-Maintained by developers, with designers. Last reviewed: 2026-11-27.
+Maintained by the UCD team and developers. The UCD team decides the rules; developers maintain
+the `a11y` specs and axe checks, and approve and merge the pull requests.
 
 This skill grows through AI compounding. See
 `documentation/development/ai-mob-sessions.md` for how rules get here.
@@ -15,10 +16,13 @@ This skill grows through AI compounding. See
 - Add a rule when it is knowledge the agent should apply next time.
 - Write it as an instruction the agent can follow, with a short reason.
 - Keep it public-safe: no names, participant quotes or unpublished research findings.
-- Propose it in an `AI compound:` pull request.
+- Change it through a pull request you open yourself, by asking a developer to do it outside
+  git, or by deciding it during a session. Pull requests are titled `AI compound:`.
 - Remove rules that turn out to be wrong or that nobody uses.
 
 ## Baseline
+
+Drafted by the AI agent from the codebase. Not yet reviewed by UCD.
 
 - The service must meet WCAG 2.2 AA. GOV.UK Design System components already handle most of
   this, so prefer them to custom markup.
