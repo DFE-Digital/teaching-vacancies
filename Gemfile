@@ -197,7 +197,7 @@ group :development, :test do
 end
 
 group :test do
-  gem "capybara"
+  gem "capybara", github: "dpalmerlumint/capybara", branch: "chrome-158-clear-data-for-origin"
   gem "climate_control"
   gem "cuprite"
   gem "fastimage"
