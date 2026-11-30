@@ -47,6 +47,11 @@ class LocationSuggestion
     @area_names ||= areas.map(&:first)
   end
 
+  # Whether a call to Ordnance Survey failed, so that the suggestions are incomplete and must not be cached.
+  def ordnance_survey_failed?
+    @ordnance_survey_failed == true
+  end
+
   # Each place suggestion as { label:, place: }, the place being the Ordnance Survey result it names.
   def place_suggestions
     @place_suggestions ||= candidate_places
@@ -54,7 +59,6 @@ class LocationSuggestion
       .lazy
       .reject { |place| same_as_an_area?(place) }
       .filter_map { |place| labelled(place) }
-      .select { |suggestion| continues_typed_qualifier?(suggestion[:label]) }
       .first(NUMBER_OF_SUGGESTIONS)
   end
 
@@ -122,14 +126,18 @@ class LocationSuggestion
     Geocoder.search(term, lookup: :uk_ordnance_survey_names, params: { fq:, maxresults: 100 })
       .select { |result| result.data["COUNTRY"] == "England" }
   rescue StandardError => e
+    @ordnance_survey_failed = true
     # Log the class only: the message can include the request URL, which carries the API key.
     Rails.logger.error("Ordnance Survey Names API location suggestion failed: #{e.class}")
     []
   end
 
   # Up to two regions, counties and cities with a polygon whose name, or a word in it onwards, starts with the search
-  # ("Yorks" finds North Yorkshire), as [display name, polygon].
+  # ("Yorks" finds North Yorkshire), as [display name, polygon]. None once a qualifier is being typed ("Cambridge, Glou"
+  # is not Cambridge or Cambridgeshire).
   def areas
+    return [] if location_input.include?(",")
+
     @areas ||= CITIES_AND_REGIONS.values
       .select { |name| name.exclude?(",") && name_starts_with_search?(name) }
       .sort_by { |name| [normalise(name).start_with?(search_key) ? 0 : 1, name.length] }
@@ -163,13 +171,14 @@ class LocationSuggestion
     end
   end
 
-  # "Name, qualifier" with the first qualifier for which this place is the only one Geocoding can pick, or nothing if
-  # there is none: two hamlets with the same name and district can rank the same, and then the order Ordnance Survey
-  # returns them in decides.
+  # "Name, qualifier" with the first qualifier, among those continuing what was typed after a comma, for which this
+  # place is the only one Geocoding can pick, or nothing if there is none: two hamlets with the same name and district
+  # can rank the same, and then the order Ordnance Survey returns them in decides.
   def labelled(place)
     name = place.data["NAME1"]
     qualifiers(place).each do |qualifier|
-      return { label: "#{name}, #{qualifier}", place: } if only_choice?(place, [name, qualifier])
+      label = "#{name}, #{qualifier}"
+      return { label:, place: } if continues_typed_qualifier?(label) && only_choice?(place, [name, qualifier])
     end
     nil
   end
@@ -191,7 +200,7 @@ class LocationSuggestion
       .compact.uniq.reject { |qualifier| normalise(qualifier) == normalise(data["NAME1"]) }
   end
 
-  # "Clapham, Lon" keeps the suggestions whose label continues what was typed after the comma.
+  # "Clapham, Lon" keeps the labels that continue what was typed after the comma.
   def continues_typed_qualifier?(label)
     location_input.exclude?(",") || normalise(label).start_with?(normalise(location_input))
   end

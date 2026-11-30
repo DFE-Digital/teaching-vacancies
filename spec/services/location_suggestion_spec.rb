@@ -127,6 +127,31 @@ RSpec.describe LocationSuggestion, :geocode do
       end
     end
 
+    context "when the qualifier typed matches a later qualifier of the place" do
+      let(:location_input) { "Clapham, Lam" }
+      let(:os_entries) do
+        [
+          place("Clapham", "Other Settlement", district_borough: "Lambeth", county_unitary: "Greater London", region: "London"),
+          place("Clapham", "Village", county_unitary: "Bedford"),
+        ]
+      end
+
+      it "labels the place with the qualifier continuing it, not the one it would otherwise have" do
+        expect(suggestions).to eq(["Clapham, Lambeth"])
+      end
+    end
+
+    context "when the search has a qualifier after a comma that an area's name starts with" do
+      let(:location_input) { "Cambridge, Cambr" }
+
+      before { create(:location_polygon, name: "cambridgeshire", centroid: "POINT(0.1 52.3)") }
+
+      it "suggests no area, as the search has a qualifier the area would drop" do
+        expect(suggestions).to be_empty
+        expect(suggestion.area_names).to be_empty
+      end
+    end
+
     context "when an area we hold a polygon for starts with the search" do
       let(:location_input) { "Brigh" }
       let(:os_entries) do
@@ -252,12 +277,40 @@ RSpec.describe LocationSuggestion, :geocode do
 
       before { stub_request(:get, os_url).to_return(status: 500, body: "") }
 
-      it "suggests nothing, and logs only the error class" do
+      it "suggests nothing, logs only the error class, and reports the failure" do
         allow(Rails.logger).to receive(:error)
         allow(Geocoder).to receive(:search).and_raise(Geocoder::ServiceUnavailable, "https://api.os.uk/search/names/v1/find?key=secret")
 
         expect(suggestions).to be_empty
         expect(Rails.logger).to have_received(:error).with("Ordnance Survey Names API location suggestion failed: Geocoder::ServiceUnavailable")
+        expect(suggestion.ordnance_survey_failed?).to be(true)
+      end
+
+      it "reports the failure when the API answers with an error status and no body" do
+        expect(suggestions).to be_empty
+        expect(suggestion.ordnance_survey_failed?).to be(true)
+      end
+    end
+
+    context "when Ordnance Survey times out" do
+      let(:location_input) { "Clap" }
+
+      before { stub_request(:get, os_url).to_timeout }
+
+      it "reports the failure" do
+        expect(suggestions).to be_empty
+        expect(suggestion.ordnance_survey_failed?).to be(true)
+      end
+    end
+
+    context "when Ordnance Survey is rate limited" do
+      let(:location_input) { "Clap" }
+
+      before { stub_request(:get, os_url).to_return(status: 429, body: "") }
+
+      it "reports the failure" do
+        expect(suggestions).to be_empty
+        expect(suggestion.ordnance_survey_failed?).to be(true)
       end
     end
 
@@ -266,8 +319,9 @@ RSpec.describe LocationSuggestion, :geocode do
 
       before { allow(Geocoder).to receive(:config_for_lookup).with(:uk_ordnance_survey_names).and_return({ api_key: "" }) }
 
-      it "suggests nothing, without calling Ordnance Survey" do
+      it "suggests nothing, without calling Ordnance Survey, and it is not a failure" do
         expect(suggestions).to be_empty
+        expect(suggestion.ordnance_survey_failed?).to be(false)
         expect(os_stub).not_to have_been_requested
       end
     end

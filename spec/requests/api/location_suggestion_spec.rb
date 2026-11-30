@@ -13,7 +13,8 @@ RSpec.describe "Api::LocationSuggestion" do
   end
 
   describe "GET /api/v1/location_suggestion/lon?format=json", json: true do
-    let(:location_suggestion) { double(LocationSuggestion) }
+    let(:location_suggestion) { instance_double(LocationSuggestion, ordnance_survey_failed?: ordnance_survey_failed) }
+    let(:ordnance_survey_failed) { false }
 
     before do
       allow(LocationSuggestion).to receive(:new).with(location).and_return(location_suggestion)
@@ -57,6 +58,18 @@ RSpec.describe "Api::LocationSuggestion" do
         expect(json[:query]).to eq(location)
         expect(json[:suggestions]).to eq(suggestions)
         expect(json[:matched_terms]).to eq(matched_terms)
+      end
+
+      context "when Ordnance Survey failed, so the suggestions are incomplete" do
+        let(:ordnance_survey_failed) { true }
+
+        it "returns status :service_unavailable, which is not cached" do
+          subject
+
+          expect(response).to have_http_status(:service_unavailable)
+          expect(json[:error]).to eq("Location suggestions are unavailable")
+          expect(json).not_to have_key(:suggestions)
+        end
       end
     end
   end
