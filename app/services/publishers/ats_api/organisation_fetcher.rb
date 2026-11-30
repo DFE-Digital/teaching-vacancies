@@ -21,6 +21,9 @@ module Publishers
       end
 
       def find_schools(trust, school_urns)
+        # Without URNs, where(urn: nil) would match every trust and local authority
+        return ::Organisation.none if school_urns.blank?
+
         if trust
           trust.schools.eligible_for_external_publishing.where(urn: school_urns)
         else
