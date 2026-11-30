@@ -41,7 +41,7 @@ class Search::NoResultsSuggestionsBuilder
   attr_reader :search, :criteria
 
   def spelling
-    corrected = Search::KeywordCorrection.new(search.keyword).call
+    corrected = Search::KeywordCorrection.call(search.keyword)
     return if corrected.blank?
 
     corrected_criteria = criteria.merge(keyword: corrected)

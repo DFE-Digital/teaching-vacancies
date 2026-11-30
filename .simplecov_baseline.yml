@@ -4045,7 +4045,7 @@ app/services/publishers/ats_api/organisation_fetcher.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 92.85
+    percent: 95.45
     missed: 1
 app/services/publishers/ats_api/update_vacancy_service.rb:
   lines:
@@ -6383,8 +6383,8 @@ app/views/publishers/vacancies/_about_the_role.html.slim:
     percent: 100.0
     missed: 0
   branches:
-    percent: 75.0
-    missed: 10
+    percent: 76.31
+    missed: 9
 app/views/publishers/vacancies/_application_process.html.slim:
   lines:
     percent: 91.02
@@ -7619,17 +7619,17 @@ app/views/vacancies/_vacancy_banner.html.slim:
     missed: 0
 app/views/vacancies/campaign_landing_page.html.slim:
   lines:
-    percent: 82.92
-    missed: 7
+    percent: 90.24
+    missed: 4
   branches:
-    percent: 40.0
-    missed: 12
+    percent: 65.0
+    missed: 7
 app/views/vacancies/index.html.slim:
   lines:
     percent: 97.5
     missed: 1
   branches:
-    percent: 90.0
+    percent: 90.47
     missed: 2
 app/views/vacancies/listing/_banner.html.slim:
   lines:
@@ -7773,11 +7773,11 @@ app/views/vacancies/search/_no_results_organisation.html.slim:
     missed: 0
 app/views/vacancies/search/_no_results_suggestions.html.slim:
   lines:
-    percent: 91.3
-    missed: 2
+    percent: 100.0
+    missed: 0
   branches:
-    percent: 75.0
-    missed: 1
+    percent: 100.0
+    missed: 0
 app/views/vacancies/search/_open_filters_button.html.slim:
   lines:
     percent: 100.0
