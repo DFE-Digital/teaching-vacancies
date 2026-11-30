@@ -119,7 +119,8 @@ class Geocoding
   def place_near_locality(matcher)
     return if segments.one? || postcode_segment || !matcher.name_matches?
 
-    locality = OrdnanceSurveyMatcher.new(segments: [segments.second], postcode: nil, results: search_ordnance_survey(segments.second)).exact_match
+    # Every part after the name must describe the locality ("Newport, Newport, Wales" is not Newport, Newport).
+    locality = OrdnanceSurveyMatcher.new(segments: segments.drop(1), postcode: nil, results: search_ordnance_survey(segments.second)).exact_match
     matcher.nearest_to(locality) if locality
   end
 
