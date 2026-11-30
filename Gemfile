@@ -22,7 +22,7 @@ gem "activerecord-postgis-adapter", ">= 10.0.1"
 gem "activerecord-session_store"
 gem "active_storage_validations"
 # Use Addressable::URI.heuristic_parse to parse string-based URLs
-gem "addressable"
+gem "addressable", "< 2.10"
 gem "array_enum"
 gem "aws-sdk-s3"
 #  used during assets:precompile
@@ -93,6 +93,7 @@ gem "mutex_m"
 # bcrypt_pbkdf are available; the DWP SFTP server only offers an ed25519 host key.
 gem "bcrypt_pbkdf", ">= 1.0", "< 2.0"
 gem "ed25519", ">= 1.2", "< 2.0"
+gem "email_validator"
 
 #  A/B tests with dashboard
 gem "field_test"
@@ -138,8 +139,7 @@ gem "rswag-api"
 gem "rswag-ui"
 # needed to make zipfiles - often in background jobs
 gem "rubyzip"
-gem "sentry-rails"
-gem "sentry-ruby"
+gem "sentry-rails", "< 7.3.0"
 gem "solid_queue"
 # Skylight performance monitoring https://www.skylight.io/login
 gem "skylight"
