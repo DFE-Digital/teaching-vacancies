@@ -468,6 +468,22 @@ RSpec.describe Geocoding, geocode: true do
             expect(subject.coordinates).to eq(google_coordinates)
           end
         end
+
+        context "when the search has a further part that the locality matches" do
+          let(:location) { "Newport, Saffron Walden, Essex" }
+
+          it "uses the place closest to the locality" do
+            expect(subject.coordinates).to eq(Geocoder::EastingNorthing.new(easting: 552_000, northing: 234_000).lat_lng)
+          end
+        end
+
+        context "when the search has a further part that the locality doesn't match" do
+          let(:location) { "Newport, Saffron Walden, Wales" }
+
+          it "falls back to Google instead of ignoring that part" do
+            expect(subject.coordinates).to eq(google_coordinates)
+          end
+        end
       end
 
       context "when no place has the name of the first part of a search with a locality" do
