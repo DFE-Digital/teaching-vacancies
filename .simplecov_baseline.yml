@@ -4045,7 +4045,7 @@ app/services/publishers/ats_api/organisation_fetcher.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 92.85
+    percent: 95.45
     missed: 1
 app/services/publishers/ats_api/update_vacancy_service.rb:
   lines:
