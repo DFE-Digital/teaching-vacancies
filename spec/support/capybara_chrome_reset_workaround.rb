@@ -25,6 +25,8 @@ module CapybaraChromeResetWorkaround
   def origin_before_reset
     return unless @browser
 
+    # Capybara's reset! keeps the first window and closes the rest, so read that window's URL
+    switch_to_window(window_handles.first)
     origin = Addressable::URI.parse(current_url)&.origin
     origin if origin&.start_with?("http")
   end
