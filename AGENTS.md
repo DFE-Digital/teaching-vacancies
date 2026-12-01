@@ -116,7 +116,6 @@ Publishers and support users sign in with DfE Sign In; jobseekers with GOV.UK On
   so editing a YAML string changes what tests match.
 - Don't restructure existing code when extending it; discuss refactors first unless asked.
 - Read [agreed practices](documentation/development/agreed-practices.md) before writing code.
-  It records team decisions not repeated here, such as using Wicked for new wizards.
 
 ## Testing
 
