@@ -47,7 +47,7 @@
     "jest": "^30.5.2",
     "jest-environment-jsdom": "30.5.2",
     "jsdom": "^31.0.1",
-    "postcss": "^8.5.33",
+    "postcss": "^8.5.34",
     "postcss-scss": "^4.0.9",
     "sass": "^1.108.2",
     "stylelint": "^17.16.0",
