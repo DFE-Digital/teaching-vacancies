@@ -21,7 +21,6 @@ class Jobseekers::SearchForm
               :school_types,
               :sort,
               :subjects,
-              :subject_options,
               :teaching_job_roles,
               :teaching_job_role_options,
               :support_job_roles,
@@ -83,7 +82,6 @@ class Jobseekers::SearchForm
     end
     set_organisation_type_options
     @school_type_options = %w[faith_school special_school].map { |school_type| [school_type, I18n.t("organisations.filters.#{school_type}")] }
-    @subject_options = VACANCY_SEARCH_SUBJECT_OPTIONS
   end
 
   def set_filter_variables(params) # rubocop:disable Metrics/PerceivedComplexity, Metrics/CyclomaticComplexity

@@ -1,6 +1,9 @@
 module Search
   class VacancySearch
+    # coverage doesn't cope at all with delegate methods.
+    # simplecov:disable
     delegate :polygon, :point_coordinates, to: :location_search
+    # simplecov:enable
 
     attr_reader :keyword, :location, :radius, :organisation_slug, :sort
 
