@@ -2,7 +2,7 @@
 order: 100
 title: Returning to teaching
 page_title: Returning to teaching advisers and support
-meta_description: Get support from an adviser on returning to teaching, restarting your career, finding a job, and adjusting after a break.
+meta_description: Learn about returning to teaching, restarting your career, finding a job, and adjusting after a break.
 date_posted: 08/09/2023
 date_updated: 11/09/2026
 category_tags: apply
