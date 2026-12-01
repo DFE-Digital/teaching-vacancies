@@ -46,6 +46,21 @@ locality that Ordnance Survey does not record ("Bolton Abbey, Skipton"). We want
 be something Ordnance Survey resolves, to the place the suggestion names. The search box asks for
 "a postcode, town or region".
 
+The Google suggestions also did not match what the field asks for. Its label reads "City, county, or
+postcode (in England)", but Google Places offered streets ("Church Lane, London"), businesses and
+stations ("Tesco Extra Osterley", "Hilton Hotel, More London Place"), full addresses ("The Pavement,
+London SW4 0HY") and places in Scotland, Wales and Northern Ireland (Edinburgh, Cardiff, Belfast).
+Compared with real calls to both, for the old Google Places code and the new suggestions:
+
+| Inputs | Google suggestions | Not a city, county, town or postcode in England | New suggestions | Not one |
+|---|---|---|---|---|
+| 36 town-name prefixes ("Man", "Camb", "Kings") | 142 | 68 streets, stations, businesses and squares (48%) | 146 | 0 |
+| 19 other searches: Scottish and Welsh names, streets, postcodes, businesses | 83 | 61 (73%): 52 streets and businesses, 9 outside England | 53 | 0 |
+
+In the second set, every Google postcode suggestion (15 of 15) was a street address with its postcode,
+which that count leaves out. The inputs were chosen by us, not taken from real traffic, and the
+effect on users has not been measured.
+
 Should Ordnance Survey or Google be the primary provider for geocoding, and where should the
 autocomplete get its suggestions?
 
@@ -136,8 +151,9 @@ up to date and can suggest partial postcodes, at the cost of one Ordnance Survey
   places, 24 postcodes). Where Ordnance Survey or a polygon resolves the text as typed, it lands on
   the place listed first (123 of 123).
 - A town is suggested after a median of 3 letters: 66 of 69 test places by the 4th letter.
-- Of the Google suggestions that were places Ordnance Survey knows, 93% (119 of 128) are also
-  suggested, at the same place.
+- Every suggestion is a city, county, town, village or postcode in England, as the field's label
+  asks. In the comparison above, none of the 199 new suggestions was a street, business, address or
+  place outside England, against 129 of the 225 from Google.
 
 ### Negative Consequences
 
@@ -154,6 +170,12 @@ up to date and can suggest partial postcodes, at the cost of one Ordnance Survey
   York), which the UK location check treated as outside the UK. Ordnance Survey returns Sydney in
   Cheshire or New York in Rotherham instead, so a job preference location of "Sydney" is now
   accepted. We accept this to keep Google as a fallback only.
+- Fewer of Google's place suggestions are offered. Of the 74 places in England Google suggested for
+  36 town-name prefixes, 52 (70%) were also suggested, at the same place within 5 km. The new list
+  has five entries ranked by place type and by names starting with what was typed, so some well-known
+  places lose out to villages and hamlets: for "Sout" Southampton and Southall are missing, for "Nor"
+  Northampton and Northolt, for "Camb" Camberwell. The first suggestion matched Google's first for 18 of
+  30 inputs. Searching these places by name still works.
 - Streets, stations, schools and businesses are no longer suggested. They can still be typed and
   searched, and go to the Google Geocoding fallback. So does a fragment searched without picking a
   suggestion ("Manch").
@@ -165,8 +187,8 @@ up to date and can suggest partial postcodes, at the cost of one Ordnance Survey
   shared by geocoding and the autocomplete, so bulk lookups must stay within that limit. Cache
   evictions in Solid Cache mean more OS calls than with a long-lived cache, so this limit needs watching.
 - Each keystroke (after 3 characters, debounced) is an Ordnance Survey call, of about 250 ms.
-  `caches_action` on the suggestion endpoint saves repeat searches. If Ordnance Survey fails, only
-  polygon areas are suggested.
+  `caches_action` on the suggestion endpoint saves repeat searches. If Ordnance Survey fails, the
+  endpoint answers 503, which is not cached, and no suggestions are shown.
 - Evicted entries that OS cannot match still go to Google. The 180-day `CACHE_DURATION` is left
   unchanged for now; whether to shorten it is a follow-up once we see how Solid Cache behaves in
   production.
