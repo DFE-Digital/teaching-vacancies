@@ -189,9 +189,11 @@ Ordnance Survey is asked for one term only: a UK postcode if the search contains
 
   The location autocomplete used to offer Google Places suggestions such as "Bolton Abbey, Skipton" or "New York, North Shields", which job alerts and job preferences still hold. The part after the comma is a nearby locality that Ordnance Survey doesn't record against the place (it only knows its county, district and region). When no place with the name is in a county, district or region matching that part, we look the locality up in Ordnance Survey too and use the place with the name that is closest to it, if it is within 20 km. Every part after the name must describe the locality ("Newport, Newport, Wales" is not the English Newport), otherwise Google is used. This costs one more Ordnance Survey call, and only when the search has a locality that doesn't match.
 
-Google is used when there is no Ordnance Survey match at all: a name or postcode Ordnance Survey doesn't have, a place only in Wales or Scotland, an outward postcode district such as "SW4" typed alone, a search whose locality we can't place near the name, a typed street, station or business (Ordnance Survey holds roads and stations, but we only search places), an error, or no API key. When Ordnance Survey errors, Google's answer is used for that search but not cached, as Ordnance Survey may answer next time.
+Google is used when there is no Ordnance Survey match at all: a name or postcode Ordnance Survey doesn't have, a place only in Wales or Scotland, an outward postcode district such as "SW4" typed alone, a search whose locality we can't place near the name, a typed street, station or business (Ordnance Survey holds roads and stations, but we only search places), an error, or no API key.
 
 If Google reports it is over quota, the first Ordnance Survey result in England is used as a last resort and is not cached.
+
+Results are cached for 30 days, whichever provider answered, so Google fallback answers are refreshed monthly and matching fixes reach users within a month. Entries cached before the move to Ordnance Survey keep their old 180-day expiry and age out gradually; until then the Google fallback rate, measured by the `google_geocoding_api_hit` event (which only fires on a cache miss), reads low.
 
 In testing against Google's real answers, Ordnance Survey answered about 95% of typed place names, and nine in ten of its answers were within 5 km of Google's. The differences are mostly ambiguous names (Newton, Whitchurch, Clifton) where Google's own choice is hard to predict.
 

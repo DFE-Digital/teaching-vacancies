@@ -21,7 +21,8 @@ and every keystroke calls that paid API.
 The Google Geocoding API is one of our highest Google Cloud costs, with tens of thousands of
 location searches a day.
 
-To contain that cost we cache every geocoding result for 180 days (`Geocoding::CACHE_DURATION`).
+To contain that cost we cached every geocoding result for 180 days (`Geocoding::CACHE_DURATION`, now 30 days: see
+the decision below).
 That relies on the cache keeping popular entries for a long time: today `Rails.cache` is Redis,
 which normally evicts the least recently used entries, so frequently searched locations stay. We
 are moving to Solid Cache ([ADR 0015](0015_replace_redis_cache_with_solid_cache.md)), which evicts
@@ -191,8 +192,12 @@ up to date and can suggest partial postcodes, at the cost of one Ordnance Survey
   endpoint answers 503, which is not cached, and no suggestions are shown. The cache key is versioned
   (`Api::LocationSuggestionController::CACHE_VERSION`) so that entries cached from Google Places before
   this change, which the production cache never expires, are not served.
-- Evicted entries that OS cannot match still go to Google. The 180-day `CACHE_DURATION` is left
-  unchanged for now; whether to shorten it is a follow-up once we see how Solid Cache behaves in
-  production.
+- Evicted entries that OS cannot match still go to Google.
+- Results are cached for 30 days (`CACHE_DURATION`, down from 180), whichever provider answered, including when
+  Google answers because Ordnance Survey failed. OS answers are free, so the cache mainly saves latency; answers from
+  the Google fallback are refreshed monthly; and matching fixes reach users within a month.
+- Entries cached before this release keep their 180-day expiry, so they keep serving the earlier answer until they
+  expire. The `google_geocoding_api_hit` event only fires on a cache miss, so the Google fallback rate reads low until
+  then. A version in the cache keys would retire them sooner if a clean reading is wanted.
 - Locations saved before this change (job alerts, job preferences) keep their Google wording and are
   geocoded as before.
