@@ -153,6 +153,7 @@ design, accessibility and other discipline rules. Universal rules stay in this f
 | `grill-me` | Clarifying questions; copied from a third party (MIT) | Developers |
 | `ucd-principles` | User-facing changes | UCD team, with developers |
 | `accessibility-review` | Views, components, front end | UCD team and developers |
+| `patch-docker-cve` | Fix a Snyk image vulnerability that blocks the deploy; run only by typing `/patch-docker-cve` | Developers |
 
 - Change a skill only in a separate pull request titled `AI compound: <summary>`. Never change
   one as part of feature work. A developer approves before it merges.
