@@ -1,3 +1,4 @@
+require "geocoding/ordnance_survey"
 require "geocoding/ordnance_survey_matcher"
 
 class Geocoding
@@ -5,10 +6,6 @@ class Geocoding
   # Ordnance Survey lookups are free, so the cache mainly saves latency. It still avoids repeat Google calls for
   # locations Ordnance Survey cannot match, which are refreshed monthly (see ADR 0017).
   CACHE_DURATION = 30.days
-
-  # The Ordnance Survey LOCAL_TYPE values we search. The geocoder gem's own filter omits Suburban_Area, which Ordnance
-  # Survey uses for places such as the London districts.
-  OS_LOCAL_TYPES = %w[City Town Suburban_Area Village Other_Settlement Hamlet Postcode].freeze
 
   # Trailing parts such as the ", UK" that Google Places autocomplete suggestions, still held by job alerts, end with.
   COUNTRY_SUFFIXES = ["uk", "united kingdom", "england", "gb", "great britain"].freeze
@@ -31,7 +28,8 @@ class Geocoding
       os_coordinates(os_results) || google_coordinates
     end || no_coordinates_match
   rescue Geocoder::OverQueryLimitError
-    over_quota_coordinates(os_results)
+    # Last resort, deliberately not cached: the weak match must not outlive the Google quota problem.
+    os_results.find { |result| result.data["COUNTRY"] == "England" }&.coordinates || no_coordinates_match
   end
 
   # Why not use: 'Geocoder.search(value).map(&:country).include?("United Kingdom")'?
@@ -76,11 +74,6 @@ class Geocoding
 
   private
 
-  # Last resort, deliberately not cached: the weak match must not outlive the Google quota problem.
-  def over_quota_coordinates(os_results)
-    os_results.find { |result| result.data["COUNTRY"] == "England" }&.coordinates || no_coordinates_match
-  end
-
   # The search location split on commas, without trailing country parts ("Clapham, London, UK" => Clapham, London).
   def segments
     @segments ||= begin
@@ -99,13 +92,12 @@ class Geocoding
     search_ordnance_survey(postcode_segment || segments.first)
   end
 
+  # No results if there is no key (Google then answers, as before Ordnance Survey) or the API fails (logged).
   def search_ordnance_survey(term)
-    return [] if term.blank? || Geocoder.config_for_lookup(:uk_ordnance_survey_names)[:api_key].blank?
+    return [] if term.blank? || !OrdnanceSurvey.configured?
 
-    Geocoder.search(term, lookup: :uk_ordnance_survey_names, params: { fq: OS_LOCAL_TYPES.map { |type| "local_type:#{type}" }.join(" ") })
-  rescue StandardError => e
-    # Log the class only: the message can include the request URL, which carries the API key.
-    Rails.logger.error("Ordnance Survey Names API lookup failed: #{e.class}")
+    OrdnanceSurvey.search(term)
+  rescue OrdnanceSurvey::Unavailable
     []
   end
 
@@ -113,7 +105,7 @@ class Geocoding
   def os_coordinates(results)
     return if segments.empty?
 
-    matcher = OrdnanceSurveyMatcher.new(segments:, postcode: postcode_segment, results:)
+    matcher = OrdnanceSurveyMatcher.new(segments:, results:)
     (matcher.match || place_near_locality(matcher))&.coordinates
   end
 
@@ -123,7 +115,7 @@ class Geocoding
     return if segments.one? || postcode_segment || !matcher.name_matches?
 
     # Every part after the name must describe the locality ("Newport, Newport, Wales" is not Newport, Newport).
-    locality = OrdnanceSurveyMatcher.new(segments: segments.drop(1), postcode: nil, results: search_ordnance_survey(segments.second)).exact_match
+    locality = OrdnanceSurveyMatcher.new(segments: segments.drop(1), results: search_ordnance_survey(segments.second)).exact_match
     matcher.nearest_to(locality) if locality
   end
 

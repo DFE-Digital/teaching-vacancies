@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe LocationSuggestion, :geocode do
   subject(:suggestion) { described_class.new(location_input) }
 
-  let(:suggestions) { suggestion.suggest_locations.first }
+  let(:suggestions) { suggestion.suggest_locations }
   let(:eastings) { (401_000..).step(1_000).each }
   let(:os_url) { %r{api\.os\.uk/search/names/v1/find} }
   let(:os_entries) { [] }
@@ -61,10 +61,6 @@ RSpec.describe LocationSuggestion, :geocode do
 
       it "suggests the places starting with the search, most prominent first, labelled so that Geocoding picks each" do
         expect(suggestions).to eq(["Clapham, London", "Clapham Park, London", "Clapham, Bedford", "Clap Hill, Folkestone and Hythe", "Clapham, Teignbridge"])
-      end
-
-      it "returns the name of each suggestion as its matched term" do
-        expect(suggestion.suggest_locations.last.first(2)).to eq([["Clapham"], ["Clapham Park"]])
       end
 
       it "searches Ordnance Survey for places only, with as many results as it allows" do
@@ -156,7 +152,6 @@ RSpec.describe LocationSuggestion, :geocode do
 
       it "suggests no area, as the search has a qualifier the area would drop" do
         expect(suggestions).to be_empty
-        expect(suggestion.area_names).to be_empty
       end
     end
 
@@ -285,18 +280,16 @@ RSpec.describe LocationSuggestion, :geocode do
 
       before { stub_request(:get, os_url).to_return(status: 500, body: "") }
 
-      it "suggests nothing, logs only the error class, and reports the failure" do
+      it "raises Unavailable, logging only the error class" do
         allow(Rails.logger).to receive(:error)
         allow(Geocoder).to receive(:search).and_raise(Geocoder::ServiceUnavailable, "https://api.os.uk/search/names/v1/find?key=secret")
 
-        expect(suggestions).to be_empty
-        expect(Rails.logger).to have_received(:error).with("Ordnance Survey Names API location suggestion failed: Geocoder::ServiceUnavailable")
-        expect(suggestion.ordnance_survey_failed?).to be(true)
+        expect { suggestions }.to raise_error(Geocoding::OrdnanceSurvey::Unavailable) { |error| expect(error.message).not_to include("secret") }
+        expect(Rails.logger).to have_received(:error).with("Ordnance Survey Names API lookup failed: Geocoder::ServiceUnavailable")
       end
 
-      it "reports the failure when the API answers with an error status and no body" do
-        expect(suggestions).to be_empty
-        expect(suggestion.ordnance_survey_failed?).to be(true)
+      it "raises Unavailable when the API answers with an error status and no body" do
+        expect { suggestions }.to raise_error(Geocoding::OrdnanceSurvey::Unavailable)
       end
     end
 
@@ -305,9 +298,8 @@ RSpec.describe LocationSuggestion, :geocode do
 
       before { stub_request(:get, os_url).to_timeout }
 
-      it "reports the failure" do
-        expect(suggestions).to be_empty
-        expect(suggestion.ordnance_survey_failed?).to be(true)
+      it "raises Unavailable" do
+        expect { suggestions }.to raise_error(Geocoding::OrdnanceSurvey::Unavailable)
       end
     end
 
@@ -316,9 +308,8 @@ RSpec.describe LocationSuggestion, :geocode do
 
       before { stub_request(:get, os_url).to_return(status: 429, body: "") }
 
-      it "reports the failure" do
-        expect(suggestions).to be_empty
-        expect(suggestion.ordnance_survey_failed?).to be(true)
+      it "raises Unavailable" do
+        expect { suggestions }.to raise_error(Geocoding::OrdnanceSurvey::Unavailable)
       end
     end
 
@@ -327,13 +318,12 @@ RSpec.describe LocationSuggestion, :geocode do
 
       before { allow(Geocoder).to receive(:config_for_lookup).with(:uk_ordnance_survey_names).and_return({ api_key: "" }) }
 
-      it "suggests nothing without calling Ordnance Survey, and reports a failure so the response is not cached" do
+      it "raises Unavailable without calling Ordnance Survey, so that the response is not cached" do
         allow(Rails.logger).to receive(:error)
 
-        expect(suggestions).to be_empty
-        expect(suggestion.ordnance_survey_failed?).to be(true)
+        expect { suggestions }.to raise_error(Geocoding::OrdnanceSurvey::Unavailable)
         expect(os_stub).not_to have_been_requested
-        expect(Rails.logger).to have_received(:error).with("Ordnance Survey Names API key is not set: no location suggestions")
+        expect(Rails.logger).to have_received(:error).with("Ordnance Survey Names API key is not set")
       end
     end
   end
