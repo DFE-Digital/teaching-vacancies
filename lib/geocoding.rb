@@ -27,13 +27,15 @@ class Geocoding
 
   def coordinates
     os_results = []
-    Rails.cache.fetch([:geocoding, location], expires_in: CACHE_DURATION, skip_nil: true) do
+    uncached = nil
+    cached = Rails.cache.fetch([:geocoding, location], expires_in: CACHE_DURATION, skip_nil: true) do
       os_results = ordnance_survey_results
-      os_coordinates(os_results) || google_coordinates
-    end || no_coordinates_match
+      uncached = os_coordinates(os_results) || google_coordinates
+      cacheable(uncached)
+    end
+    cached || uncached || no_coordinates_match
   rescue Geocoder::OverQueryLimitError
-    # Last resort, deliberately not cached: the weak match must not outlive the Google quota problem.
-    os_results.find { |result| result.data["COUNTRY"] == "England" }&.coordinates || no_coordinates_match
+    over_quota_coordinates(os_results)
   end
 
   # Why not use: 'Geocoder.search(value).map(&:country).include?("United Kingdom")'?
@@ -78,6 +80,16 @@ class Geocoding
 
   private
 
+  # If Ordnance Survey failed, Google's answer is only used this time: it must not stand for 180 days.
+  def cacheable(coordinates)
+    coordinates unless @ordnance_survey_failed
+  end
+
+  # Last resort, deliberately not cached: the weak match must not outlive the Google quota problem.
+  def over_quota_coordinates(os_results)
+    os_results.find { |result| result.data["COUNTRY"] == "England" }&.coordinates || no_coordinates_match
+  end
+
   # The search location split on commas, without trailing country parts ("Clapham, London, UK" => Clapham, London).
   def segments
     @segments ||= begin
@@ -101,6 +113,7 @@ class Geocoding
 
     Geocoder.search(term, lookup: :uk_ordnance_survey_names, params: { fq: OS_LOCAL_TYPES.map { |type| "local_type:#{type}" }.join(" ") })
   rescue StandardError => e
+    @ordnance_survey_failed = true
     # Log the class only: the message can include the request URL, which carries the API key.
     Rails.logger.error("Ordnance Survey Names API lookup failed: #{e.class}")
     []

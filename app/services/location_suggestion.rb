@@ -120,7 +120,12 @@ class LocationSuggestion
 
   # The results in England for the term, or none if Ordnance Survey can't be reached.
   def search_ordnance_survey(term, local_types)
-    return [] if Geocoder.config_for_lookup(:uk_ordnance_survey_names)[:api_key].blank?
+    if Geocoder.config_for_lookup(:uk_ordnance_survey_names)[:api_key].blank?
+      # Misconfiguration, not "no places": the response must not be cached as if it were an answer.
+      @ordnance_survey_failed = true
+      Rails.logger.error("Ordnance Survey Names API key is not set: no location suggestions")
+      return []
+    end
 
     fq = local_types.map { |type| "local_type:#{type}" }.join(" ")
     Geocoder.search(term, lookup: :uk_ordnance_survey_names, params: { fq:, maxresults: 100 })
@@ -177,8 +182,7 @@ class LocationSuggestion
   def labelled(place)
     name = place.data["NAME1"]
     qualifiers(place).each do |qualifier|
-      label = "#{name}, #{qualifier}"
-      return { label:, place: } if continues_typed_qualifier?(label) && only_choice?(place, [name, qualifier])
+      return { label: "#{name}, #{qualifier}", place: } if continues_typed_qualifier?(qualifier) && only_choice?(place, [name, qualifier])
     end
     nil
   end
@@ -200,9 +204,11 @@ class LocationSuggestion
       .compact.uniq.reject { |qualifier| normalise(qualifier) == normalise(data["NAME1"]) }
   end
 
-  # "Clapham, Lon" keeps the labels that continue what was typed after the comma.
-  def continues_typed_qualifier?(label)
-    location_input.exclude?(",") || normalise(label).start_with?(normalise(location_input))
+  # "Clapham, Lon" and "Clap, Lon" keep the qualifiers that continue what was typed after the comma. The name has
+  # already been matched against what was typed before it.
+  def continues_typed_qualifier?(qualifier)
+    typed = location_input.split(",", 2)[1]
+    typed.nil? || normalise(qualifier).start_with?(normalise(typed))
   end
 
   def normalise(text)

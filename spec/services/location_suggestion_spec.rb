@@ -139,6 +139,14 @@ RSpec.describe LocationSuggestion, :geocode do
       it "labels the place with the qualifier continuing it, not the one it would otherwise have" do
         expect(suggestions).to eq(["Clapham, Lambeth"])
       end
+
+      context "when the name is only partly typed" do
+        let(:location_input) { "Clap, Lon" }
+
+        it "still suggests the places whose name starts with it and whose qualifier continues the typed one" do
+          expect(suggestions).to eq(["Clapham, London"])
+        end
+      end
     end
 
     context "when the search has a qualifier after a comma that an area's name starts with" do
@@ -319,10 +327,13 @@ RSpec.describe LocationSuggestion, :geocode do
 
       before { allow(Geocoder).to receive(:config_for_lookup).with(:uk_ordnance_survey_names).and_return({ api_key: "" }) }
 
-      it "suggests nothing, without calling Ordnance Survey, and it is not a failure" do
+      it "suggests nothing without calling Ordnance Survey, and reports a failure so the response is not cached" do
+        allow(Rails.logger).to receive(:error)
+
         expect(suggestions).to be_empty
-        expect(suggestion.ordnance_survey_failed?).to be(false)
+        expect(suggestion.ordnance_survey_failed?).to be(true)
         expect(os_stub).not_to have_been_requested
+        expect(Rails.logger).to have_received(:error).with("Ordnance Survey Names API key is not set: no location suggestions")
       end
     end
   end
