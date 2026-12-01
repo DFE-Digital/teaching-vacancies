@@ -22,7 +22,7 @@ gem "activerecord-postgis-adapter", ">= 10.0.1"
 gem "activerecord-session_store"
 gem "active_storage_validations"
 # Use Addressable::URI.heuristic_parse to parse string-based URLs
-gem "addressable"
+gem "addressable", "< 2.10"
 gem "array_enum"
 gem "aws-sdk-s3"
 #  used during assets:precompile
@@ -93,12 +93,13 @@ gem "mutex_m"
 # bcrypt_pbkdf are available; the DWP SFTP server only offers an ed25519 host key.
 gem "bcrypt_pbkdf", ">= 1.0", "< 2.0"
 gem "ed25519", ">= 1.2", "< 2.0"
+gem "email_validator"
 
 #  A/B tests with dashboard
 gem "field_test"
 
 gem "net-sftp"
-# used for making XMl site map and parsing import sources
+# used for making XML site map and parsing import sources
 # is a current dependency of rails, but might not continue that way
 gem "nokogiri"
 # in-application notifications
@@ -138,8 +139,7 @@ gem "rswag-api"
 gem "rswag-ui"
 # needed to make zipfiles - often in background jobs
 gem "rubyzip"
-gem "sentry-rails"
-gem "sentry-ruby"
+gem "sentry-rails", "< 7.3.0"
 gem "solid_queue"
 # Skylight performance monitoring https://www.skylight.io/login
 gem "skylight"
@@ -174,7 +174,7 @@ group :development, :test do
   gem "axe-core-rspec"
   gem "brakeman"
   gem "byebug", platforms: %i[mri windows]
-  gem "database_consistency", require: false
+  gem "database_consistency", "< 3", require: false
   gem "debug", ">= 1.0.0", require: false
   gem "dotenv-rails"
   gem "fantaskspec"
