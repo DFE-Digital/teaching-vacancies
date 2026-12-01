@@ -40,6 +40,42 @@ RSpec.describe "Api::LocationSuggestion" do
       end
     end
 
+    context "when the action cache is on", :geocode do
+      let(:location) { "pla" }
+      let(:store) { ActiveSupport::Cache::MemoryStore.new }
+      let(:legacy_key) { "views/www.example.com/api/v1/location_suggestion/pla.json" }
+
+      around do |example|
+        previous = [ActionController::Base.perform_caching, ActionController::Base.cache_store]
+        ActionController::Base.perform_caching = true
+        ActionController::Base.cache_store = store
+        example.run
+        ActionController::Base.perform_caching, ActionController::Base.cache_store = previous
+      end
+
+      before do
+        allow(LocationSuggestion).to receive(:new).and_call_original
+      end
+
+      it "does not serve a response cached before Ordnance Survey, which may hold Google suggestions" do
+        store.write(legacy_key, { query: location, suggestions: ["Place Road, London"], matched_terms: [] }.to_json)
+
+        get api_location_suggestion_path(api_version: 1, location:), params: { format: :json }
+
+        expect(json[:suggestions]).not_to include("Place Road, London")
+        expect(store.exist?("#{legacy_key}?cache_version=#{Api::LocationSuggestionController::CACHE_VERSION}")).to be(true)
+      end
+
+      it "does not cache the response when Ordnance Survey fails" do
+        stub_request(:get, %r{api\.os\.uk/search/names/v1/find}).to_timeout
+
+        get api_location_suggestion_path(api_version: 1, location:), params: { format: :json }
+
+        expect(response).to have_http_status(:service_unavailable)
+        expect(store.instance_variable_get(:@data)).to be_empty
+      end
+    end
+
     context "location is 3 or more characters long" do
       let(:suggestions) { ["first playful place, UK", "second place, UK"] }
       let(:matched_terms) { [%w[playful place], %w[place]] }

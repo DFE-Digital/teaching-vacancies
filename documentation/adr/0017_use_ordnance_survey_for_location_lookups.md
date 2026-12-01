@@ -188,7 +188,9 @@ up to date and can suggest partial postcodes, at the cost of one Ordnance Survey
   evictions in Solid Cache mean more OS calls than with a long-lived cache, so this limit needs watching.
 - Each keystroke (after 3 characters, debounced) is an Ordnance Survey call, of about 250 ms.
   `caches_action` on the suggestion endpoint saves repeat searches. If Ordnance Survey fails, the
-  endpoint answers 503, which is not cached, and no suggestions are shown.
+  endpoint answers 503, which is not cached, and no suggestions are shown. The cache key is versioned
+  (`Api::LocationSuggestionController::CACHE_VERSION`) so that entries cached from Google Places before
+  this change, which the production cache never expires, are not served.
 - Evicted entries that OS cannot match still go to Google. The 180-day `CACHE_DURATION` is left
   unchanged for now; whether to shorten it is a follow-up once we see how Solid Cache behaves in
   production.

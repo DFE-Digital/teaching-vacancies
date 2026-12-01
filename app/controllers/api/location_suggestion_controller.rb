@@ -4,7 +4,11 @@ class Api::LocationSuggestionController < Api::ApplicationController
 
   # Caching saves Ordnance Survey Names API calls, which are rate limited per minute (see LocationSuggestion).
   # Only 200 responses are cached, so the 503 below, for suggestions missing because Ordnance Survey failed, is not.
-  caches_action :show
+  # The key carries a version because the production cache never expires entries: without it, suggestions cached from
+  # Google Places (streets, businesses, places outside England) would still be served. Change it to discard all entries.
+  CACHE_VERSION = "ordnance-survey-1".freeze
+  # A proc, because the gem would call Hash#to_proc on a hash and ignore it.
+  caches_action :show, cache_path: proc { { cache_version: CACHE_VERSION } }
 
   def show
     location_suggestion = LocationSuggestion.new(location)

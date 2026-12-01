@@ -647,6 +647,17 @@ RSpec.describe Geocoding, geocode: true do
         end
       end
 
+      context "when Ordnance Survey fails and Google answers" do
+        before { stub_request(:get, os_url).to_timeout }
+
+        it "uses Google's answer without caching it, as Ordnance Survey may answer next time" do
+          allow(Rails.cache).to receive(:write)
+
+          expect(subject.coordinates).to eq([54.54109829999999, -1.0450767])
+          expect(Rails.cache).not_to have_received(:write)
+        end
+      end
+
       context "when Ordnance Survey has no exact match and Google returns status OVER_QUERY_LIMIT" do
         let(:os_entries) { [os_entry.merge("NAME1" => "A different name")] }
         let(:google_response) { { status: 200, body: { status: "OVER_QUERY_LIMIT", results: [] }.to_json } }
