@@ -15,10 +15,10 @@ class Geocoding
     # How far from the locality in a search such as "Bolton Abbey, Skipton" a place can be.
     LOCALITY_RADIUS_KM = 20
 
-    # `segments` are the comma-separated parts of the search, `postcode` the one that is a postcode, if any.
-    def initialize(segments:, postcode:, results:)
+    # `segments` are the comma-separated parts of the search. A part that is a postcode makes it a postcode search.
+    def initialize(segments:, results:)
       @segments = segments
-      @postcode = postcode
+      @postcode = segments.find { |segment| UK_POSTCODE.match?(segment) }
       @results = results
     end
 

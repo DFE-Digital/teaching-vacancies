@@ -11,15 +11,9 @@ class Api::LocationSuggestionController < Api::ApplicationController
   caches_action :show, cache_path: proc { { cache_version: CACHE_VERSION } }
 
   def show
-    location_suggestion = LocationSuggestion.new(location)
-    suggestions, matched_terms = location_suggestion.suggest_locations
-    return render(json: { error: "Location suggestions are unavailable" }, status: :service_unavailable) if location_suggestion.ordnance_survey_failed?
-
-    render json: {
-      query: location,
-      suggestions: suggestions,
-      matched_terms: matched_terms,
-    }
+    render json: { query: location, suggestions: LocationSuggestion.new(location).suggest_locations }
+  rescue Geocoding::OrdnanceSurvey::Unavailable
+    render json: { error: "Location suggestions are unavailable" }, status: :service_unavailable
   end
 
   private
