@@ -44,6 +44,8 @@ config/localhost/https/*.crt
 /spec/*
 !/spec/factories
 # Attached to upload-form vacancies when seeding review apps
+!/spec/fixtures
+!/spec/fixtures/files
 !/spec/fixtures/files/blank_job_spec.pdf
 /test/tmp/
 /test/version_tmp/
