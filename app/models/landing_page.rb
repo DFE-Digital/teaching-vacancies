@@ -2,7 +2,7 @@ class LandingPage
   COUNT_CACHE_DURATION = 3.hours
   COUNT_CACHE_VARIATION_SECONDS = 300
 
-  attr_reader :slug, :criteria, :banner_image, :hidden_filters
+  attr_reader :slug, :banner_image, :hidden_filters
 
   def self.exists?(slug)
     Rails.application.config.landing_pages.key?(slug.to_sym)
@@ -34,8 +34,14 @@ class LandingPage
   def initialize(slug, criteria)
     @slug = slug.to_s
     @banner_image = criteria[:banner_image]
-    @criteria = criteria
     @hidden_filters = criteria[:hidden_filters] || []
+    @criteria = criteria.except(:location, :radius)
+    @location = criteria[:location]
+    @radius = criteria[:radius]
+  end
+
+  def criteria
+    @criteria.merge(location: @location, radius: @radius)
   end
 
   # simplecov:disable
@@ -48,6 +54,7 @@ class LandingPage
     ) do
       fail_safe(0) do
         scope = Search::VacancySearch.new(@criteria).vacancies
+        scope = scope.search_by_location(@location, @radius) if @location.present? && @radius.present?
         scope.size
       end
     end
