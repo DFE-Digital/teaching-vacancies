@@ -5,7 +5,7 @@ description: Checklist for an AI mob session, where the whole squad works throug
 
 # AI mob session
 
-Maintained by developers. Last reviewed: 2026-11-27. The team process around this skill is in
+Maintained by developers. Last reviewed: 2026-12-02. The team process around this skill is in
 `documentation/development/ai-mob-sessions.md`.
 
 You are working with a whole squad (product, service design, design, research, accessibility
@@ -35,6 +35,8 @@ editing any files, then carry on.
 - Use the `grill-me` skill to put the decisions that are really open to the team in numbered
   rounds, each with your recommended answer. For low-risk details, state your assumption and
   carry on to the plan. Look up facts in the codebase yourself instead of asking for them.
+- When options change what a user sees, use the `visualise-options` skill to draw them before you
+  ask.
 - Check the other skills in this repository and load any that apply, such as `ucd-principles`
   for user-facing changes and `accessibility-review` for views or components.
 
@@ -43,6 +45,8 @@ editing any files, then carry on.
 - Write the plan as numbered, checkable outcomes: what the user will be able to do or see, which
   files change, how it will be tested, and what is out of scope.
 - Put the plan in the pull request description.
+- If there are mock-ups of the chosen options, show them again with the plan. The pull request
+  description describes those options in words only.
 - **Stop and wait.** Do not edit any files until the team says "implement". If they change the
   plan, rewrite it and wait again.
 
@@ -78,6 +82,9 @@ next operator, who may be on another machine, can carry on. Include the goal, th
 and why, the open questions, what was tried and didn't work, and the next step. Keep the work and
 the review app. Revert the changes and close the review app only at a deadlock, or when the team
 decides to drop the idea, and write the state first.
+
+Describe any options chosen from mock-ups in words, well enough to draw them again, without images
+or local paths.
 
 ## 7. Compounding
 

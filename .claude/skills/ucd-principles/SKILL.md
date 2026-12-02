@@ -35,4 +35,6 @@ Drafted by the AI agent from the codebase. Not yet reviewed by UCD.
 
 ## Agreed rules
 
-None yet.
+- When asking the team to choose between options users will see, show them as mock-ups using the
+  `visualise-options` skill. Comparing pictures is faster and more accurate than reading
+  descriptions.
