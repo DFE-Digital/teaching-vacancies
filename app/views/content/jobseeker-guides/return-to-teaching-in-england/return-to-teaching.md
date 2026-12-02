@@ -34,7 +34,7 @@ Explore these resources on workload, wellbeing and flexible working to help you 
 * [looking after their mental health](https://www.gov.uk/guidance/education-staff-wellbeing-charter)
 * enabling [flexible working opportunities](https://www.gov.uk/government/collections/flexible-working-resources-for-teachers-and-schools)
 
-## Other things to consider
+## Other things to consider when getting back into teaching
 
 Getting back into teaching provides you with a chance to consider other things like:
 
@@ -48,4 +48,4 @@ You may find it useful to know how to:
   * [check salaries and other benefits](https://getintoteaching.education.gov.uk/salaries-and-benefits)
   * [ensure your pension is up to date](https://www.teacherspensions.co.uk/members/working-life/deferring-your-pension/return-to-pensionable-service.aspx)
 
-Find out how to [return to teaching by visiting our step-by-step guide](/jobseeker-guides/return-to-teaching-in-england/return-to-teaching-step-by-step) and browse vacancies [here](https://teaching-vacancies.service.gov.uk/).
+Find out how to return to teaching by visiting our step-by-step guide and browse vacancies [here](https://teaching-vacancies.service.gov.uk/).
