@@ -13,12 +13,6 @@ class Jobseekers::SubscriptionForm < BaseForm
                 :subjects,
                 :phases,
                 :working_patterns,
-                :teaching_job_role_options,
-                :support_job_role_options,
-                :visa_sponsorship_availability_options,
-                :ect_status_options,
-                :phase_options,
-                :working_pattern_options,
                 :organisation_slug,
                 :campaign,
                 :user_name
@@ -80,10 +74,6 @@ class Jobseekers::SubscriptionForm < BaseForm
 
   def set_facet_options
     @visa_sponsorship_availability_options =  [["true", I18n.t("jobs.filters.visa_sponsorship_availability.subscriptions")]]
-    @teaching_job_role_options = Vacancy::TEACHING_JOB_ROLES.map { |option| [option, I18n.t("helpers.label.publishers_job_listing_job_role_form.teaching_job_role_options.#{option}")] }
-    @support_job_role_options = Vacancy::SUPPORT_JOB_ROLES.map { |option| [option, I18n.t("helpers.label.publishers_job_listing_job_role_form.support_job_role_options.#{option}")] }
-    @phase_options = Vacancy.phases.keys.map { |option| [option, I18n.t("helpers.label.publishers_job_listing_education_phases_form.phases_options.#{option}")] }
-    @ect_status_options = %w[ect_suitable qts_not_needed].map { |ect_type| [ect_type, I18n.t("jobs.filters.#{ect_type}")] }
     @working_pattern_options = WORKING_PATTERN_FILTER_OPTIONS.map do |option|
       [option, I18n.t("helpers.label.publishers_job_listing_contract_information_form.working_patterns_options.#{option}")]
     end

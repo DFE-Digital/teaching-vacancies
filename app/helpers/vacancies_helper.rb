@@ -256,6 +256,55 @@ module VacanciesHelper
     end
   end
 
+  def organisation_type_options
+    [
+      [I18n.t("helpers.label.publishers_job_listing_contract_information_form.organisation_type_options.academy"), "includes free schools"],
+      [I18n.t("helpers.label.publishers_job_listing_contract_information_form.organisation_type_options.local_authority"), nil],
+      [I18n.t("helpers.label.publishers_job_listing_contract_information_form.organisation_type_options.colleges"), nil],
+    ]
+  end
+
+  def ect_status_options
+    %w[ect_suitable qts_not_needed].map { |ect_type| [ect_type, I18n.t("jobs.filters.#{ect_type}")] }
+  end
+
+  def phase_options
+    Vacancy.phases.keys.map do |option|
+      [option, I18n.t("helpers.label.publishers_job_listing_education_phases_form.phases_options.#{option}")]
+    end
+  end
+
+  WORKING_PATTERN_FILTER_OPTIONS = %w[full_time part_time job_share].freeze
+
+  def working_pattern_options
+    WORKING_PATTERN_FILTER_OPTIONS.map do |option|
+      [option, I18n.t("helpers.label.publishers_job_listing_contract_information_form.working_patterns_options.#{option}")]
+    end
+  end
+
+  def visa_sponsorship_availability_options
+    [["true", I18n.t("jobs.filters.visa_sponsorship_availability.option")]]
+  end
+
+  QuickApplyOptions = Data.define(:hint, :first, :last)
+  private_constant :QuickApplyOptions
+
+  def quick_apply_options
+    [
+      QuickApplyOptions.new(
+        first: "quick_apply",
+        last: I18n.t("helpers.label.publishers_job_listing_applying_for_the_job_form.quick_apply"),
+        hint: I18n.t("helpers.label.publishers_job_listing_applying_for_the_job_form.quick_apply_hint"),
+      ),
+    ]
+  end
+
+  def school_type_options
+    %w[faith_school special_school].map do |school_type|
+      [school_type, I18n.t("organisations.filters.#{school_type}")]
+    end
+  end
+
   private
 
   def request_referrer

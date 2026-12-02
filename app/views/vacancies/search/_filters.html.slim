@@ -3,28 +3,28 @@ ruby:
     visa_sponsorship_availability: {
       legend: t("jobs.filters.visa_sponsorship_availability.legend"),
       selected: form.visa_sponsorship_availability,
-      options: form.visa_sponsorship_availability_options,
+      options: visa_sponsorship_availability_options,
       value_method: :first,
       selected_method: :last,
     },
     teaching_job_roles: {
       legend: t("jobs.filters.teaching_job_roles"),
       selected: form.teaching_job_roles,
-      options: form.teaching_job_role_options,
+      options: teaching_job_roles_options,
       value_method: :first,
       selected_method: :last,
     },
     support_job_roles: {
       legend: t("jobs.filters.support_job_roles"),
       selected: form.support_job_roles,
-      options: form.support_job_role_options,
+      options: support_job_roles_options,
       value_method: :first,
       selected_method: :last,
     },
     phases: {
       legend: t("jobs.filters.phases"),
       selected: form.phases,
-      options: form.phase_options,
+      options: phase_options,
       value_method: :first,
       selected_method: :last,
     },
@@ -38,35 +38,35 @@ ruby:
     ect_statuses: {
       legend: t("jobs.filters.ect_status"),
       selected: form.ect_statuses,
-      options: form.ect_status_options,
+      options: ect_status_options,
       value_method: :first,
       selected_method: :last,
     },
     organisation_types: {
       legend: t("jobs.filters.organisation_type"),
       selected: form.organisation_types,
-      options: form.organisation_type_options,
+      options: organisation_type_options,
       value_method: :first,
       selected_method: :first,
     },
     school_types: {
       legend: t("jobs.filters.school_type"),
       selected: form.school_types,
-      options: form.school_type_options,
+      options: school_type_options,
       value_method: :first,
       selected_method: :last,
     },
     working_patterns: {
       legend: t("jobs.filters.working_patterns"),
       selected: form.working_patterns,
-      options: form.working_pattern_options,
+      options: working_pattern_options,
       value_method: :first,
       selected_method: :last,
     },
     quick_apply: {
       legend: t("jobs.filters.quick_apply"),
       selected: form.quick_apply,
-      options: form.quick_apply_options,
+      options: quick_apply_options,
       value_method: :first,
       selected_method: :last,
     },
@@ -83,21 +83,21 @@ ruby:
           - rb.with_group(**filter_type, key: filter_key, remove_filter_link: { url_helper: :jobs_path, params: vacancies_search.active_criteria })
 
     - unless hidden_filters&.include?("visa_sponsorship")
-      - filters_component.with_group key: "visa_sponsorship_availability", component: f.govuk_collection_check_boxes(:visa_sponsorship_availability, form.visa_sponsorship_availability_options, :first, :last, small: true, legend: { text: t("jobs.filters.visa_sponsorship_availability.legend") }, hint: nil)
+      - filters_component.with_group key: "visa_sponsorship_availability", component: f.govuk_collection_check_boxes(:visa_sponsorship_availability, visa_sponsorship_availability_options, :first, :last, small: true, legend: { text: t("jobs.filters.visa_sponsorship_availability.legend") }, hint: nil)
 
     = render "/vacancies/search/job_roles_filters", filters_component: filters_component, f: f, form: form
 
-    - filters_component.with_group key: "education_phase", component: f.govuk_collection_check_boxes(:phases, form.phase_options, :first, :last, small: true, legend: { text: t("jobs.filters.phases") }, hint: nil)
+    - filters_component.with_group key: "education_phase", component: f.govuk_collection_check_boxes(:phases, phase_options, :first, :last, small: true, legend: { text: t("jobs.filters.phases") }, hint: nil)
 
     - unless hidden_filters&.include?("subjects")
       = render "shared/subjects_filter", filters_component: filters_component, f: f, subject_options: filter_types.fetch(:subjects).fetch(:options)
 
     - unless hidden_filters&.include?("ect_statuses")
       - filters_component.with_group key: "ect_statuses",
-        component: f.govuk_collection_check_boxes(:ect_statuses, form.ect_status_options, :first, :last,
+        component: f.govuk_collection_check_boxes(:ect_statuses, ect_status_options, :first, :last,
           small: true, legend: { text: t("jobs.filters.ect_status") }, hint: nil)
 
-    - filters_component.with_group key: "organisation_types", component: f.govuk_collection_check_boxes(:organisation_types, form.organisation_type_options, :first, :first, :last, small: true, legend: { text: t("jobs.filters.organisation_type") }, hint: nil)
-    - filters_component.with_group key: "school_types", component: f.govuk_collection_check_boxes(:school_types, f.object.school_type_options, :first, :last, small: true, legend: { text: t("jobs.filters.school_type") }, hint: nil)
-    - filters_component.with_group key: "working_patterns", component: f.govuk_collection_check_boxes(:working_patterns, form.working_pattern_options, :first, :last, small: true, legend: { text: t("jobs.filters.working_patterns") }, hint: nil)
-    - filters_component.with_group key: "quick_apply", component: f.govuk_collection_check_boxes(:quick_apply, form.quick_apply_options, :first, :last, :hint, small: true, legend: { text: t("jobs.filters.quick_apply") }, hint: nil)
+    - filters_component.with_group key: "organisation_types", component: f.govuk_collection_check_boxes(:organisation_types, organisation_type_options, :first, :first, :last, small: true, legend: { text: t("jobs.filters.organisation_type") }, hint: nil)
+    - filters_component.with_group key: "school_types", component: f.govuk_collection_check_boxes(:school_types, school_type_options, :first, :last, small: true, legend: { text: t("jobs.filters.school_type") }, hint: nil)
+    - filters_component.with_group key: "working_patterns", component: f.govuk_collection_check_boxes(:working_patterns, working_pattern_options, :first, :last, small: true, legend: { text: t("jobs.filters.working_patterns") }, hint: nil)
+    - filters_component.with_group key: "quick_apply", component: f.govuk_collection_check_boxes(:quick_apply, quick_apply_options, :first, :last, :hint, small: true, legend: { text: t("jobs.filters.quick_apply") }, hint: nil)
