@@ -1,6 +1,49 @@
 require "rails_helper"
 
 RSpec.describe VacanciesHelper do
+  describe "#search_summary_text" do
+    subject { helper.search_summary_text(vacancies_search) }
+
+    let(:vacancies_search) { instance_double(Search::VacancySearch, keyword:, location:, radius:, organisation_slug:) }
+    let(:keyword) { "maths" }
+    let(:location) { "Leeds" }
+    let(:radius) { "10" }
+    let(:organisation_slug) { nil }
+
+    it { is_expected.to eq("maths · Leeds · within 10 miles") }
+
+    context "when the radius is 1 mile" do
+      let(:radius) { "1" }
+
+      it { is_expected.to eq("maths · Leeds · within 1 mile") }
+    end
+
+    context "when searching this area only" do
+      let(:radius) { "0" }
+
+      it { is_expected.to eq("maths · Leeds") }
+    end
+
+    context "when there is no keyword" do
+      let(:keyword) { "" }
+
+      it { is_expected.to eq("Leeds · within 10 miles") }
+    end
+
+    context "when searching an organisation's jobs" do
+      let(:organisation_slug) { "a-school" }
+
+      it { is_expected.to eq("maths") }
+    end
+
+    context "when there is no keyword or location" do
+      let(:keyword) { nil }
+      let(:location) { nil }
+
+      it { is_expected.to be_nil }
+    end
+  end
+
   describe "#humanize_array" do
     subject { helper.humanize_array(items) }
 

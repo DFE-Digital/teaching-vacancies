@@ -29,18 +29,54 @@ RSpec.describe "vacancies/index" do
     let(:landing_page) { LandingPage["part-time-potions-and-sorcery-teacher-jobs"] }
     let(:search_criteria) { {} }
 
-    describe "mobile filters" do
-      it_behaves_like "a rendered mobile search filter component",
-                      { visa_sponsorship_availability: %w[true] },
-                      I18n.t("jobs.filters.visa_sponsorship_availability.option")
-    end
-
     describe "landing pages" do
       it "contains the expected content and vacancies" do
         expect(rendered).to have_css("h1", text: "Jobs (1)")
         expect(rendered).to have_link("Head of Hogwarts")
         expect(rendered).to have_link(vacancy.job_title.to_s)
         expect(rendered).to have_css("p", text: school.name)
+      end
+    end
+  end
+
+  context "without a landing page" do
+    let(:landing_page) { nil }
+    let(:summary) { "details.search-summary[data-controller='search-summary']" }
+    let(:filters_toggle) { ".search-toolbar .panel-component.js-action a.panel-component__toggle" }
+
+    context "with a keyword and a filter" do
+      let(:search_criteria) { { keyword: "Hogwarts", working_patterns: %w[part_time] } }
+
+      it "summarises the search and lets the user change it" do
+        expect(index_view).to have_css("#{summary}[open][data-search-summary-collapsible-value='true'] summary", text: "Hogwarts")
+        expect(index_view).to have_css("#{summary} summary", text: I18n.t("jobs.search_summary.change"))
+        expect(index_view).to have_css("#{summary} #keyword-field")
+      end
+
+      it "shows the number of filters on the filters button and no filter tags outside the panel" do
+        expect(index_view).to have_css(filters_toggle, text: I18n.t("jobs.search.filters_toggle", count: 1))
+        expect(index_view).to have_no_css(".panel-component .filters-list")
+      end
+
+      it "shows the job alert link under the heading for desktop and after the results for mobile" do
+        expect(index_view).to have_css("p.search-results__desktop-only", text: I18n.t("subscriptions.link.text"))
+        expect(index_view).to have_css("#search-results p.search-results__mobile-only", text: I18n.t("subscriptions.link.text"))
+      end
+    end
+
+    context "with no keyword, location or filters" do
+      let(:search_criteria) { {} }
+
+      it "keeps the search open" do
+        expect(index_view).to have_css("#{summary}[open][data-search-summary-collapsible-value='false'] summary", text: I18n.t("jobs.search_summary.empty"))
+      end
+
+      it "shows the filters button without a count" do
+        expect(index_view).to have_css(filters_toggle, exact_text: I18n.t("jobs.search.filters_toggle", count: 0))
+      end
+
+      it "does not show the job alert link" do
+        expect(index_view).to have_no_link(I18n.t("subscriptions.link.text"))
       end
     end
   end

@@ -106,6 +106,36 @@ RSpec.describe "Jobseekers can search for jobs on the jobs index page" do
     end
   end
 
+  context "when searching on a small screen" do
+    let!(:original_window_size) { page.current_window.size }
+
+    before do
+      page.current_window.resize_to(375, 667)
+      visit jobs_path(keyword: "Teacher", visa_sponsorship_availability: %w[true])
+    end
+
+    after do
+      page.current_window.resize_to(*original_window_size)
+    end
+
+    scenario "the search is summarised and can be changed", :js do
+      expect(page).to have_css(".search-summary summary", text: "Teacher")
+      expect(page).to have_no_field("Keyword")
+      expect(page).to have_link(I18n.t("jobs.search.filters_toggle", count: 1))
+
+      find(".search-summary summary").click
+      fill_in "Keyword", with: "Physics"
+      click_on I18n.t("buttons.search")
+
+      expect(page).to have_css(".search-summary summary", text: "Physics")
+      expect(page).to have_content(job1.job_title)
+    end
+
+    it "passes a11y", :a11y do
+      expect(page).to be_axe_clean
+    end
+  end
+
   describe "clearing filters" do
     before do
       visit jobs_path
