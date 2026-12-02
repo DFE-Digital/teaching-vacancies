@@ -28,7 +28,7 @@ Flexible working options vary between schools and roles. Check vacancy details a
 
 ## Advice and support for returning teachers
 
-The Department for Education (DfE) has been taking action to help schools support teachers with:
+Explore these resources on workload, wellbeing and flexible working to help you prepare questions about how a prospective school supports its staff: 
 
 * [improving workload and wellbeing](https://www.gov.uk/guidance/improve-workload-and-wellbeing-for-school-staff)
 * [looking after their mental health](https://www.gov.uk/guidance/education-staff-wellbeing-charter)
