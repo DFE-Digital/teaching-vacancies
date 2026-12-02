@@ -13,9 +13,9 @@ card-image: "/content-assets/jobseeker-guides/return-to-teaching-in-england/retu
 
 If you have previously taught or trained to teach in the UK and are considering returning to teaching in England, this guidance will help you understand your options and prepare. 
 
-Explore the step-by-step guide for help with refreshing your knowledge, gaining classroom experience, finding a role and preparing your application and interview. Start with the sections relevant to you. 
+Explore the [step-by-step guide](https://teaching-vacancies.service.gov.uk/jobseeker-guides/return-to-teaching-in-england/return-to-teaching-step-by-step) for help with refreshing your knowledge, gaining classroom experience, finding a role and preparing your application and interview. Start with the sections relevant to you. 
 
-If you trained to teach in the UK and are a UK citizen currently working abroad, find out about returning to England to teach. 
+If you trained to teach in the UK and are a UK citizen currently working abroad, find out about [returning to England to teach](https://teaching-vacancies.service.gov.uk/jobseeker-guides/return-to-teaching-in-england/return-to-england-after-teaching-overseas). 
 
 ## Get back into teaching
 Returning to teaching after a break might be easier than you think.
