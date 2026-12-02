@@ -4,7 +4,6 @@ RSpec.shared_examples "a search using polygons" do
   it "sets the correct attributes" do
     buffered_polygon = LocationPolygon.buffered(expected_radius).find_by(name: location_polygon.name)
     expect(subject.polygon.area).to eq(buffered_polygon.area)
-    expect(subject.location_filter).to eq({})
     expect(subject.radius).to eq(expected_radius)
   end
 end
@@ -45,12 +44,9 @@ RSpec.describe Search::LocationBuilder do
 
       before { allow(radius_builder).to receive(:polygon).and_return(nil) }
 
-      it "sets radius attribute, and location filter around the location" do
+      it "sets radius attribute, and point coordinates for the location" do
         expect(subject.polygon).to be_nil
-        expect(subject.location_filter).to eq({
-          point_coordinates: Geocoder::DEFAULT_STUB_COORDINATES,
-          radius: radius_in_metres,
-        })
+        expect(subject.point_coordinates).to eq(Geocoder::DEFAULT_STUB_COORDINATES)
         expect(subject.radius).to eq(expected_radius)
       end
     end
@@ -58,10 +54,10 @@ RSpec.describe Search::LocationBuilder do
     context "when a nationwide location is specified" do
       let(:location) { Search::LocationBuilder::NATIONWIDE_LOCATIONS.sample }
 
-      it "does not set location filters" do
+      it "does not set location coordinates" do
         expect(subject.location).to be_nil
         expect(subject.polygon).to be_nil
-        expect(subject.location_filter).to eq({})
+        expect(subject.point_coordinates).to be_nil
       end
     end
   end

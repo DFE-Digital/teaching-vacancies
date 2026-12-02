@@ -1301,7 +1301,7 @@ app/controllers/subscriptions_controller.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 94.87
+    percent: 94.11
     missed: 2
 app/controllers/support_requests_controller.rb:
   lines:
@@ -6996,8 +6996,8 @@ app/views/publishers/vacancies/summary.html.slim:
     missed: 2
 app/views/publishers/vacancies/vacancy_form_partials/_submit.html.slim:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 85.71
+    missed: 1
   branches:
     percent: 100.0
     missed: 0
