@@ -59,18 +59,18 @@ module Search
 
     def scope
       scope = scope_without_location
-      sort_by_distance = sort.by == "distance"
-      scope = scope.search_by_location(location, radius, polygon:, sort_by_distance:) if location
+      scope = scope.search_by_location(location, radius, polygon:, sort_by_distance: sort.by == "distance") if location
       # if sort_by_distance is true then the sorting is handled by the search_by_filter method so we do not re-order here.
-      scope = order_scope(scope) unless sort_by_distance
-      scope
+      order_scope(scope)
     end
 
     def order_scope(scope)
       # only re-order the query if sort is a valid db column
-      return scope unless sort.by_db_column?
-
-      scope.reorder(sort.db_column_name => sort.order)
+      if sort.by_db_column?
+        scope.reorder(sort.db_column_name => sort.order)
+      else
+        scope
+      end
     end
   end
 end

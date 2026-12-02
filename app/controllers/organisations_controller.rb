@@ -14,8 +14,8 @@ class OrganisationsController < ApplicationController
   def index
     @school_search = Search::SchoolSearch.new(@search_form.to_h, scope: Organisation.visible_to_jobseekers.where.not(detailed_school_type: School::FE_DETAILED_SCHOOL_TYPE))
     @wider_search_suggestions = Search::WiderSuggestionsBuilder.call(scope: @school_search.scope_without_location,
-                                                                     location: @school_search.location,
-                                                                     radius: @school_search.radius,
+                                                                     location: @search_form.location,
+                                                                     radius: @search_form.radius,
                                                                      polygon: @school_search.polygon)
     @pagy, @schools = pagy(@school_search.organisations.order(:name))
   end
