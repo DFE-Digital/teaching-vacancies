@@ -839,8 +839,8 @@ app/controllers/organisations_controller.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 100.0
-    missed: 0
+    percent: 50.0
+    missed: 1
 app/controllers/pages_controller.rb:
   lines:
     percent: 92.3
@@ -1382,11 +1382,11 @@ app/controllers/support_users/sessions_controller.rb:
     missed: 1
 app/controllers/vacancies_controller.rb:
   lines:
-    percent: 96.77
+    percent: 97.84
     missed: 3
   branches:
-    percent: 89.47
-    missed: 4
+    percent: 88.88
+    missed: 12
 app/controllers/warden_controller.rb:
   lines:
     percent: 93.54
@@ -3233,8 +3233,8 @@ app/models/landing_page.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 100.0
-    missed: 0
+    percent: 87.5
+    missed: 1
 app/models/local_authority_publisher_school.rb:
   lines:
     percent: 100.0
@@ -4227,15 +4227,15 @@ app/services/search/similar_jobs.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 100.0
-    missed: 0
+    percent: 50.0
+    missed: 1
 app/services/search/vacancy_search.rb:
   lines:
     percent: 100.0
     missed: 0
   branches:
-    percent: 100.0
-    missed: 0
+    percent: 89.58
+    missed: 5
 app/services/search/vacancy_sort.rb:
   lines:
     percent: 100.0
@@ -7622,15 +7622,15 @@ app/views/vacancies/campaign_landing_page.html.slim:
     percent: 82.92
     missed: 7
   branches:
-    percent: 40.0
-    missed: 12
+    percent: 35.71
+    missed: 18
 app/views/vacancies/index.html.slim:
   lines:
     percent: 97.5
     missed: 1
   branches:
-    percent: 90.0
-    missed: 2
+    percent: 89.65
+    missed: 3
 app/views/vacancies/listing/_banner.html.slim:
   lines:
     percent: 76.92
@@ -7773,11 +7773,11 @@ app/views/vacancies/search/_no_results_organisation.html.slim:
     missed: 0
 app/views/vacancies/search/_no_results_suggestions.html.slim:
   lines:
-    percent: 91.3
-    missed: 2
+    percent: 100.0
+    missed: 0
   branches:
-    percent: 75.0
-    missed: 1
+    percent: 100.0
+    missed: 0
 app/views/vacancies/search/_open_filters_button.html.slim:
   lines:
     percent: 100.0

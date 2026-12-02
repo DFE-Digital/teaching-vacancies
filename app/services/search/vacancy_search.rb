@@ -59,6 +59,7 @@ module Search
 
     def scope
       scope = scope_without_location
+
       scope = scope.search_by_location(location, radius, polygon:, sort_by_distance: sort.sort_by == "distance") if location
 
       # only re-order the query if sort is a valid db column
