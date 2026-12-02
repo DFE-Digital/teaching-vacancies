@@ -7,9 +7,9 @@ navigator: they watch the wider system and the result in a review app, and give 
 through the operator. Start with the whole squad, then use what the team sees about who adds
 value to decide whether fewer people are needed.
 
-This page covers how a session runs, how the team turns what it knows into rules the agent
-follows (**AI compounding**), and how we measure whether the experiment works. Everything
-recorded here, and in the skills it describes, is public: see [Public-safety rule](#public-safety-rule).
+This page covers how a session runs and how the team turns what it knows into rules the agent
+follows (**AI compounding**). Everything recorded here, and in the skills it describes, is
+public: see [Public-safety rule](#public-safety-rule).
 
 ## Choosing work and what to expect
 
@@ -24,11 +24,18 @@ recorded here, and in the skills it describes, is public: see [Public-safety rul
 
 ## Before you start
 
-- Start the session in normal mode, on the default Copilot Fusion model. Nothing about the model
-  is fixed in the repository.
+- Choose a strong reasoning model before typing anything, and don't use Auto. Auto picks a model
+  from the opening prompt, which can look simple before the real complexity surfaces. A session
+  takes several people's time, so the model's cost hardly matters. Nothing about the model is
+  fixed in the repository.
 - Check you are on a clean, up-to-date `main`.
+- Make the first prompt the whole problem, not just "this is an AI mob session": the goal, the
+  constraints and the open questions, so the agent plans from the full picture.
+- Start the session in normal mode, so the agent can open the review app pull request.
 - After the agent opens the review app pull request, switch the session to `/plan` mode for the
   grilling and planning. Leave plan mode when the team says "implement".
+- If the problem turns out harder than expected, switch to a stronger model before the team says
+  "implement".
 
 ## What does not change
 
@@ -141,30 +148,3 @@ Before adding a rule, remove:
 - unpublished research findings
 
 Record the general principle. If the evidence behind it can't be published, leave it out.
-
-## Measuring the experiment
-
-We want evidence, not a feeling of productivity. The measure is a proposal until the team agrees
-it. One candidate is cycle time, from pull request creation to merge, for `ai-mob` pull requests
-against other merged pull requests from the same period. Mob pull requests are opened at the
-start of a session, while others are often opened after the work has started, so this isn't like
-for like. Time from starting the work to production is a fairer alternative if it can be
-measured.
-
-```bash
-gh pr list --state merged --label ai-mob --limit 200 --json createdAt,mergedAt \
-  --jq '[.[] | ((.mergedAt | fromdate) - (.createdAt | fromdate)) / 86400] | sort | {prs: length, median_days: .[length / 2 | floor]}'
-```
-
-```bash
-gh pr list --state merged --limit 200 --search "-label:ai-mob -label:ai-compounding -author:app/dependabot merged:>=YYYY-MM-DD" --json createdAt,mergedAt \
-  --jq '[.[] | ((.mergedAt | fromdate) - (.createdAt | fromdate)) / 86400] | sort | {prs: length, median_days: .[length / 2 | floor]}'
-```
-
-Cycle time alone flatters small changes, so also track:
-
-- how many `ai-mob` pull requests were merged and how many were closed unmerged
-- issues found in code review or CI after the session
-- person-hours spent in the session, not just elapsed time
-- how many `ai-compounding` pull requests each session produced. If there are none, compounding
-  isn't happening.
