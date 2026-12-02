@@ -159,11 +159,7 @@ RSpec.configure do |config|
     WebMock.disable_net_connect!(allow_localhost: true, allow: ALLOWED_HOSTS)
   end
 
-  config.before do
-    allow(Google::Cloud::Bigquery).to receive(:new).and_return(
-      double("BigQuery", dataset: double("BigQuery dataset", table: double.as_null_object)),
-    )
-
+  config.before(:each, :stub_google_maps) do
     stub_request(:get, %r{maps.googleapis.com/maps/api/place/autocomplete}).to_return(status: 200, body: '{"predictions": []}', headers: {})
   end
 

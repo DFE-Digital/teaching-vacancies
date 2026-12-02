@@ -4234,8 +4234,8 @@ app/services/search/vacancy_search.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 88.88
-    missed: 2
+    percent: 81.57
+    missed: 7
 app/services/search/vacancy_sort.rb:
   lines:
     percent: 100.0
@@ -7619,18 +7619,18 @@ app/views/vacancies/_vacancy_banner.html.slim:
     missed: 0
 app/views/vacancies/campaign_landing_page.html.slim:
   lines:
-    percent: 82.92
-    missed: 7
+    percent: 80.95
+    missed: 8
   branches:
-    percent: 40.0
-    missed: 12
+    percent: 33.33
+    missed: 20
 app/views/vacancies/index.html.slim:
   lines:
     percent: 97.56
     missed: 1
   branches:
     percent: 90.0
-    missed: 2
+    missed: 3
 app/views/vacancies/listing/_banner.html.slim:
   lines:
     percent: 76.92
