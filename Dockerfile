@@ -5,9 +5,9 @@
 # To find the current version of each package in the alpine image, search here:
 # https://pkgs.alpinelinux.org/packages?name=&branch=v3.24
 # These are packages we need over-and-beyond the base image
-ARG EXTRA_PACKAGES="imagemagick libpng libjpeg libxml2 libxslt=1.1.43-r4 tzdata shared-mime-info vips-poppler vips-magick proj-dev libpq=18.7-r0 postgresql18 openexr"
+ARG EXTRA_PACKAGES="imagemagick libpng libjpeg libxml2 libxslt tzdata shared-mime-info vips-poppler vips-magick proj-dev libpq postgresql18 openexr"
 # These are security patches to the base image
-ARG PROD_PACKAGES="libexpat=2.11.0-r0 libxslt=1.1.43-r4 libcrypto3=3.5.9-r1 libxml2=2.13.9-r5"
+ARG PROD_PACKAGES="busybox=1.37.0-r32"
 
 FROM ruby:4.0.10-alpine3.24 AS builder
 
