@@ -13,6 +13,7 @@ input=$(cat)
 for candidate in ruby \
   "$HOME/.local/share/mise/installs/ruby/$version/bin/ruby" \
   "$HOME/.rbenv/versions/$version/bin/ruby" \
+  "$HOME/.rvm/rubies/ruby-$version/bin/ruby" \
   "$HOME/.asdf/installs/ruby/$version/bin/ruby" \
   "$HOME/.rubies/ruby-$version/bin/ruby" \
   "/opt/rubies/ruby-$version/bin/ruby"; do
