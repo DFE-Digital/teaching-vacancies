@@ -22,7 +22,7 @@ gem "activerecord-postgis-adapter", ">= 10.0.1"
 gem "activerecord-session_store"
 gem "active_storage_validations"
 # Use Addressable::URI.heuristic_parse to parse string-based URLs
-gem "addressable", "< 2.10"
+gem "addressable", "< 2.11"
 gem "array_enum"
 gem "aws-sdk-s3"
 #  used during assets:precompile
