@@ -18,17 +18,13 @@ Explore the [step-by-step guide](https://teaching-vacancies.service.gov.uk/jobse
 If you trained to teach in the UK and are a UK citizen currently working abroad, find out about [returning to England to teach](https://teaching-vacancies.service.gov.uk/jobseeker-guides/return-to-teaching-in-england/return-to-england-after-teaching-overseas). 
 
 ## Get back into teaching
-Returning to teaching after a break might be easier than you think.
+Returning to teaching after a break might be easier than you think. 
 
-Time away and different life experiences can help give you a fresh perspective on being a teacher.
+A career break, and different life experiences, can help give you a fresh perspective on being a teacher. Schools are interested in recruiting former teachers like you. 
 
-Schools are interested in recruiting former teachers like you, so that you can continue your teaching career with them.
+A return to teaching provides you with an opportunity to take greater control of your career to shape a role that suits your skills, ambition and situation. 
 
-A return to teaching provides you with an opportunity to take greater control of your career to shape a role that suits your skills, ambition and situation.
-
-Flexible working options can also help you start back in a way that works for you. 
-
-Read the [step by step guide](/jobseeker-guides/return-to-teaching-in-england/return-to-teaching-step-by-step) to support your return to teaching.
+Flexible working options vary between schools and roles. Check vacancy details and discuss your needs with the school, including whether induction, mentoring or a gradual transition could support your return. 
 
 ## Advice and support for returning teachers
 
