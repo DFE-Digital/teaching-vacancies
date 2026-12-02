@@ -139,7 +139,7 @@ gem "rswag-api"
 gem "rswag-ui"
 # needed to make zipfiles - often in background jobs
 gem "rubyzip"
-gem "sentry-rails", "< 7.3.0"
+gem "sentry-rails"
 gem "solid_queue"
 # Skylight performance monitoring https://www.skylight.io/login
 gem "skylight"

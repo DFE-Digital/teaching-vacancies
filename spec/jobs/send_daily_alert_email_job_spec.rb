@@ -39,7 +39,14 @@ RSpec.describe SendDailyAlertEmailJob do
         end
 
         it "logs the job run statistics to Sentry" do
-          scope_mock = instance_double(Sentry::Scope).as_null_object
+          contexts = instance_double(Hash)
+          allow(contexts).to receive(:fetch).with(:active_job, {}).and_return({})
+          scope_mock = instance_double(Sentry::Scope, set_transaction_name: nil,
+                                                      transaction_name: nil,
+                                                      transaction_source: nil,
+                                                      contexts: contexts,
+                                                      set_contexts: nil,
+                                                      set_tags: nil)
 
           allow(Time).to receive(:current).and_return(Time.current, Time.current + 65)
           allow(Sentry).to receive(:capture_message)

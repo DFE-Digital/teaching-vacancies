@@ -7626,7 +7626,7 @@ app/views/vacancies/campaign_landing_page.html.slim:
     missed: 12
 app/views/vacancies/index.html.slim:
   lines:
-    percent: 97.5
+    percent: 97.56
     missed: 1
   branches:
     percent: 90.0
@@ -7773,7 +7773,7 @@ app/views/vacancies/search/_no_results_organisation.html.slim:
     missed: 0
 app/views/vacancies/search/_no_results_suggestions.html.slim:
   lines:
-    percent: 91.3
+    percent: 91.66
     missed: 2
   branches:
     percent: 75.0
