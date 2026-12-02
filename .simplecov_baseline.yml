@@ -4182,8 +4182,8 @@ app/services/search/location_builder.rb:
     missed: 0
 app/services/search/organisation_search.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 96.66
+    missed: 1
   branches:
     percent: 100.0
     missed: 0

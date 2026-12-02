@@ -78,7 +78,10 @@ class VacanciesController < ApplicationController
 
   def set_vacancies_after_search
     @vacancies_search = Search::VacancySearch.new(@form.to_hash, sort: @form.sort)
-    @wider_search_suggestions = Search::WiderSuggestionsBuilder.call(@vacancies_search)
+    @wider_search_suggestions = Search::WiderSuggestionsBuilder.call(scope_without_location: @vacancies_search.scope_without_location,
+                                                                     location: @vacancies_search.location,
+                                                                     radius: @vacancies_search.radius,
+                                                                     polygon: @vacancies_search.polygon)
     @pagy, vacancies = pagy(@vacancies_search.vacancies)
     @vacancies = vacancies.decorate
 
