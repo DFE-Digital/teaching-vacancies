@@ -13,6 +13,22 @@ require "view_component/test_helpers"
 require "webmock/rspec"
 require "axe-rspec"
 
+# Chrome 158 rejects "*" as the origin when Capybara clears browser storage.
+module ChromeStorageResetCompatibility
+  private
+
+  def execute_cdp(command, params = {})
+    return super unless command == "Storage.clearDataForOrigin" && params[:origin] == "*"
+
+    storage_types = params[:storageTypes].to_s.split(",")
+    super("Network.clearBrowserCookies") if storage_types.delete("cookies")
+
+    origin = Capybara.current_session.server&.base_url
+    super(command, params.merge(origin:, storageTypes: storage_types.join(","))) if origin && storage_types.any?
+  end
+end
+Capybara::Selenium::Driver::ChromeDriver.prepend(ChromeStorageResetCompatibility)
+
 # Stub Geocoder HTTP requests in specs
 Geocoder::DEFAULT_STUB_COORDINATES = [51.1789, -1.8262].freeze
 Geocoder::DEFAULT_LOCATION = "TE5 T1NG".freeze
