@@ -2,34 +2,22 @@ class Jobseekers::SearchForm
   include ActiveModel::Model
   include ActiveModel::Attributes
 
-  WORKING_PATTERN_FILTER_OPTIONS = %w[full_time part_time job_share].freeze
-
   attribute :radius, :integer
   attribute :location
 
-  attr_reader :ect_status_options,
-              :ect_statuses,
+  attr_reader :ect_statuses,
               :keyword,
               :organisation_slug,
-              :organisation_type_options,
               :organisation_types,
-              :phase_options,
               :phases,
               :quick_apply,
-              :quick_apply_options,
-              :school_type_options,
               :school_types,
               :sort,
               :subjects,
-              :subject_options,
               :teaching_job_roles,
-              :teaching_job_role_options,
               :support_job_roles,
-              :support_job_role_options,
               :total_filters,
               :visa_sponsorship_availability,
-              :visa_sponsorship_availability_options,
-              :working_pattern_options,
               :working_patterns
 
   def initialize(input_params = {})
@@ -37,7 +25,6 @@ class Jobseekers::SearchForm
     super(params.slice(:location).merge(radius: Search::RadiusBuilder.new(params[:location], params[:radius]).radius))
     set_filter_variables(params)
     @sort = Search::VacancySort.new(keyword: keyword, location: location).update(sort_by: params[:sort_by])
-    set_facet_options
     set_total_filters
     @filters_list = %i[visa_sponsorship_availability teaching_job_roles support_job_roles phases subjects ect_statuses organisation_types school_types working_patterns quick_apply]
   end
@@ -71,21 +58,6 @@ class Jobseekers::SearchForm
     params.transform_values { |value| value.respond_to?(:strip) ? value.strip : value }
   end
 
-  def set_facet_options
-    @visa_sponsorship_availability_options = [["true", I18n.t("jobs.filters.visa_sponsorship_availability.option")]]
-    @teaching_job_role_options = Vacancy::TEACHING_JOB_ROLES.map { |option| [option, I18n.t("helpers.label.publishers_job_listing_job_role_form.teaching_job_role_options.#{option}")] }
-    @support_job_role_options = Vacancy::SUPPORT_JOB_ROLES.map { |option| [option, I18n.t("helpers.label.publishers_job_listing_job_role_form.support_job_role_options.#{option}")] }
-    @phase_options = Vacancy.phases.keys.map { |option| [option, I18n.t("helpers.label.publishers_job_listing_education_phases_form.phases_options.#{option}")] }
-    @ect_status_options = %w[ect_suitable qts_not_needed].map { |ect_type| [ect_type, I18n.t("jobs.filters.#{ect_type}")] }
-    set_quick_apply_options
-    @working_pattern_options = WORKING_PATTERN_FILTER_OPTIONS.map do |option|
-      [option, I18n.t("helpers.label.publishers_job_listing_contract_information_form.working_patterns_options.#{option}")]
-    end
-    set_organisation_type_options
-    @school_type_options = %w[faith_school special_school].map { |school_type| [school_type, I18n.t("organisations.filters.#{school_type}")] }
-    @subject_options = VACANCY_SEARCH_SUBJECT_OPTIONS
-  end
-
   def set_filter_variables(params) # rubocop:disable Metrics/PerceivedComplexity, Metrics/CyclomaticComplexity
     @keyword = params[:keyword] || params[:subject]
     @landing_page = params[:landing_page]
@@ -115,26 +87,5 @@ class Jobseekers::SearchForm
       @organisation_types,
       @school_types,
     ].compact.sum(&:count)
-  end
-
-  def set_organisation_type_options
-    @organisation_type_options = [
-      [I18n.t("helpers.label.publishers_job_listing_contract_information_form.organisation_type_options.academy"), "includes free schools"],
-      [I18n.t("helpers.label.publishers_job_listing_contract_information_form.organisation_type_options.local_authority"), nil],
-      [I18n.t("helpers.label.publishers_job_listing_contract_information_form.organisation_type_options.colleges"), nil],
-    ]
-  end
-
-  QuickApplyOptions = Data.define(:hint, :first, :last)
-  private_constant :QuickApplyOptions
-
-  def set_quick_apply_options
-    @quick_apply_options = [
-      QuickApplyOptions.new(
-        first: "quick_apply",
-        last: I18n.t("helpers.label.publishers_job_listing_applying_for_the_job_form.quick_apply"),
-        hint: I18n.t("helpers.label.publishers_job_listing_applying_for_the_job_form.quick_apply_hint"),
-      ),
-    ]
   end
 end

@@ -1,0 +1,12 @@
+.divider-bottom
+  - if keyword.present?
+    .govuk-heading-m = t(".heading.keyword_html", keyword: keyword)
+  - else
+    .govuk-heading-m = t(".heading.no_keyword")
+  ul.govuk-list.govuk-list--bullet
+    - wider_search_suggestions.each do |wider_radius|
+      li = t(".suggestion_html",
+        search_link: govuk_link_to(t(".radius_distance", radius: wider_radius.first),
+          jobs_path(active_criteria.merge(radius: wider_radius.first)),
+          visually_hidden_suffix: t(".hidden", location: location)),
+        count: t(".results", count: wider_radius.last))

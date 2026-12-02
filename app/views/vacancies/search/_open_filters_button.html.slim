@@ -3,11 +3,21 @@
     = t("buttons.filters_toggle_panel")
 
   .filters-list.panel-component__toggle
+    - options_hash = { subjects: VACANCY_SEARCH_SUBJECT_OPTIONS,
+                       teaching_job_roles: teaching_job_roles_options,
+      support_job_roles: support_job_roles_options,
+      ect_statuses: ect_status_options,
+      working_patterns: working_pattern_options,
+      visa_sponsorship_availability: visa_sponsorship_availability_options,
+      phases: phase_options,
+      quick_apply: quick_apply_options,
+      school_types: school_type_options,
+      organisation_types:  organisation_type_options }
     h4 = t("shared.filter_group.filters_applied")
     = render FiltersComponent::RemoveFilterLinks.new do |component|
       - form.filters.each do |key, selected|
         - legend = nil
-        - options = form.public_send(:"#{key.to_s.singularize}_options")
+        - options = options_hash.fetch(key)
         - selected_method = :last
         - selected_method = :first if %i[subjects organisation_types].include?(key)
         - value_method = :first

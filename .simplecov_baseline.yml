@@ -1382,7 +1382,7 @@ app/controllers/support_users/sessions_controller.rb:
     missed: 1
 app/controllers/vacancies_controller.rb:
   lines:
-    percent: 96.73
+    percent: 96.77
     missed: 3
   branches:
     percent: 89.47
@@ -2446,7 +2446,7 @@ app/helpers/status_tag_helper.rb:
     missed: 0
 app/helpers/vacancies_helper.rb:
   lines:
-    percent: 94.48
+    percent: 95.15
     missed: 8
   branches:
     percent: 91.89
@@ -4182,8 +4182,8 @@ app/services/search/location_builder.rb:
     missed: 0
 app/services/search/organisation_search.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 96.66
+    missed: 1
   branches:
     percent: 100.0
     missed: 0
@@ -4234,8 +4234,8 @@ app/services/search/vacancy_search.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 88.88
-    missed: 2
+    percent: 100.0
+    missed: 0
 app/services/search/vacancy_sort.rb:
   lines:
     percent: 100.0
@@ -7619,17 +7619,17 @@ app/views/vacancies/_vacancy_banner.html.slim:
     missed: 0
 app/views/vacancies/campaign_landing_page.html.slim:
   lines:
-    percent: 82.92
-    missed: 7
+    percent: 77.27
+    missed: 10
   branches:
-    percent: 40.0
-    missed: 12
+    percent: 36.36
+    missed: 14
 app/views/vacancies/index.html.slim:
   lines:
-    percent: 97.56
+    percent: 97.67
     missed: 1
   branches:
-    percent: 90.0
+    percent: 90.9
     missed: 2
 app/views/vacancies/listing/_banner.html.slim:
   lines:
@@ -7757,6 +7757,13 @@ app/views/vacancies/search/_location.html.slim:
   branches:
     percent: 100.0
     missed: 0
+app/views/vacancies/search/_more_results.html.slim:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
 app/views/vacancies/search/_no_results.html.slim:
   lines:
     percent: 100.0
@@ -7773,11 +7780,11 @@ app/views/vacancies/search/_no_results_organisation.html.slim:
     missed: 0
 app/views/vacancies/search/_no_results_suggestions.html.slim:
   lines:
-    percent: 91.66
-    missed: 2
+    percent: 100.0
+    missed: 0
   branches:
-    percent: 75.0
-    missed: 1
+    percent: 100.0
+    missed: 0
 app/views/vacancies/search/_open_filters_button.html.slim:
   lines:
     percent: 100.0
@@ -7820,6 +7827,13 @@ app/views/vacancies/search/_stats.html.slim:
   branches:
     percent: 100.0
     missed: 0
+app/views/vacancies/search/_wider_search_suggestions.html.slim:
+  lines:
+    percent: 75.0
+    missed: 2
+  branches:
+    percent: 50.0
+    missed: 1
 app/views/vacancies/show.html.slim:
   lines:
     percent: 91.66

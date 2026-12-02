@@ -50,7 +50,12 @@
         - elsif @vacancies_search.organisation_slug
           = render "vacancies/search/no_results_organisation", organisation_name: @vacancies_search.organisation.name
         - elsif @vacancies_search.active_criteria?
-          = render "vacancies/search/no_results_suggestions", vacancies_search: @vacancies_search, wider_search_suggestions: @wider_search_suggestions
+          = render "vacancies/search/more_results"
+          - if @wider_search_suggestions.present?
+            = render "vacancies/search/wider_search_suggestions", keyword: @vacancies_search.keyword,
+              active_criteria: @vacancies_search.active_criteria, location: @vacancies_search.location,
+              wider_search_suggestions: @wider_search_suggestions
+          = render "vacancies/search/no_results_suggestions", active_criteria: @vacancies_search.active_criteria
         - else
           = render "vacancies/search/no_results"
       = govuk_pagination(pagy: @pagy)

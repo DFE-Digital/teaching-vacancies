@@ -1,8 +1,6 @@
 require "rails_helper"
 
 RSpec.describe Search::WiderSuggestionsBuilder do
-  subject { described_class.new(initial_search) }
-
   let(:search_params) do
     {
       radius: radius,
@@ -14,13 +12,13 @@ RSpec.describe Search::WiderSuggestionsBuilder do
   let(:initial_search) { Search::VacancySearch.new(search_params) }
 
   describe ".call" do
-    let(:pg_search) { double("search") }
-    let(:suggestions) { described_class.call(initial_search) }
-    let(:location) { "somewhere" }
-
-    before do
-      allow(pg_search).to receive(:total_count).and_return(0, 0, 2, 4, 15, 80, 80)
+    let(:suggestions) do
+      described_class.call(scope_without_location: initial_search.scope_without_location,
+                           location: initial_search.location,
+                           radius: initial_search.radius,
+                           polygon: initial_search.polygon)
     end
+    let(:location) { "somewhere" }
 
     context "when initial_search is missing the search_criteria[:location] then suggestion search is not allowed" do
       let(:location) { nil }
@@ -29,9 +27,15 @@ RSpec.describe Search::WiderSuggestionsBuilder do
     end
 
     context "when initial_search has some results then suggestion search is not allowed" do
-      before { allow(initial_search).to receive(:total_count).and_return(1) }
+      let(:scope_without_location) { double("scope_without_location", search_by_location: pg_search) }
+      let(:pg_search) { double("search", count: 1) }
 
-      it { expect(described_class.call(initial_search)).to be_nil }
+      it {
+        expect(described_class.call(scope_without_location: scope_without_location,
+                                    location: location,
+                                    radius: radius,
+                                    polygon: initial_search.polygon)).to be_nil
+      }
     end
 
     describe "returns suggestions", :geocode, :vcr do
