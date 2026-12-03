@@ -1,7 +1,8 @@
 - content_for :page_title_prefix, t(".page_title")
 
 - content_for :breadcrumbs do
-  = render "jobseekers/shared/account_breadcrumbs", section: :help
+  = govuk_breadcrumbs breadcrumbs: { t("breadcrumbs.your_account") => jobseekers_account_path,
+                                   t("jobseekers.accounts.show.help.link") => "" }
 
 h1.govuk-heading-l = t(".page_title")
 
