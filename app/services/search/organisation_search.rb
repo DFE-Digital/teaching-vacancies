@@ -29,10 +29,6 @@ module Search
       @organisations ||= scope
     end
 
-    def total_count
-      @total_count ||= organisations.count
-    end
-
     def scope_without_location
       scope = @scope.all
 
