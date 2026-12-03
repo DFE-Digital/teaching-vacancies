@@ -1301,7 +1301,7 @@ app/controllers/subscriptions_controller.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 94.11
+    percent: 94.87
     missed: 2
 app/controllers/support_requests_controller.rb:
   lines:
@@ -1382,7 +1382,7 @@ app/controllers/support_users/sessions_controller.rb:
     missed: 1
 app/controllers/vacancies_controller.rb:
   lines:
-    percent: 96.77
+    percent: 97.56
     missed: 3
   branches:
     percent: 89.47
@@ -4045,7 +4045,7 @@ app/services/publishers/ats_api/organisation_fetcher.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 93.75
+    percent: 95.45
     missed: 1
 app/services/publishers/ats_api/update_vacancy_service.rb:
   lines:
@@ -4182,8 +4182,8 @@ app/services/search/location_builder.rb:
     missed: 0
 app/services/search/organisation_search.rb:
   lines:
-    percent: 96.66
-    missed: 1
+    percent: 100.0
+    missed: 0
   branches:
     percent: 100.0
     missed: 0
@@ -6383,7 +6383,7 @@ app/views/publishers/vacancies/_about_the_role.html.slim:
     percent: 100.0
     missed: 0
   branches:
-    percent: 76.31
+    percent: 77.5
     missed: 9
 app/views/publishers/vacancies/_application_process.html.slim:
   lines:
@@ -7626,7 +7626,7 @@ app/views/vacancies/campaign_landing_page.html.slim:
     missed: 12
 app/views/vacancies/index.html.slim:
   lines:
-    percent: 97.5
+    percent: 97.56
     missed: 1
   branches:
     percent: 90.0
@@ -7657,8 +7657,8 @@ app/views/vacancies/listing/_job_details.html.slim:
     percent: 93.16
     missed: 8
   branches:
-    percent: 80.76
-    missed: 10
+    percent: 82.69
+    missed: 9
 app/views/vacancies/listing/_key_dates_sidebar.html.slim:
   lines:
     percent: 71.42
@@ -7773,11 +7773,11 @@ app/views/vacancies/search/_no_results_organisation.html.slim:
     missed: 0
 app/views/vacancies/search/_no_results_suggestions.html.slim:
   lines:
-    percent: 91.3
-    missed: 2
+    percent: 100.0
+    missed: 0
   branches:
-    percent: 75.0
-    missed: 1
+    percent: 100.0
+    missed: 0
 app/views/vacancies/search/_open_filters_button.html.slim:
   lines:
     percent: 100.0
