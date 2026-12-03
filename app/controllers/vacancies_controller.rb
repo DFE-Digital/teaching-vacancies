@@ -77,11 +77,13 @@ class VacanciesController < ApplicationController
   private
 
   def set_vacancies_after_search
-    @vacancies_search = Search::VacancySearch.new(@form.to_hash, sort: @form.sort)
+    # @vacancies_search = Search::VacancySearch.new(@form.to_hash, sort: @form.sort)
+    @vacancies_search = Search::VacancySearch.new(@form.to_hash)
     @wider_search_suggestions = Search::WiderSuggestionsBuilder.call(scope: @vacancies_search.scope_without_location,
                                                                      location: @form.location,
                                                                      radius: @form.radius,
                                                                      polygon: @vacancies_search.polygon)
+    # TODO: remeember to resurrect search_by_location
     @pagy, vacancies = pagy(@vacancies_search.vacancies)
     @vacancies = vacancies.decorate
 
@@ -139,7 +141,7 @@ class VacanciesController < ApplicationController
           search_criteria: @form.to_hash,
           sort_by: @form.sort.sort_by,
           page: @pagy.page,
-          total_count: @vacancies_search.total_count,
+          total_count: @vacancies_search.vacancies.size,
           vacancies_on_page: @vacancies.map(&:id),
           landing_page: params[:landing_page_slug],
         },

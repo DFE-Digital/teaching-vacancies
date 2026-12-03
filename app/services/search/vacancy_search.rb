@@ -5,15 +5,15 @@ module Search
     delegate :polygon, :point_coordinates, to: :location_search
     # simplecov:enable
 
-    attr_reader :search_criteria, :keyword, :location, :radius, :organisation_slug, :sort
+    attr_reader :search_criteria, :keyword, :location, :radius, :organisation_slug
 
-    def initialize(search_criteria, sort: nil)
+    def initialize(search_criteria)
       @search_criteria = search_criteria.except(:keyword, :location, :radius)
       @keyword = search_criteria[:keyword]
       @location = search_criteria[:location]
       @radius = search_criteria[:radius]
       @organisation_slug = search_criteria[:organisation_slug]
-      @sort = sort || Search::VacancySort.new(keyword: keyword, location: location)
+      # @sort = sort || Search::VacancySort.new(keyword: keyword, location: location)
       @scope = PublishedVacancy.live
     end
 
@@ -39,15 +39,15 @@ module Search
       @organisation ||= Organisation.find_by(slug: organisation_slug) if organisation_slug
     end
 
+    # def vacancies
+    #   @vacancies ||= scope
+    # end
+    #
+    # def total_count
+    #   @total_count ||= vacancies.size
+    # end
+
     def vacancies
-      @vacancies ||= scope
-    end
-
-    def total_count
-      @total_count ||= vacancies.size
-    end
-
-    def scope_without_location
       scope = @scope.includes(:organisations)
       scope = scope.in_organisation_ids(organisation.all_organisation_ids) if organisation
       scope = scope.search_by_filter(search_criteria) if search_criteria.any?
@@ -55,18 +55,18 @@ module Search
       scope
     end
 
-    private
+    # private
 
-    def scope
-      scope = scope_without_location
-      scope = scope.search_by_location(location, radius, polygon:, sort_by_distance: sort.sort_by == "distance") if location
-
-      # only re-order the query if sort is a valid db column
-      if sort.by_db_column?
-        scope.reorder(sort.db_column_name => sort.order)
-      else
-        scope
-      end
-    end
+    # def scope
+    #   scope = scope_without_location
+    #   scope = scope.search_by_location(location, radius, polygon:, sort_by_distance: sort.sort_by == "distance") if location
+    #
+    #   # only re-order the query if sort is a valid db column
+    #   if sort.by_db_column?
+    #     scope.reorder(sort.db_column_name => sort.order)
+    #   else
+    #     scope
+    #   end
+    # end
   end
 end

@@ -2,7 +2,7 @@ require "rails_helper"
 
 # Most tests for search are in vacancy_filter_query_spec.rb
 RSpec.describe Search::VacancySearch do
-  subject { described_class.new(form_hash, sort: sort) }
+  subject { described_class.new(form_hash) }
 
   let(:form_hash) do
     {
@@ -26,7 +26,6 @@ RSpec.describe Search::VacancySearch do
   let(:keyword) { "maths teacher" }
   let(:location) { "Louth" }
   let(:radius) { 10 }
-  let(:sort) { Search::VacancySort.new(keyword: keyword) }
   let(:organisation_slug) { school.slug }
   let(:teaching_job_roles) { nil }
   let(:support_job_roles) { nil }
