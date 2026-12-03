@@ -28,7 +28,7 @@ en:
           link_with_unread_html: Notifications (%{count}<span class="govuk-visually-hidden"> unread</span>)
           description: Read updates from schools about your applications and other account activity.
         profile:
-          link: Profile
+          link: Your profile
           description: Update your name, teacher reference number (TRN) and contact email address.
         help:
           link: Help with your account

@@ -1,5 +1,8 @@
 - content_for :page_title_prefix, t(".page_title")
 
+- content_for :breadcrumbs do
+  = render "jobseekers/shared/account_breadcrumbs", section: :help
+
 h1.govuk-heading-l = t(".page_title")
 
 .govuk-grid-row

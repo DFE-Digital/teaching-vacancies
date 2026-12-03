@@ -1,5 +1,8 @@
 - content_for :page_title_prefix, t(".page_title")
 
+- content_for :breadcrumbs do
+  = render "jobseekers/shared/account_breadcrumbs", section: :applications
+
 - if @job_applications.any?
   - content_for :skip_links do
     = govuk_skip_link(href: "#applications-results", text: t(".skip_link"))
