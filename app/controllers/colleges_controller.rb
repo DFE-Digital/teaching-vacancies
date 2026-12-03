@@ -2,7 +2,10 @@ class CollegesController < ApplicationController
   def index
     @search_form = CollegeSearchForm.new(search_params)
     @college_search = Search::CollegeSearch.new(@search_form.to_h, scope: School.colleges.schools_visible_to_jobseekers)
-    @wider_search_suggestions = Search::WiderSuggestionsBuilder.call(@college_search)
+    @wider_search_suggestions = Search::WiderSuggestionsBuilder.call(scope: @college_search.scope_without_location,
+                                                                     location: @search_form.location,
+                                                                     radius: @search_form.radius,
+                                                                     polygon: @college_search.polygon)
     @pagy, @colleges = pagy(@college_search.organisations.order(:name))
   end
 
