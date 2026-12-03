@@ -653,4 +653,22 @@ RSpec.describe VacanciesHelper do
       expect(subject).to eq(link)
     end
   end
+
+  describe "#subject_options" do
+    it "includes further education subjects" do
+      expect(VACANCY_SEARCH_SUBJECT_OPTIONS).to include(["Animal care", ""])
+    end
+
+    it "does not include duplicate subject labels" do
+      subject_names = VACANCY_SEARCH_SUBJECT_OPTIONS.map(&:first)
+
+      expect(subject_names.map(&:downcase)).to eq(subject_names.map(&:downcase).uniq)
+    end
+  end
+
+  describe "#organisation_type_options" do
+    it "includes colleges" do
+      expect(organisation_type_options).to include(["FE Colleges", nil])
+    end
+  end
 end
