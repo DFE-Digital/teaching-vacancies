@@ -1382,7 +1382,7 @@ app/controllers/support_users/sessions_controller.rb:
     missed: 1
 app/controllers/vacancies_controller.rb:
   lines:
-    percent: 97.52
+    percent: 97.54
     missed: 3
   branches:
     percent: 89.47
