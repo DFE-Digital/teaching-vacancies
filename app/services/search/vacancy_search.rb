@@ -7,14 +7,14 @@ module Search
 
     attr_reader :search_criteria, :keyword, :location, :radius, :organisation_slug, :sort
 
-    def initialize(search_criteria, sort: nil, scope: PublishedVacancy.live)
+    def initialize(search_criteria, sort: nil)
       @search_criteria = search_criteria.except(:keyword, :location, :radius)
       @keyword = search_criteria[:keyword]
       @location = search_criteria[:location]
       @radius = search_criteria[:radius]
       @organisation_slug = search_criteria[:organisation_slug]
       @sort = sort || Search::VacancySort.new(keyword: keyword, location: location)
-      @scope = scope
+      @scope = PublishedVacancy.live
     end
 
     def active_criteria
