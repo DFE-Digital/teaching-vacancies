@@ -60,7 +60,9 @@ session by telling the agent it is an AI mob session.
    [`grill-me` skill](/.claude/skills/grill-me/SKILL.md) to ask the team about decisions that are
    really open, in numbered rounds, each with a recommended answer. Questions nobody answers stay
    open and are asked again. For low-risk details the agent states its assumption and moves on.
-   It looks up codebase facts itself. The team can also ask what-if questions that change
+   When options change what a user sees, it uses the
+   [`visualise-options` skill](/.claude/skills/visualise-options/SKILL.md) to show them as
+   mock-ups. It looks up codebase facts itself. The team can also ask what-if questions that change
    nothing, such as the specification a change implies or what a signed-out user sees today.
 2. **Plan, then stop.** The agent writes the plan as numbered, checkable outcomes in the pull
    request description and waits. The team changes it until they agree, then says "implement".
@@ -121,6 +123,7 @@ How each skill is used in a session:
 |---|---|---|
 | `ai-mob-session` | The session checklist | Starts when the operator says it is an AI mob session |
 | `grill-me` | Asks the team the open questions | Called by the checklist in step 1, or when someone types `/grill-me` |
+| `visualise-options` | Draws design options for the team to compare | Loaded when options change what a user sees, such as in a grill round; step 1 of the checklist also tells it to |
 | `verify-against-plan` | Checks each agreed outcome in the running app | Called by the checklist in step 4 |
 | `how-to-check` | Writes test steps for non-developers | Called by the checklist in step 5 |
 | `ai-compound` | Proposes rules from the session | Called by the checklist in step 7 |
