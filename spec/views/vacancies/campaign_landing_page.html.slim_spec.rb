@@ -43,7 +43,7 @@ RSpec.describe "vacancies/campaign_landing_page" do
   let(:campaign_page) { CampaignPage["FAKE1+CAMPAIGN"] }
   let(:campaign_params) { CampaignSearchParamsMerger.new({}, campaign_page).merged_params }
   let(:form) { Jobseekers::SearchForm.new(campaign_params.merge(landing_page: campaign_page)) }
-  let(:vacancies_search) { Search::VacancySearch.new(form.to_hash, sort: form.sort) }
+  let(:vacancies_search) { Search::VacancySearch.new(form.to_hash) }
   let(:pagy) { pagy_array(vacancies).first }
   let(:search_results) { campaign_landing_view.find_by_id("search-results") }
 

@@ -1,4 +1,4 @@
-class VacanciesController < ApplicationController
+class VacanciesController < ApplicationController # rubocop:disable Metrics/ClassLength
   include ReturnPathTracking::Helpers
   include TrnOnApplyAbTest
 
@@ -14,8 +14,7 @@ class VacanciesController < ApplicationController
     set_vacancies_after_search
   end
 
-  # rubocop:disable Metrics/AbcSize
-  def show
+  def show # rubocop:disable Metrics/AbcSize
     if session[:newly_created_user]
       @newly_created_user = true
       session.delete(:newly_created_user)
@@ -36,7 +35,6 @@ class VacanciesController < ApplicationController
     @similar_jobs = Search::SimilarJobs.new(vacancy).similar_jobs
     @vacancy = vacancy.decorate
   end
-  # rubocop:enable Metrics/AbcSize
 
   def apply
     vacancy = PublishedVacancy.live.friendly.find(params[:id])
@@ -76,15 +74,29 @@ class VacanciesController < ApplicationController
 
   private
 
-  def set_vacancies_after_search
-    # @vacancies_search = Search::VacancySearch.new(@form.to_hash, sort: @form.sort)
+  def set_vacancies_after_search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
     @vacancies_search = Search::VacancySearch.new(@form.to_hash)
-    @wider_search_suggestions = Search::WiderSuggestionsBuilder.call(scope: @vacancies_search.scope_without_location,
+    @wider_search_suggestions = Search::WiderSuggestionsBuilder.call(scope: @vacancies_search.vacancies,
                                                                      location: @form.location,
                                                                      radius: @form.radius,
                                                                      polygon: @vacancies_search.polygon)
-    # TODO: remeember to resurrect search_by_location
-    @pagy, vacancies = pagy(@vacancies_search.vacancies)
+    scope = if @form.location
+              @vacancies_search.vacancies.search_by_location(@form.location,
+                                                             @form.radius,
+                                                             polygon: @vacancies_search.polygon,
+                                                             sort_by_distance: @form.sort.sort_by == "distance")
+            else
+              @vacancies_search.vacancies
+            end
+
+    # only re-order the query if sort is a valid db column
+    ordered =  if @form.sort.by_db_column?
+                 scope.reorder(@form.sort.db_column_name => @form.sort.order)
+               else
+                 scope
+               end
+
+    @pagy, vacancies = pagy(ordered)
     @vacancies = vacancies.decorate
 
     set_search_coordinates unless do_not_show_distance?
