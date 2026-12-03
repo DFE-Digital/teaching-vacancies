@@ -48,8 +48,6 @@ class RecordSort
     sort_by.in?(record_class.column_names)
   end
 
-  alias by sort_by
-
   private
 
   def record_class

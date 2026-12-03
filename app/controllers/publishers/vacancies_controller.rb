@@ -137,7 +137,7 @@ class Publishers::VacanciesController < Publishers::Vacancies::WizardBaseControl
 
     vacancies = scope
                   .in_organisation_ids(org_ids_to_filter)
-                  .order(@sort.by => @sort.order)
+                  .order(@sort.sort_by => @sort.order)
 
     @selected_job_roles = params[:job_roles]&.reject(&:blank?) || []
     vacancies = vacancies.with_any_of_job_roles(@selected_job_roles) if @selected_job_roles.any?
