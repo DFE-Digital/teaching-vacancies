@@ -1382,7 +1382,7 @@ app/controllers/support_users/sessions_controller.rb:
     missed: 1
 app/controllers/vacancies_controller.rb:
   lines:
-    percent: 96.73
+    percent: 96.77
     missed: 3
   branches:
     percent: 89.47
@@ -4234,8 +4234,8 @@ app/services/search/vacancy_search.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 81.57
-    missed: 7
+    percent: 88.88
+    missed: 2
 app/services/search/vacancy_sort.rb:
   lines:
     percent: 100.0
@@ -7619,18 +7619,18 @@ app/views/vacancies/_vacancy_banner.html.slim:
     missed: 0
 app/views/vacancies/campaign_landing_page.html.slim:
   lines:
-    percent: 80.95
-    missed: 8
+    percent: 82.92
+    missed: 7
   branches:
-    percent: 33.33
-    missed: 20
+    percent: 40.0
+    missed: 12
 app/views/vacancies/index.html.slim:
   lines:
-    percent: 97.56
+    percent: 97.5
     missed: 1
   branches:
     percent: 90.0
-    missed: 3
+    missed: 2
 app/views/vacancies/listing/_banner.html.slim:
   lines:
     percent: 76.92
@@ -7773,7 +7773,7 @@ app/views/vacancies/search/_no_results_organisation.html.slim:
     missed: 0
 app/views/vacancies/search/_no_results_suggestions.html.slim:
   lines:
-    percent: 91.66
+    percent: 91.3
     missed: 2
   branches:
     percent: 75.0
