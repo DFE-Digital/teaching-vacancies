@@ -2446,11 +2446,11 @@ app/helpers/status_tag_helper.rb:
     missed: 0
 app/helpers/vacancies_helper.rb:
   lines:
-    percent: 94.33
-    missed: 12
+    percent: 95.2
+    missed: 8
   branches:
-    percent: 91.54
-    missed: 12
+    percent: 91.89
+    missed: 6
 app/helpers/vacancies_options_helper.rb:
   lines:
     percent: 100.0
@@ -7316,13 +7316,6 @@ app/views/subscriptions/_form.html.slim:
   branches:
     percent: 50.0
     missed: 1
-app/views/subscriptions/_job_roles_fields.slim:
-  lines:
-    percent: 0.0
-    missed: 12
-  branches:
-    percent: 100.0
-    missed: 0
 app/views/subscriptions/_jobseeker_account_prompt.html.slim:
   lines:
     percent: 100.0
