@@ -137,7 +137,7 @@ class VacanciesController < ApplicationController
       event_data = {
         data: {
           search_criteria: @form.to_hash,
-          sort_by: @form.sort.by,
+          sort_by: @form.sort.sort_by,
           page: @pagy.page,
           total_count: @vacancies_search.total_count,
           vacancies_on_page: @vacancies.map(&:id),

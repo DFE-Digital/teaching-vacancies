@@ -22,7 +22,7 @@ class SortComponent < ApplicationComponent
   end
 
   def sort_form
-    SortForm.new(sort.by)
+    SortForm.new(sort.sort_by)
   end
 
   def set_display_type(display_type)
