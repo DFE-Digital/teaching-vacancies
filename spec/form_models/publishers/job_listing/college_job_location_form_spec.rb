@@ -79,6 +79,18 @@ RSpec.describe Publishers::JobListing::CollegeJobLocationForm, type: :model do
         expect(form).to be_valid
       end
     end
+
+    context "when a publisher of several colleges lists a job for one of them" do
+      subject(:form) { described_class.load_from_params(new_campus_params.merge(location_ids: %w[new_campus]), vacancy, current_publisher: publisher) }
+
+      let(:publisher) { create(:publisher, organisations: [college, create(:college)]) }
+      let(:vacancy) { build_stubbed(:draft_vacancy, publisher_organisation: college) }
+
+      it "adds the address to that college without asking which one" do
+        expect(form).to be_valid
+        expect(form.new_campus_organisation_id).to eq(college.id)
+      end
+    end
   end
 
   describe "#params_to_save" do

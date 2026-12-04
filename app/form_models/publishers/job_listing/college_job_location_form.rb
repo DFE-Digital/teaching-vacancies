@@ -24,11 +24,11 @@ module Publishers
         def load_from_model(vacancy, current_publisher:)
           new(location_ids: vacancy.main_site_organisation_ids.map { |id| location_id(:organisation, id) } +
                             vacancy.campuses.map { |campus| location_id(:campus, campus.id) },
-              allowed_organisation_ids: current_publisher&.organisations&.flat_map(&:all_organisation_ids) || [])
+              allowed_organisation_ids: allowed_organisation_ids(vacancy, current_publisher))
         end
 
-        def load_from_params(form_params, _vacancy, current_publisher:)
-          allowed_ids = current_publisher.organisations.flat_map(&:all_organisation_ids)
+        def load_from_params(form_params, vacancy, current_publisher:)
+          allowed_ids = allowed_organisation_ids(vacancy, current_publisher)
           allowed_campus_ids = Campus.kept.where(organisation_id: allowed_ids).pluck(:id)
           allowed_location_ids = allowed_ids.map { |id| location_id(:organisation, id) } +
             allowed_campus_ids.map { |id| location_id(:campus, id) } + [NEW_CAMPUS]
@@ -39,6 +39,17 @@ module Publishers
 
         def location_id(type, id)
           "#{type}:#{id}"
+        end
+
+        private
+
+        # Match the organisations the page offers: the one the job is being listed for.
+        def allowed_organisation_ids(vacancy, current_publisher)
+          if vacancy&.publisher_organisation
+            vacancy.publisher_organisation.all_organisation_ids
+          else
+            current_publisher&.organisations&.flat_map(&:all_organisation_ids) || []
+          end
         end
       end
 
