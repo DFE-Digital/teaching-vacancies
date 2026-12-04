@@ -4,7 +4,7 @@ require "geocoding/ordnance_survey_matcher"
 class Geocoding
   # The geographical coordinates of the UK are stable, so results are cached for 30 days.
   # Ordnance Survey lookups are free, so the cache mainly saves latency. It still avoids repeat Google calls for
-  # locations Ordnance Survey cannot match, which are refreshed monthly (see ADR 0017).
+  # locations Ordnance Survey cannot match, which are refreshed monthly (see ADR 0018).
   CACHE_DURATION = 30.days
 
   # Trailing parts such as the ", UK" that Google Places autocomplete suggestions, still held by job alerts, end with.

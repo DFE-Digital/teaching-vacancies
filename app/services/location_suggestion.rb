@@ -1,7 +1,7 @@
 require "geocoding"
 
 # Suggests locations for the location autocomplete ("Enter a postcode, town or region"), so that each suggestion is
-# something the search resolves without Google (see ADR 0017):
+# something the search resolves without Google (see ADR 0018):
 # - the regions, counties and cities we hold a polygon for ("Essex"), searched by area;
 # - places in England from the Ordnance Survey Names API, labelled "Name, qualifier" with the qualifier Geocoding needs
 #   to pick that same place from Ordnance Survey ("Clapham, London", "Caldecote, South Cambridgeshire");

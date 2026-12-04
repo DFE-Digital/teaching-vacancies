@@ -1,5 +1,5 @@
 class Geocoding
-  # The Ordnance Survey Names API (see ADR 0017), called through the geocoder gem.
+  # The Ordnance Survey Names API (see ADR 0018), called through the geocoder gem.
   module OrdnanceSurvey
     # The LOCAL_TYPE values we search. The geocoder gem's own filter omits Suburban_Area, which Ordnance Survey uses for
     # places such as the London districts.
