@@ -1,3 +1,4 @@
+require "geocoding/place"
 require "geocoding/ordnance_survey"
 require "geocoding/ordnance_survey_matcher"
 
@@ -29,7 +30,7 @@ class Geocoding
     end || no_coordinates_match
   rescue Geocoder::OverQueryLimitError
     # Last resort, deliberately not cached: the weak match must not outlive the Google quota problem.
-    os_results.find { |result| result.data["COUNTRY"] == "England" }&.coordinates || no_coordinates_match
+    os_results.find(&:in_england?)&.coordinates || no_coordinates_match
   end
 
   # Why not use: 'Geocoder.search(value).map(&:country).include?("United Kingdom")'?

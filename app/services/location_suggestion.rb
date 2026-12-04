@@ -87,7 +87,7 @@ class LocationSuggestion
 
   def postcode_suggestions
     search_ordnance_survey(location_input.strip, %w[Postcode])
-      .map { |result| result.data["NAME1"] }
+      .map(&:name)
       .select { |postcode| normalise(postcode).start_with?(normalise(location_input)) }
       .first(NUMBER_OF_SUGGESTIONS)
   end
@@ -96,8 +96,8 @@ class LocationSuggestion
   # or a later word of a town or suburb ("Leam" finds Royal Leamington Spa), starts with the search are kept.
   def candidate_places
     places.select do |place|
-      words = place.data["NAME1"].to_s.split(/[\s-]/)
-      starts = Geocoding::OrdnanceSurveyMatcher::MINOR_LOCAL_TYPES.include?(normalise(place.data["LOCAL_TYPE"])) ? [0] : words.each_index
+      words = place.name.split(/[\s-]/)
+      starts = place.minor? ? [0] : words.each_index
       starts.any? { |index| normalise(words.drop(index).join).start_with?(search_key) }
     end
   end
@@ -106,17 +106,17 @@ class LocationSuggestion
   # suggestion is searched, which `qualifiers` allows for.
   def places
     @places ||= search_ordnance_survey(search_name, PLACE_LOCAL_TYPES)
-      .uniq { |place| place.data.values_at("NAME1", "GEOMETRY_X", "GEOMETRY_Y") }
+      .uniq(&:key)
   end
 
   def places_named(name)
-    places.select { |place| normalise(place.data["NAME1"]) == normalise(name) }
+    places.select { |place| place.named?(name) }
   end
 
   # The results in England for the term. Raises Geocoding::OrdnanceSurvey::Unavailable if Ordnance Survey can't be
   # used: the suggestions would be incomplete, so none are given (the endpoint answers 503, which is not cached).
   def search_ordnance_survey(term, local_types)
-    Geocoding::OrdnanceSurvey.search(term, local_types:, maxresults: 100).select { |result| result.data["COUNTRY"] == "England" }
+    Geocoding::OrdnanceSurvey.search(term, local_types:, maxresults: 100).select(&:in_england?)
   end
 
   # Up to two regions, counties and cities with a polygon whose name, or a word in it onwards, starts with the search
@@ -141,18 +141,18 @@ class LocationSuggestion
   # As Geocoding ranks places (type, then London, then size), then those named exactly as searched, then those whose
   # name starts with the search, then shorter names.
   def rank(place)
-    importance, *rest = matcher.prominence(place)
-    name = normalise(place.data["NAME1"])
+    importance, *rest = place.prominence
+    name = normalise(place.name)
     [importance, name == search_key ? 0 : 1, name.start_with?(search_key) ? 0 : 1, name.length, *rest]
   end
 
-  # Chooses among the places found for the typed name, and ranks any place as Geocoding does.
+  # Chooses among the places found for the typed name, as Geocoding does.
   def matcher
     @matcher ||= Geocoding::OrdnanceSurveyMatcher.new(segments: [search_name.strip], results: places)
   end
 
   def same_as_an_area?(place)
-    name = normalise(place.data["NAME1"])
+    name = normalise(place.name)
     areas.any? do |area_name, polygon|
       normalise(area_name).include?(name) && polygon.centroid &&
         Geocoder::Calculations.distance_between([polygon.centroid.y, polygon.centroid.x], place.coordinates, units: :km) <= SAME_PLACE_KM
@@ -163,28 +163,18 @@ class LocationSuggestion
   # place is the only one Geocoding can pick, or nothing if there is none: two hamlets with the same name and district
   # can rank the same, and then the order Ordnance Survey returns them in decides.
   def labelled(place)
-    name = place.data["NAME1"]
-    qualifier = qualifiers(place).find { |candidate| continues_typed_qualifier?(candidate) && picked_by_geocoding?(place, [name, candidate]) }
+    name = place.name
+    qualifier = place.qualifiers.find { |candidate| continues_typed_qualifier?(candidate) && picked_by_geocoding?(place, [name, candidate]) }
     "#{name}, #{qualifier}" if qualifier
   end
 
   # Whether searching `segments` ("Clapham", "Lambeth") makes Geocoding pick this place, and no other with the name.
   def picked_by_geocoding?(place, segments)
-    candidates = places_named(place.data["NAME1"]).select do |other|
+    candidates = places_named(place.name).select do |other|
       Geocoding::OrdnanceSurveyMatcher.new(segments:, results: [other]).match
     end
-    best = candidates.map { |other| matcher.prominence(other) }.min
-    candidates.select { |other| matcher.prominence(other) == best } == [place]
-  end
-
-  # London places are known as "…, London". Otherwise the district comes before the county: a partial search may not
-  # return every place with the name, and the narrower the qualifier, the less likely an unseen one shares it. A
-  # qualifier repeating the name ("Ashford, Ashford") is skipped.
-  def qualifiers(place)
-    data = place.data
-    london = Geocoding::OrdnanceSurveyMatcher::LONDON_REGION
-    [data["REGION"] == london ? london : nil, data["DISTRICT_BOROUGH"], data["COUNTY_UNITARY"], data["REGION"]]
-      .compact.uniq.reject { |qualifier| normalise(qualifier) == normalise(data["NAME1"]) }
+    best = candidates.map(&:prominence).min
+    candidates.select { |other| other.prominence == best } == [place]
   end
 
   # "Clapham, Lon" and "Clap, Lon" keep the qualifiers that continue what was typed after the comma. The name has
@@ -195,6 +185,6 @@ class LocationSuggestion
   end
 
   def normalise(text)
-    text.to_s.downcase.gsub(/[^[:alnum:]]/, "")
+    Geocoding::Place.normalise(text)
   end
 end
