@@ -24,7 +24,7 @@
       .govuk-grid-column-full
         div class="sort-container"
           div class="left"
-            - sort_by_value = @sort.options.find { |option| option.by == @sort.by }.display_name.downcase
+            - sort_by_value = @sort.options.find { |option| option.by == @sort.sort_by }.display_name.downcase
             - sorted_by_string = t("jobs.sort_by.jobs_page_label", sort_by_value: sort_by_value)
             h2 class="govuk-heading-m govuk-!-margin-bottom-3 govuk-!-margin-top-1" = sorted_by_string
           div class="right"

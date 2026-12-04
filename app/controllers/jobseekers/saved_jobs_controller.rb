@@ -33,7 +33,7 @@ class Jobseekers::SavedJobsController < Jobseekers::BaseController
   end
 
   def set_saved_jobs
-    @saved_jobs = current_jobseeker.saved_jobs.includes(:vacancy).order("#{sort.by} #{sort.order}")
+    @saved_jobs = current_jobseeker.saved_jobs.includes(:vacancy).order(sort.sort_by => sort.order)
   end
 
   def saved_job_params

@@ -30,7 +30,7 @@ class Search::CandidateMessagesSearch
   private
 
   def apply_sorting(filtered_scope)
-    case sort.by
+    case sort.sort_by
     when "newest_on_top"
       filtered_scope.order(last_message_at: :desc)
     when "oldest_on_top"

@@ -22,9 +22,19 @@ class Search::VacancySort < RecordSort
   end
 
   def by_db_column?
-    return true if sort_by == "expires_at_non_default"
+    if sort_by == "expires_at_non_default"
+      true
+    else
+      super
+    end
+  end
 
-    super
+  def db_column_name
+    if sort_by == "expires_at_non_default"
+      "expires_at"
+    else
+      sort_by
+    end
   end
 
   private

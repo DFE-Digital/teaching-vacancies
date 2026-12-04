@@ -10,7 +10,7 @@ class Jobseekers::SubscriptionsController < Jobseekers::BaseController
   end
 
   def subscriptions
-    @subscriptions ||= Subscription.kept.where(email: current_jobseeker.email).order(sort.by => sort.order)
+    @subscriptions ||= Subscription.kept.where(email: current_jobseeker.email).order(sort.sort_by => sort.order)
                                    .decorate
   end
 end
