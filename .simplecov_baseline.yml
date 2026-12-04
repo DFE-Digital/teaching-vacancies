@@ -4234,8 +4234,8 @@ app/services/search/vacancy_search.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 83.33
-    missed: 2
+    percent: 100.0
+    missed: 0
 app/services/search/vacancy_sort.rb:
   lines:
     percent: 100.0

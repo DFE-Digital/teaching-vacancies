@@ -5,9 +5,6 @@ module Search
     def initialize(search_criteria)
       @search_criteria = search_criteria.except(:keyword)
       @keyword = search_criteria[:keyword]
-      raise ArgumentError if search_criteria.key?(:location)
-      raise ArgumentError if search_criteria.key?(:radius)
-
       @organisation_slug = search_criteria[:organisation_slug]
       @scope = PublishedVacancy.live
     end
