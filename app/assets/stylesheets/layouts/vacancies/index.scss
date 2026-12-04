@@ -100,4 +100,100 @@
       }
     }
   }
+
+  .search-results__desktop-only {
+    @include govuk-media-query($until: desktop) {
+      display: none;
+    }
+  }
+
+  .search-results__mobile-only {
+    @include govuk-media-query($from: desktop) {
+      display: none;
+    }
+  }
+
+  .search-summary {
+    @include govuk-media-query($from: desktop) {
+      margin-bottom: 0;
+
+      > .govuk-details__summary {
+        display: none;
+      }
+
+      > .govuk-details__text {
+        border-left: 0;
+        padding: 0;
+      }
+    }
+
+    @include govuk-media-query($until: desktop) {
+      margin-bottom: govuk-spacing(3);
+
+      > .govuk-details__text {
+        border-left: 0;
+        padding: govuk-spacing(2) 0 0;
+      }
+
+      .govuk-details__summary-text {
+        text-decoration: none;
+      }
+    }
+
+    &__criteria {
+      color: govuk-functional-colour(text);
+      display: block;
+      font-weight: 700;
+    }
+
+    &__change {
+      text-decoration: underline;
+    }
+  }
+
+  .search-toolbar {
+    @include govuk-media-query($until: desktop) {
+      align-items: center;
+      display: flex;
+      flex-wrap: wrap;
+      gap: govuk-spacing(2);
+      justify-content: space-between;
+      margin-bottom: govuk-spacing(2);
+
+      .panel-component {
+        margin: 0;
+      }
+
+      .panel-component__toggle {
+        margin-bottom: 0;
+        white-space: nowrap;
+        width: auto;
+      }
+
+      .sort-container {
+        margin-left: auto;
+      }
+
+      .sort-component .govuk-form-group {
+        align-items: center;
+        display: flex;
+        gap: govuk-spacing(1);
+        margin-bottom: 0;
+
+        .govuk-label {
+          margin-bottom: 0;
+          white-space: nowrap;
+        }
+
+        .govuk-select {
+          min-width: 0;
+          width: auto;
+        }
+      }
+
+      &__heading {
+        @include govuk-visually-hidden;
+      }
+    }
+  }
 }

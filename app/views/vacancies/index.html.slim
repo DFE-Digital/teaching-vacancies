@@ -12,15 +12,16 @@
     = t("jobs.search_result_heading", count: number_with_delimiter(@vacancies_search.total_count))
 
   - any_vacancies = @vacancies_search.total_count.positive?
-  - if @vacancies_search.active_criteria? && any_vacancies
-    p = t("subscriptions.link.help_text_html", link: govuk_link_to(t("subscriptions.link.text"), new_subscription_path(search_criteria: @vacancies_search.active_criteria, coordinates_present: @vacancies_search.point_coordinates.present?)))
+  - show_job_alert = @vacancies_search.active_criteria? && any_vacancies
+  - if show_job_alert
+    - job_alert_text = t("subscriptions.link.help_text_html", link: govuk_link_to(t("subscriptions.link.text"), new_subscription_path(search_criteria: @vacancies_search.active_criteria, coordinates_present: @vacancies_search.point_coordinates.present?)))
+    p.search-results__desktop-only = job_alert_text
 
   - if @landing_page&.has_banner_image?
     = render "vacancies/search/banner", f: f, form: @form, vacancies_search: @vacancies_search
 
   .govuk-grid-row
     .govuk-grid-column-one-third-at-desktop class="govuk-!-margin-bottom-3"
-      = render "vacancies/search/open_filters_button", form: @form, vacancies_search: @vacancies_search
       = render "vacancies/search/filters", f: f, form: @form, vacancies_search: @vacancies_search, hidden_filters: @landing_page&.hidden_filters || []
 
       / When the user refines their search, this helps us figure out if they've changed the
@@ -29,24 +30,40 @@
       = f.hidden_field :organisation_slug, value: @vacancies_search.organisation_slug
 
     .govuk-grid-column-two-thirds-at-desktop
-      = render "vacancies/search/fields_and_button", f: f, form: @form, show_keyword: true
+      - summary_text = search_summary_text(@vacancies_search)
+      = govuk_details(open: true, classes: "search-summary", html_attributes: { data: { controller: "search-summary", "search-summary-collapsible-value": summary_text.present? } }) do |details|
+        - details.with_summary_html do
+          - if summary_text
+            span.govuk-visually-hidden = t("jobs.search_summary.label")
+            span.search-summary__criteria = summary_text
+            span.search-summary__change = t("jobs.search_summary.change")
+          - elsif @vacancies_search.organisation_slug.present?
+            = t("jobs.search_summary.empty_keyword_only")
+          - else
+            = t("jobs.search_summary.empty")
+        = render "vacancies/search/fields_and_button", f: f, form: @form, show_keyword: true
 
       #search-results
+        .search-toolbar
+          = render "vacancies/search/filters_toggle_button", form: @form
+          - if any_vacancies
+            div class="sort-container"
+              div class="left"
+                - sort_by_value = @vacancies_search.sort.options.find { |option| option.by == @vacancies_search.sort.by }.display_name.downcase
+                - sorted_by_string = t("jobs.sort_by.jobs_page_label", sort_by_value: sort_by_value)
+                h2 class="govuk-heading-m govuk-!-margin-bottom-3 govuk-!-margin-top-1 search-toolbar__heading" = sorted_by_string
+              div class="right"
+                = render "vacancies/search/sort", form: @form, vacancies_search: @vacancies_search, vacancies: @vacancies, display: "inline-dropdown"
         - if any_vacancies
-          div class="sort-container"
-            div class="left"
-              - sort_by_value = @vacancies_search.sort.options.find { |option| option.by == @vacancies_search.sort.by }.display_name.downcase
-              - sorted_by_string = t("jobs.sort_by.jobs_page_label", sort_by_value: sort_by_value)
-              h2 class="govuk-heading-m govuk-!-margin-bottom-3 govuk-!-margin-top-1" = sorted_by_string
-            div class="right"
-              = render "vacancies/search/sort", form: @form, vacancies_search: @vacancies_search, vacancies: @vacancies, display: "inline-dropdown"
           - if @vacancies_search.location
-            p = "Jobs in or near #{@vacancies_search.location}"
+            p.search-results__desktop-only = t("jobs.search_location_heading", location: @vacancies_search.location)
           .govuk-grid-row
             .govuk-grid-column-full
               hr class="govuk-section-break govuk-section-break--s govuk-section-break--visible govuk-!-margin-bottom-3"
 
           = render "vacancies/search/results", vacancies: @vacancies, search_coordinates: @search_coordinates
+          - if show_job_alert
+            p.search-results__mobile-only = job_alert_text
         - elsif @vacancies_search.organisation_slug
           = render "vacancies/search/no_results_organisation", organisation_name: @vacancies_search.organisation.name
         - elsif @vacancies_search.active_criteria?
