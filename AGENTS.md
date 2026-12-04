@@ -37,8 +37,11 @@ Two things shape every rule below:
   `config/initializers/filter_parameter_logging.rb`.** This is the most important repo-specific
   security rule: `config/initializers/sentry.rb` builds its scrubbing filter from the same list,
   so an omission leaks into both logs and Sentry.
-- **Encrypt sensitive columns at rest** with Lockbox `has_encrypted` (as in
-  `app/models/job_application.rb`). Never add a plaintext column for sensitive data.
+- **Don't add field-level encryption** (Lockbox `has_encrypted` or Active Record `encrypts`) to
+  new columns; see
+  [ADR 0017](documentation/adr/0017_stop_encrypting_individual_database_fields.md). Existing
+  encrypted columns stay until their planned migration. A personal data field exported to BigQuery
+  must also be listed in `config/analytics_hidden_pii.yml`.
 - **Do not weaken security middleware** (`config/initializers/rack_attack.rb`,
   `content_security_policy.rb`, `recaptcha.rb`, `cors.rb`, `permissions_policy.rb`) or CSRF
   protection. Brakeman must pass.
