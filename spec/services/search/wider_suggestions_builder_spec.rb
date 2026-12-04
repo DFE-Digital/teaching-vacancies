@@ -9,14 +9,14 @@ RSpec.describe Search::WiderSuggestionsBuilder do
     }
   end
   let(:radius) { 6 }
-  let(:initial_search) { Search::VacancySearch.new(search_params) }
+  let(:initial_scope) { Vacancy.none }
 
   describe ".call" do
     let(:suggestions) do
-      described_class.call(scope: initial_search.scope_without_location,
-                           location: initial_search.location,
-                           radius: initial_search.radius,
-                           polygon: initial_search.polygon)
+      described_class.call(scope: initial_scope,
+                           location: location,
+                           radius: radius,
+                           polygon: nil)
     end
     let(:location) { "somewhere" }
 
@@ -27,14 +27,14 @@ RSpec.describe Search::WiderSuggestionsBuilder do
     end
 
     context "when initial_search has some results then suggestion search is not allowed" do
-      let(:scope_without_location) { double("scope_without_location", search_by_location: pg_search) }
+      let(:scope) { double("scope", search_by_location: pg_search) }
       let(:pg_search) { double("search", count: 1) }
 
       it {
-        expect(described_class.call(scope: scope_without_location,
+        expect(described_class.call(scope: scope,
                                     location: location,
                                     radius: radius,
-                                    polygon: initial_search.polygon)).to be_nil
+                                    polygon: nil)).to be_nil
       }
     end
 
@@ -56,7 +56,7 @@ RSpec.describe Search::WiderSuggestionsBuilder do
       end
 
       context "when initial_search is a Search::VacancySearch" do
-        let(:initial_search) { Search::VacancySearch.new(search_params) }
+        let(:initial_scope) { Vacancy.all }
         let(:expected_suggestions) do
           [
             ["10", 1],
@@ -71,7 +71,7 @@ RSpec.describe Search::WiderSuggestionsBuilder do
       end
 
       context "when initial_search is a Search::SchoolSearch" do
-        let(:initial_search) { Search::SchoolSearch.new(search_params, scope: Organisation.all) }
+        let(:initial_scope) { Organisation.all }
         let(:expected_suggestions) do
           [
             ["10", 1],

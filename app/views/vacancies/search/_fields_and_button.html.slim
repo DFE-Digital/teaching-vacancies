@@ -6,7 +6,7 @@
     = render "vacancies/search/location", show_hint: false, f: f
     = render "vacancies/search/current_location", target: "location-field"
     = render "vacancies/search/radius", f: f, wide: true
-  = f.hidden_field :sort_by, value: form.sort.by
+  = f.hidden_field :sort_by, value: form.sort.sort_by
 
   .search-results-controls__submit
     = f.govuk_submit t("buttons.search"), class: "govuk-button"

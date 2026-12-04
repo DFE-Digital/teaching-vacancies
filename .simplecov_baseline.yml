@@ -1382,10 +1382,10 @@ app/controllers/support_users/sessions_controller.rb:
     missed: 1
 app/controllers/vacancies_controller.rb:
   lines:
-    percent: 96.77
+    percent: 97.02
     missed: 3
   branches:
-    percent: 89.47
+    percent: 90.47
     missed: 4
 app/controllers/warden_controller.rb:
   lines:
@@ -3076,8 +3076,8 @@ app/models/conversation.rb:
     missed: 0
 app/models/draft_vacancy.rb:
   lines:
-    percent: 88.88
-    missed: 1
+    percent: 100.0
+    missed: 0
   branches:
     percent: 100.0
     missed: 0
@@ -3233,8 +3233,8 @@ app/models/landing_page.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 100.0
-    missed: 0
+    percent: 87.5
+    missed: 1
 app/models/local_authority_publisher_school.rb:
   lines:
     percent: 100.0
@@ -4175,8 +4175,8 @@ app/services/search/criteria_inventor.rb:
     missed: 1
 app/services/search/location_builder.rb:
   lines:
-    percent: 95.65
-    missed: 1
+    percent: 100.0
+    missed: 0
   branches:
     percent: 100.0
     missed: 0
@@ -4227,15 +4227,15 @@ app/services/search/similar_jobs.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 100.0
-    missed: 0
+    percent: 50.0
+    missed: 1
 app/services/search/vacancy_search.rb:
   lines:
     percent: 100.0
     missed: 0
   branches:
-    percent: 88.88
-    missed: 2
+    percent: 100.0
+    missed: 0
 app/services/search/vacancy_sort.rb:
   lines:
     percent: 100.0

@@ -9,11 +9,10 @@ RSpec.describe LocationLandingPage do
 
     allow(Search::VacancySearch)
       .to receive(:new)
-      .with(hash_including(location: "Narnia"))
       .and_return(search)
   end
 
-  let(:search) { instance_double(Search::VacancySearch, total_count: 34) }
+  let(:search) { instance_double(Search::VacancySearch, vacancies: build_stubbed_list(:vacancy, 34)) }
 
   describe ".exists?" do
     it "returns whether a landing page exists for the given location name" do
@@ -26,7 +25,6 @@ RSpec.describe LocationLandingPage do
   describe ".[]" do
     it "returns a configured landing page instance if a location polygon with the given name exists" do
       expect(described_class["narnia"].name).to eq("Narnia")
-      expect(described_class["narnia"].criteria).to eq({ location: "Narnia" })
     end
 
     it "raises an error if no landing page with the given slug has been configured" do

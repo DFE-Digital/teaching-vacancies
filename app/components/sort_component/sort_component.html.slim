@@ -31,7 +31,7 @@
         ul.sort-component__list
           - sort.each do |option|
             li.sort-component__list-item
-              - if option.by == sort.by
+              - if option.by == sort.sort_by
                 = option.display_name.humanize
               - else
                 = govuk_link_to(safe_join([tag.span("#{t('jobs.sort_by.label')} ", class: "govuk-visually-hidden"), option.display_name.humanize]), path.call(url_params.merge(sort_by: option.by)))
