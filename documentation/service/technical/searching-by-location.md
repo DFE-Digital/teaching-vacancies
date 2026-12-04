@@ -173,7 +173,7 @@ The current team knowledge and understanding on this area is very limited and ba
 
 As many location search terms don't match a polygon name, the service falls back to obtaining the location coordinates.
 
-We use the [Geocoding class](/lib/geocoding.rb) to retrieve and cache the location coordinates. The [OS Names API](https://docs.os.uk/os-apis/accessing-os-apis/os-names-api) (Ordnance Survey, free OpenData) is tried first, and the Google Geocoding API is only called when Ordnance Survey has no match or is unavailable. We don't call Google because we dislike the Ordnance Survey result. See [ADR 0017](/documentation/adr/0017_use_ordnance_survey_for_location_lookups.md).
+We use the [Geocoding class](/lib/geocoding.rb) to retrieve and cache the location coordinates. The [OS Names API](https://docs.os.uk/os-apis/accessing-os-apis/os-names-api) (Ordnance Survey, free OpenData) is tried first, and the Google Geocoding API is only called when Ordnance Survey has no match or is unavailable. We don't call Google because we dislike the Ordnance Survey result. See [ADR 0018](/documentation/adr/0018_use_ordnance_survey_for_location_lookups.md).
 
 Ordnance Survey is asked for one term only: a UK postcode if the search contains one, otherwise the first part of the search (trailing country parts such as ", UK", which Google Places autocomplete adds, are ignored). We search the Ordnance Survey place types city, town, suburban area, village, other settlement, hamlet and postcode; the geocoder gem's own filter leaves out suburban areas, which Ordnance Survey uses for places such as the London districts. The matching is in [`Geocoding::OrdnanceSurveyMatcher`](/lib/geocoding/ordnance_survey_matcher.rb):
 
@@ -199,7 +199,7 @@ In testing against Google's real answers, Ordnance Survey answered about 95% of 
 
 ### Location autocomplete
 
-The location fields ("Enter a postcode, town or region") suggest locations from [`LocationSuggestion`](/app/services/location_suggestion.rb) instead of Google Places (see [ADR 0017](/documentation/adr/0017_use_ordnance_survey_for_location_lookups.md)), so that every suggestion is something the search resolves without Google. Google's suggestions also ignored the field's hint ("City, county, or postcode (in England)"): in a comparison, 48% to 73% of them were streets, businesses, stations or full addresses, or places in Scotland, Wales and Northern Ireland, and none of the new suggestions were (see the ADR for the figures and what they leave out):
+The location fields ("Enter a postcode, town or region") suggest locations from [`LocationSuggestion`](/app/services/location_suggestion.rb) instead of Google Places (see [ADR 0018](/documentation/adr/0018_use_ordnance_survey_for_location_lookups.md)), so that every suggestion is something the search resolves without Google. Google's suggestions also ignored the field's hint ("City, county, or postcode (in England)"): in a comparison, 48% to 73% of them were streets, businesses, stations or full addresses, or places in Scotland, Wales and Northern Ireland, and none of the new suggestions were (see the ADR for the figures and what they leave out):
 
 - up to two regions, counties or cities we hold a polygon for, searched by area, until the search has a comma: "Cambridge, Glou" is not Cambridge or Cambridgeshire;
 - places in England from the OS Names API. The API matches whole words fuzzily ("Nott" returns Bott End before Nottingham), so we keep only the places whose name, or a later word of a town or suburb ("Leam" finds Royal Leamington Spa), starts with the search, and rank them as `Geocoding` does. Each is labelled "Name, qualifier" ("Clapham, London", "Caldecote, South Cambridgeshire") with the first of London, district, county or region for which `Geocoding` picks that same place. Once the search has a comma, only the qualifiers continuing what follows it are used ("Clapham, Lam" finds "Clapham, Lambeth");
@@ -213,7 +213,7 @@ We only list jobs in England, so the autocomplete only suggests places and postc
 
 - Search: Ordnance Survey has no match in England for "Edinburgh" or "Cardiff", so `Geocoding` falls back to Google, which returns the place itself. The search then finds the jobs in England within the radius (Newcastle and Carlisle are within 100 miles of Edinburgh), or none.
 - Job alerts and job preferences: the location must be in the UK, not in England (`WithinUnitedKingdomValidator`), so "Edinburgh" is accepted.
-- Places outside the UK are rejected: Google, restricted to the UK, returns the UK centre point for them, which the UK check treats as outside the UK. A foreign name that is also a place in England (Sydney, New York) resolves to the English place instead (see ADR 0017).
+- Places outside the UK are rejected: Google, restricted to the UK, returns the UK centre point for them, which the UK check treats as outside the UK. A foreign name that is also a place in England (Sydney, New York) resolves to the English place instead (see ADR 0018).
 
 Where the search goes with the text as typed, if no suggestion is picked, is listed first: the polygon it names, otherwise the place `Geocoding` picks ("Kingston" lists Kingston upon Thames first, "Durham" the city of Durham), so the list agrees with the search.
 
