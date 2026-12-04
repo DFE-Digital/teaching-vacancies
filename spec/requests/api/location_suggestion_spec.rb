@@ -39,7 +39,7 @@ RSpec.describe "Api::LocationSuggestion" do
       end
     end
 
-    context "when the action cache is on", :geocode do
+    context "when the action cache is on", :geocode, :stub_ordnance_survey do
       let(:location) { "pla" }
       let(:store) { ActiveSupport::Cache::MemoryStore.new }
       let(:legacy_key) { "views/www.example.com/api/v1/location_suggestion/pla.json" }
