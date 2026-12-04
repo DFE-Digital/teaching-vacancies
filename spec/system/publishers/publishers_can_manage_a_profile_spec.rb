@@ -412,4 +412,19 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
       expect(organisation.reload.photo.attached?).to be false
     end
   end
+
+  describe "adding a campus" do
+    let(:organisation) { create(:college) }
+
+    before { visit new_publishers_organisation_campus_path(organisation) }
+
+    it "passes a11y, including the error summary", :a11y do
+      expect(page).to have_css("h1", text: I18n.t("publishers.organisations.campuses.new.title"))
+      expect(page).to be_axe_clean
+
+      click_on I18n.t("buttons.save_changes")
+      expect(page).to have_css(".govuk-error-summary")
+      expect(page).to be_axe_clean
+    end
+  end
 end

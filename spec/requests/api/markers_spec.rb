@@ -72,6 +72,16 @@ RSpec.describe "Api::Markers" do
       end
     end
 
+    context "when the marker is for a campus" do
+      let(:organisation) { create(:college) }
+      let(:campus) { create(:campus, organisation: organisation, name: "Riverside campus") }
+
+      it "returns the campus name and address" do
+        get api_marker_path(vacancy.id, api_version: 1), params: { parent_id: organisation.id, campus_id: campus.id, marker_type: marker_type, format: :json }
+        expect(json).to include(name: "Riverside campus", address: campus.address)
+      end
+    end
+
     context "when missing params" do
       it "returns status :bad_request" do
         get api_marker_path(vacancy.id, api_version: 1), params: { format: :json }

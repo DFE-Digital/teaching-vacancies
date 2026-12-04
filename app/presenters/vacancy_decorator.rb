@@ -6,7 +6,7 @@ class VacancyDecorator < Draper::Decorator
            :publish_on, :skills_and_experience, :job_roles,
            :hourly_rate?, :hourly_rate, :salary?, :pay_scale?, :salary, :pay_scale,
            :about_school, :expires_at, :expired?, :enable_job_applications?,
-           :for_an_fe_college?, :live?, :uploaded_form?,
+           :for_an_fe_college?, :live?, :uploaded_form?, :main_site_organisations, :campuses,
            :slug, :allow_key_stages?, :allow_subjects?, :contract_type,
            :visa_sponsorship_available, :school_offer, :flexi_working,
            :include_additional_documents, :central_office?, :contact_email,

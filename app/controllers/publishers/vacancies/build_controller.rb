@@ -2,6 +2,7 @@ class Publishers::Vacancies::BuildController < Publishers::Vacancies::WizardBase
   include Wicked::Wizard
   include OrganisationsHelper
 
+  before_action :redirect_confirm_job_address, only: %i[show update]
   before_action :set_vacancy, only: %i[show update]
 
   before_action :set_steps
@@ -37,7 +38,6 @@ class Publishers::Vacancies::BuildController < Publishers::Vacancies::WizardBase
     if @form.valid?
       updated_completed_steps = completed_steps(steps_to_reset: @form.steps_to_reset)
       @vacancy.assign_attributes(@form.params_to_save.merge(completed_steps: updated_completed_steps))
-      @vacancy.geocode_job_address if step == :confirm_job_address
       @vacancy.refresh_slug
       update_google_index(@vacancy) if @vacancy.live?
 
@@ -71,6 +71,8 @@ class Publishers::Vacancies::BuildController < Publishers::Vacancies::WizardBase
   def form_class
     if step == :important_dates && @vacancy.disable_editing_publish_on?
       Publishers::JobListing::ExpiryDateTimeForm
+    elsif step == :job_location && college_locations?
+      Publishers::JobListing::CollegeJobLocationForm
     else
       "publishers/job_listing/#{step}_form".camelize.constantize
     end
@@ -78,6 +80,33 @@ class Publishers::Vacancies::BuildController < Publishers::Vacancies::WizardBase
 
   def form_key
     ActiveModel::Naming.param_key(form_class)
+  end
+
+  def location_organisations
+    @location_organisations ||= if current_organisation.school?
+                                  [current_organisation]
+                                elsif current_organisation.local_authority?
+                                  current_publisher_preference.schools.kept.order(:name).to_a
+                                else
+                                  [current_organisation] + current_organisation.schools.kept.order(:name).to_a
+                                end
+  end
+
+  def college_locations?
+    location_organisations.any?(&:fe_college?)
+  end
+  helper_method :college_locations?, :location_organisations
+
+  def render_step(the_step, options = {}, params = {})
+    return render(:college_job_location, options) if the_step == :job_location && college_locations?
+
+    super
+  end
+
+  def redirect_confirm_job_address
+    return unless params[:id] == "confirm_job_address"
+
+    redirect_to organisation_job_build_path(params[:job_id], :job_location, params.permit(:back_to_review, :back_to_show).to_h)
   end
 
   def set_school_options # rubocop:disable Metrics/AbcSize

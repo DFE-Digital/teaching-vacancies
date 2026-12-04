@@ -1,0 +1,17 @@
+h2.govuk-heading-m#campuses class="govuk-!-margin-top-8"
+  = t("publishers.organisations.campuses.heading")
+p.govuk-body = t("publishers.organisations.campuses.description")
+
+- campuses = organisation.campuses.kept.ordered
+- if campuses.any?
+  = govuk_summary_list do |summary_list|
+    - campuses.each do |campus|
+      - summary_list.with_row do |row|
+        - row.with_key text: campus.name
+        - row.with_value text: campus.address
+        - row.with_action text: t("buttons.change"), href: edit_publishers_organisation_campus_path(organisation, campus), classes: "govuk-link--no-visited-state", visually_hidden_text: campus.name
+        - row.with_action text: t("buttons.remove"), href: confirm_destroy_publishers_organisation_campus_path(organisation, campus), classes: "govuk-link--no-visited-state", visually_hidden_text: campus.name
+- else
+  p.govuk-body = t("publishers.organisations.campuses.none")
+
+= govuk_button_link_to t("publishers.organisations.campuses.add"), new_publishers_organisation_campus_path(organisation), secondary: true

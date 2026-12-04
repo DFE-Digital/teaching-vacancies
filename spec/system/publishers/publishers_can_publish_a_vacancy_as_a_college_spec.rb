@@ -15,16 +15,18 @@ RSpec.describe "Creating a vacancy as an FE college" do
   after { logout }
 
   def fill_in_job_details_through_important_dates(vacancy)
+    # FE colleges choose a main site or campus, or add another address that is saved as a campus
+    expect(page).to have_css("h1", text: I18n.t("publishers.vacancies.build.college_job_location.heading"))
+    uncheck I18n.t("publishers.vacancies.build.college_job_location.main_site", name: college.name)
+    check I18n.t("publishers.vacancies.build.college_job_location.new_campus")
+    fill_in I18n.t("publishers.vacancies.build.college_job_location.name"), with: "Riverside campus"
+    fill_in I18n.t("publishers.vacancies.build.college_job_location.address_line1"), with: "10 Campus Road"
+    fill_in I18n.t("publishers.vacancies.build.college_job_location.town"), with: "Brighton"
+    fill_in I18n.t("publishers.vacancies.build.college_job_location.postcode"), with: "BN1 1AA"
+    click_on I18n.t("buttons.continue")
+
     expect(publisher_job_title_page).to be_displayed
     publisher_job_title_page.fill_in_and_submit_form(vacancy.job_title)
-
-    # Confirm job address is shown for FE colleges only
-    expect(publisher_confirm_job_address_page).to be_displayed
-    publisher_confirm_job_address_page.fill_in_and_submit_form(
-      line1: "10 Campus Road",
-      town: "Brighton",
-      postcode: "BN1 1AA",
-    )
 
     # Job role page shows Teacher for teaching roles, and the full support role list (school-style plus FE-specific), but not other teaching roles
     expect(publisher_job_role_page).to be_displayed
@@ -70,6 +72,15 @@ RSpec.describe "Creating a vacancy as an FE college" do
     publisher_important_dates_page.fill_in_and_submit_form(publish_on: vacancy.publish_on, expires_at: vacancy.expires_at)
   end
 
+  it "passes a11y on the location step with another address revealed", :a11y do
+    create(:campus, organisation: college)
+    visit current_path
+    expect(page).to have_css("h1", text: I18n.t("publishers.vacancies.build.college_job_location.heading"))
+    check I18n.t("publishers.vacancies.build.college_job_location.new_campus")
+    expect(page).to have_field(I18n.t("publishers.vacancies.build.college_job_location.name"))
+    expect(page).to be_axe_clean
+  end
+
   context "when applying via website" do
     let(:vacancy) do
       build(:vacancy,
@@ -80,7 +91,7 @@ RSpec.describe "Creating a vacancy as an FE college" do
             organisations: [college])
     end
 
-    it "shows the confirm job address step after job title, restricts job roles, and shows the address on the review page" do
+    it "saves a new campus from the location step, restricts job roles, and shows the campus on the review page" do
       fill_in_job_details_through_important_dates(vacancy)
 
       expect(publisher_applying_for_the_job_page).to be_displayed
@@ -103,15 +114,13 @@ RSpec.describe "Creating a vacancy as an FE college" do
       expect(publisher_confirm_contact_details_page).to be_displayed
       publisher_confirm_contact_details_page.fill_in_and_submit_form
 
-      # Review page — campus address row shows the custom address entered above
+      # Review page shows the campus added above, which is now saved on the college profile
       expect(page).to have_current_path(organisation_job_review_path(created_vacancy.id), ignore_query: true)
-      expect(page).to have_css("#job_location")
-      expect(page).to have_content("Brighton")
-
-      # FE college should have a Change link on the Locations row linking to confirm_job_address
       within("#job_location") do
-        expect(page).to have_link(I18n.t("buttons.change"), href: /confirm_job_address/)
+        expect(page).to have_content("Riverside campus, 10 Campus Road, Brighton, BN1 1AA")
+        expect(page).to have_link(I18n.t("buttons.change"), href: /job_location/)
       end
+      expect(college.campuses.pluck(:name)).to eq(["Riverside campus"])
 
       expect(page).to have_no_content "additional allowances"
 

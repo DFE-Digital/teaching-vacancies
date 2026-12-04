@@ -247,6 +247,9 @@ Rails.application.routes.draw do
         get :confirm_destroy
       end
       resource :website, only: %i[edit update], controller: "organisations/url_override"
+      resources :campuses, only: %i[new create edit update destroy], controller: "organisations/campuses" do
+        get :confirm_destroy, on: :member
+      end
 
       get :preview
       get :profile_incomplete

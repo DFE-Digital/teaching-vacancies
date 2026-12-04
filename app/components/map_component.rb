@@ -11,6 +11,17 @@ class MapComponent < ApplicationComponent
 
   private
 
+  def marker_attributes(marker)
+    {
+      "data-map-target" => "marker",
+      "data-marker-type" => @marker[:type],
+      "data-id" => marker[:id],
+      "data-parent-id" => marker[:parent_id],
+      "data-campus-id" => marker[:campus_id],
+      "data-point" => marker[:geopoint],
+    }.compact
+  end
+
   def radius
     @polygon.nil? && @radius ? @radius : nil
   end

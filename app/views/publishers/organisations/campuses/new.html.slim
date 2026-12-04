@@ -1,0 +1,10 @@
+- content_for :page_title_prefix, t(".title")
+
+- content_for :breadcrumbs do
+  = govuk_back_link text: t("buttons.back"), href: publishers_organisation_path(@organisation, anchor: "campuses")
+
+span.govuk-caption-l = @organisation.name
+h1.govuk-heading-l = t(".title")
+
+= form_for @campus, url: publishers_organisation_campuses_path(@organisation) do |f|
+  = render "form", f: f

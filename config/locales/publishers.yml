@@ -184,6 +184,33 @@ en:
         page_title: The candidate profiles feature has been retired
         profiles_retired: You can no longer view candidate profiles or invite candidates to apply for jobs. You can still view and manage your job listings.
     organisations:
+      campuses:
+        add: Add a campus
+        description: Campuses you add here can be chosen as job locations and appear on your profile map.
+        heading: Campuses
+        none: No campuses added yet.
+        form:
+          name: Campus name
+          name_hint: For example, Riverside campus
+          address_line1: Address line 1
+          address_line2: Address line 2 (optional)
+          town: Town or city
+          county: County (optional)
+          postcode: Postcode
+        new:
+          title: Add a campus
+        create:
+          success: '%{name} added'
+        edit:
+          title: Change campus
+        update:
+          success: '%{name} updated'
+        confirm_destroy:
+          title: Remove %{name}?
+          description: Jobs already listed at this campus will keep its address.
+          confirm: Remove campus
+        destroy:
+          success: '%{name} removed'
       description:
         edit:
           title: '%{organisation_type} description'
@@ -455,11 +482,16 @@ en:
           step_title: Receiving applications
         application_process:
           step_title: Application process
-        confirm_job_address:
-          step_title: Confirm job address
-          hint: Use this page to change the address for this job. Leave these fields blank to use the default address.
-          default_address_label: Default address
-          change_address_label: Change the address for this job listing
+        college_job_location:
+          heading: Where is this job based?
+          hint: Select all that apply.
+          main_site: "%{name} (main site)"
+          or: or
+          new_campus: Another address
+          new_campus_hint: It will be saved to your organisation profile.
+          new_campus_organisation: Which college is this address part of?
+          name: Campus name
+          name_hint: For example, Riverside campus
           address_line1: Address line 1
           address_line2: Address line 2 (optional)
           town: Town or city
@@ -703,7 +735,6 @@ en:
         religious_information: Applicants religious information
         school_visits: Do you want to offer school visits?
         contact_details: Contact details
-        confirm_job_address: Confirm job address
         confirm_contact_details: Check this email address
         about_the_role: About the role
         include_additional_documents: Do you want to upload any additional documents?

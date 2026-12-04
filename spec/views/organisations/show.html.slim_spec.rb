@@ -156,4 +156,14 @@ RSpec.describe "organisations/show", type: :view do
       end
     end
   end
+
+  describe "campuses" do
+    let(:vacancies) { [] }
+    let(:organisation) { create(:college).tap { |college| create(:campus, organisation: college, name: "North Campus") } }
+
+    it "lists the saved campuses" do
+      expect(show_view).to have_css("h3", text: I18n.t("organisations.campuses.heading"))
+      expect(show_view).to have_content("North Campus")
+    end
+  end
 end

@@ -24,6 +24,14 @@ RSpec.describe MapComponent, type: :component do
       expect(page).to have_selector("div[data-parent-id='parent']")
     end
 
+    context "with a campus marker" do
+      let(:markers) { [{ id: "id", parent_id: "parent", campus_id: "campus", geopoint: "GeoJSONPoint" }] }
+
+      it "renders the campus id" do
+        expect(page).to have_selector("div[data-campus-id='campus']")
+      end
+    end
+
     it "renders a map container" do
       expect(page).to have_css(".map-component__map")
     end
