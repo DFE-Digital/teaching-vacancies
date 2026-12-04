@@ -99,4 +99,12 @@ The link will download a `ZIP` file containing the coverage report for the PR te
 
 Once having a coverage report generated, `simplecov patch` can be used to alert us about code that we added or changed without test coverage.
 
-This happens automatically in the PRs `test -> Run RSpec Tests in parallel` workflow. But it can also be run locally with `bundle exec simplecov patch --base origin/main --minimum 100`.
+This happens automatically in the PRs `test -> Run RSpec Tests in parallel` workflow. To check locally before opening a PR, run the specs for what you changed from an empty report:
+
+```bash
+rm -rf coverage; COVERAGE=1 bundle exec rspec <specs>; bundle exec simplecov patch --base origin/main --minimum 100
+```
+
+You don't need the full suite: if these specs cover every changed line and branch, the full suite does too. If `patch` reports a miss, add the other specs that exercise that code, or write one.
+
+`patch` on its own reads whatever report is already in `coverage/`, so always empty it first. Uncommitted specs count locally but not on the PR. Per-file floor errors are expected on a subset, and the changes it makes to `.simplecov_baseline.yml` shouldn't be committed.

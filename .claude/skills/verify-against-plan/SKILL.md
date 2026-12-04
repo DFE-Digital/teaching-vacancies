@@ -5,7 +5,7 @@ description: Check by hand, in the running local app, that a change does what wa
 
 # Verify against the plan
 
-Maintained by developers. Last reviewed: 2026-11-27.
+Maintained by developers. Last reviewed: 2026-12-03.
 
 Passing specs show that the code does what the specs expect. They don't show that the change does
 what was agreed. This skill closes that gap. An outcome is **passed** only if you saw it happen
@@ -19,8 +19,19 @@ go on.
 
 ## 2. Run the specs for what you changed
 
-`bundle exec rspec <paths>`. Fix failures first. Never let a spec record a new VCR cassette, which
-would call a real service. Replay an existing cassette instead.
+Run them with coverage, from an empty report, then check the code you changed:
+
+```bash
+rm -rf coverage; COVERAGE=1 bundle exec rspec <paths>; bundle exec simplecov patch --base origin/main --minimum 100
+```
+
+Fix test failures first. Per-file coverage floor errors are expected when you run only some specs.
+If `patch` reports a missed line or branch, add the other specs that exercise it, or write one, and
+run the command again. Don't push until it passes, and run it again if you change code later. Don't
+commit the changes it makes to `.simplecov_baseline.yml`.
+
+Never let a spec record a new VCR cassette, which would call a real service. Replay an existing
+cassette instead.
 
 ## 3. Start the app
 

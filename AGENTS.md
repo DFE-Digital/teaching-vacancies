@@ -65,7 +65,8 @@ bundle exec rspec                         # all specs; .rspec excludes ~smoke_te
 bundle exec rspec --tag a11y              # accessibility specs
 CI=1 bundle exec rake parallel:spec       # parallel; HEADED=1 shows the browser for js specs
 RAILS_ENV=test bin/rails parallel:create  # one-off parallel DB setup
-COVERAGE=1 bundle exec rspec && bundle exec simplecov patch --base origin/main --minimum 100  # fails on new/changed code without coverage
+# patch coverage: run the specs for what you changed from an empty report, then check changed code
+rm -rf coverage; COVERAGE=1 bundle exec rspec <specs>; bundle exec simplecov patch --base origin/main --minimum 100
 bundle exec rake rswag:specs:swaggerize   # on a fresh clone and after ATS API changes (specs read the git-ignored swagger/v1/swagger.yaml)
 bundle exec rake lint                     # rubocop + slim-lint + brakeman
 bundle exec database_consistency          # required CI check: model/schema agreement
@@ -75,6 +76,11 @@ yarn run js:lint && yarn run sass:lint && yarn run js:test  # frontend
 **Before calling a task done**, run what CI runs (`.github/workflows/test.yml` and `lint.yml`):
 the specs, `rake lint`, `database_consistency`, `simplecov patch` and `bin/rails db:migrate:status`,
 plus the frontend commands if you touched the frontend.
+Before opening or updating a PR, run the patch coverage command above until `patch` passes; add the
+other specs that exercise your change, or write missing ones. Coverage alone doesn't need the full
+suite.
+Read the spec results too: on a subset, per-file coverage floor errors are expected, test failures
+aren't. Don't commit the `.simplecov_baseline.yml` changes it makes.
 
 ## Where code goes
 
