@@ -12,7 +12,7 @@ class Geocoding
       Geocoder.config_for_lookup(:uk_ordnance_survey_names)[:api_key].present?
     end
 
-    # The results for the term, as Geocoder results. Raises Unavailable if the API can't be used.
+    # The results for the term, as Places. Raises Unavailable if the API can't be used.
     def self.search(term, local_types: LOCAL_TYPES, **params)
       unless configured?
         Rails.logger.error("Ordnance Survey Names API key is not set")
@@ -20,7 +20,7 @@ class Geocoding
       end
 
       fq = local_types.map { |type| "local_type:#{type}" }.join(" ")
-      Geocoder.search(term, lookup: :uk_ordnance_survey_names, params: { fq:, **params })
+      Geocoder.search(term, lookup: :uk_ordnance_survey_names, params: { fq:, **params }).map { |result| Place.new(result) }
     rescue Unavailable
       raise
     rescue StandardError => e
