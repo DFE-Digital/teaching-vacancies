@@ -75,15 +75,17 @@ class VacanciesController < ApplicationController # rubocop:disable Metrics/Clas
   private
 
   def set_vacancies_after_search # rubocop:disable Metrics/AbcSize, Metrics/MethodLength
-    @vacancies_search = Search::VacancySearch.new(@form.to_hash)
+    @vacancies_search = Search::VacancySearch.new(@form.to_hash.except(:location, :radius))
+    location_builder = Search::LocationBuilder.new(@form.location, @form.radius)
+    @point_coordinates = location_builder.point_coordinates
     @wider_search_suggestions = Search::WiderSuggestionsBuilder.call(scope: @vacancies_search.vacancies,
                                                                      location: @form.location,
                                                                      radius: @form.radius,
-                                                                     polygon: @vacancies_search.polygon)
+                                                                     polygon: location_builder.polygon)
     scope = if @form.location
               @vacancies_search.vacancies.search_by_location(@form.location,
                                                              @form.radius,
-                                                             polygon: @vacancies_search.polygon,
+                                                             polygon: location_builder.polygon,
                                                              sort_by_distance: @form.sort.sort_by == "distance")
             else
               @vacancies_search.vacancies
@@ -99,8 +101,8 @@ class VacanciesController < ApplicationController # rubocop:disable Metrics/Clas
     @pagy, vacancies = pagy(ordered)
     @vacancies = vacancies.decorate
 
-    set_search_coordinates unless do_not_show_distance?
-    trigger_search_performed_event
+    set_search_coordinates unless do_not_show_distance?(location_builder.polygon)
+    trigger_search_performed_event location_builder.polygon
   end
 
   def after_trn_path(vacancy)
@@ -146,19 +148,19 @@ class VacanciesController < ApplicationController # rubocop:disable Metrics/Clas
                   :email_phase, :email_ECT, :email_fulltime, :email_parttime, :email_jobshare, :email_contact)
   end
 
-  def trigger_search_performed_event
+  def trigger_search_performed_event(polygon)
     fail_safe do
       event_data = {
         data: {
           search_criteria: @form.to_hash,
           sort_by: @form.sort.sort_by,
           page: @pagy.page,
-          total_count: @vacancies_search.vacancies.size,
+          total_count: @pagy.count,
           vacancies_on_page: @vacancies.map(&:id),
           landing_page: params[:landing_page_slug],
         },
         hidden_data: {
-          location_polygon_used: @vacancies_search.polygon&.id,
+          location_polygon_used: polygon&.id,
         },
       }
 
@@ -178,15 +180,15 @@ class VacanciesController < ApplicationController # rubocop:disable Metrics/Clas
   end
 
   def set_search_coordinates
-    @search_coordinates = Geocoding.new(@form.to_hash[:location]).coordinates
+    @search_coordinates = Geocoding.new(@form.location).coordinates
   end
 
-  def do_not_show_distance?
+  def do_not_show_distance?(polygon)
     # We don't want to show distance if the user searches for a nationwide location such as "England" or if they search for a location we have a polygon for.
     # This is because the coordinates Google (or other providers) use for London (for example) could be miles away from the location of the school, even if the school is
     # actually in London which could potentially confuse jobseekers.
-    normalised_query = @form.to_hash[:location]&.strip&.downcase
-    normalised_query.nil? || LocationQuery::NATIONWIDE_LOCATIONS.include?(normalised_query) || @vacancies_search.polygon.present?
+    normalised_query = @form.location&.strip&.downcase
+    normalised_query.nil? || LocationQuery::NATIONWIDE_LOCATIONS.include?(normalised_query) || polygon.present?
   end
 
   def store_jobseeker_location

@@ -1,25 +1,20 @@
 module Search
   class VacancySearch
-    # coverage doesn't cope at all with delegate methods.
-    # simplecov:disable
-    delegate :polygon, :point_coordinates, to: :location_search
-    # simplecov:enable
-
-    attr_reader :search_criteria, :keyword, :location, :radius, :organisation_slug
+    attr_reader :search_criteria, :keyword, :organisation_slug
 
     def initialize(search_criteria)
-      @search_criteria = search_criteria.except(:keyword, :location, :radius)
+      @search_criteria = search_criteria.except(:keyword)
       @keyword = search_criteria[:keyword]
-      @location = search_criteria[:location]
-      @radius = search_criteria[:radius]
+      raise ArgumentError if search_criteria.key?(:location)
+      raise ArgumentError if search_criteria.key?(:radius)
+
       @organisation_slug = search_criteria[:organisation_slug]
-      # @sort = sort || Search::VacancySort.new(keyword: keyword, location: location)
       @scope = PublishedVacancy.live
     end
 
     def active_criteria
-      search_criteria.merge(keyword: @keyword, location: @location, radius: @radius)
-        .reject { |k, v| v.blank? || (k == :radius && @location.blank?) }
+      search_criteria.merge(keyword: @keyword)
+        .compact_blank
     end
 
     def clear_filters_params
@@ -29,10 +24,6 @@ module Search
 
     def active_criteria?
       active_criteria.any?
-    end
-
-    def location_search
-      @location_search ||= Search::LocationBuilder.new(@location, @radius)
     end
 
     def organisation
@@ -50,12 +41,10 @@ module Search
     def vacancies
       scope = @scope.includes(:organisations)
       scope = scope.in_organisation_ids(organisation.all_organisation_ids) if organisation
-      scope = scope.search_by_filter(search_criteria) if search_criteria.any?
-      scope = scope.search_by_full_text(keyword) if keyword.present?
+      scope = scope.search_by_filter(@search_criteria) if @search_criteria.any?
+      scope = scope.search_by_full_text(@keyword) if @keyword.present?
       scope
     end
-
-    # private
 
     # def scope
     #   scope = scope_without_location

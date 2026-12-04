@@ -6,7 +6,7 @@ RSpec.describe "vacancies/index" do
   subject(:index_view) { Capybara.string(rendered) }
 
   let(:form) { Jobseekers::SearchForm.new(search_criteria) }
-  let(:vacancies_search) { Search::VacancySearch.new(form.to_hash) }
+  let(:vacancies_search) { Search::VacancySearch.new(form.to_hash.except(:location, :radius)) }
   let(:school) { create(:school, :with_image) }
   let(:vacancy) do
     create(:vacancy, :secondary,
