@@ -281,6 +281,27 @@ shared:
     - vacancy_id
     - created_at
     - updated_at
+    - main_site
+  campuses:
+    - id
+    - organisation_id
+    - name
+    - address_line1
+    - address_line2
+    - town
+    - county
+    - postcode
+    - geopoint
+    - uk_geopoint
+    - discarded_at
+    - created_at
+    - updated_at
+  vacancy_campuses:
+    - id
+    - vacancy_id
+    - campus_id
+    - created_at
+    - updated_at
   publishers:
     - id
     - oid

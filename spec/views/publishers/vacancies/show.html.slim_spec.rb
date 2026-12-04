@@ -95,6 +95,18 @@ RSpec.describe "publishers/vacancies/show" do
     end
   end
 
+  context "when the vacancy still has a legacy job address" do
+    let(:vacancy) do
+      build_stubbed(:vacancy, organisations: [build_stubbed(:college)],
+                              job_address_line1: "10 Campus Road", job_address_town: "Brighton", job_address_postcode: "BN1 1AA")
+    end
+    let(:next_invalid_step) { nil }
+
+    it "shows the job address" do
+      expect(rendered).to have_css("#job_location", text: "10 Campus Road")
+    end
+  end
+
   context "with supporting documents" do
     let(:vacancy) { create(:vacancy, :with_supporting_documents) }
     let(:next_invalid_step) { nil }

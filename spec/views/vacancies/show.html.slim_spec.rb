@@ -35,6 +35,22 @@ RSpec.describe "vacancies/show" do
     end
   end
 
+  describe "job location heading" do
+    let(:jobseeker) { nil }
+    let(:college) { create(:college) }
+    let(:vacancy) { create(:vacancy, organisations: [college], campuses: [create(:campus, organisation: college)]) }
+
+    it "says the job is at multiple locations when it is at the main site and a campus" do
+      expect(rendered).to have_content(I18n.t("organisations.locations.at_multiple_schools", school_type: "College"))
+    end
+
+    it "lists every location as text" do
+      expect(rendered).to have_css("h3", text: I18n.t("vacancies.listing.job_locations"))
+      expect(rendered).to have_css("li", text: vacancy.campuses.first.name_and_address)
+      expect(rendered).to have_css("li", text: college.name)
+    end
+  end
+
   describe "quick apply tags" do
     let(:jobseeker) { nil }
 

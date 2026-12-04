@@ -136,12 +136,18 @@ en:
     phases:
       blank: Select education phase
       inclusion: Select education phase
-  confirm_job_address_errors: &confirm_job_address_errors
-    job_address_line1:
+  college_job_location_errors: &college_job_location_errors
+    location_ids:
+      blank: Select where the job is based
+    new_campus_organisation_id:
+      inclusion: Select which college this address is part of
+    new_campus_name:
+      blank: Enter a campus name
+    new_campus_address_line1:
       blank: Enter address line 1
-    job_address_town:
+    new_campus_town:
       blank: Enter a town or city
-    job_address_postcode:
+    new_campus_postcode:
       blank: Enter a postcode
   job_title_errors: &job_title_errors
     job_title:
@@ -381,9 +387,9 @@ en:
         publishers/job_listing/education_phases_form:
           attributes:
             <<: *education_phases_errors
-        publishers/job_listing/confirm_job_address_form:
+        publishers/job_listing/college_job_location_form:
           attributes:
-            <<: *confirm_job_address_errors
+            <<: *college_job_location_errors
         publishers/job_listing/job_title_form:
           attributes:
             <<: *job_title_errors
@@ -656,6 +662,16 @@ en:
       vacancy/expires_at: Application deadline (time)
     errors:
       models:
+        campus:
+          attributes:
+            name:
+              blank: Enter a campus name
+            address_line1:
+              blank: Enter address line 1
+            town:
+              blank: Enter a town or city
+            postcode:
+              blank: Enter a postcode
         message:
           attributes:
             content:

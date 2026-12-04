@@ -15,6 +15,11 @@ section#school-overview
   - if vacancy.organisation.description.present?
     p.govuk-body = simple_format(vacancy.organisation.description)
 
+  - if vacancy.campuses.any?
+    h3.govuk-heading-m = t("vacancies.listing.job_locations")
+    ul.govuk-list.govuk-list--spaced
+      = vacancy_job_locations(vacancy)
+
   - if vacancy.organisations.many?
     h3.govuk-heading-m = t(".schools.school_details")
     = govuk_accordion do |accordion|
@@ -33,7 +38,7 @@ section#school-overview
         - school_type = vacancy.for_an_fe_college? ? "College" : "School"
         - if vacancy.central_office?
           = t("organisations.locations.central_office", organisation: vacancy.organisation_name)
-        - elsif vacancy.organisations.many?
+        - elsif vacancy_location_count(vacancy) > 1
           = t("organisations.locations.at_multiple_schools", school_type: school_type)
         - else
           = t("organisations.locations.at_one_school", organisation: vacancy.organisation_name, school_type: school_type)

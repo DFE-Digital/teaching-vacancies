@@ -122,6 +122,11 @@ class Vacancy < ApplicationRecord
            validate: false, # If an organisation has some validation error, we do not want to block users from creating a vacancy.
            after_add: :refresh_geolocation,
            after_remove: :refresh_geolocation
+  has_many :vacancy_campuses, dependent: :destroy
+  has_many :campuses,
+           through: :vacancy_campuses,
+           after_add: :refresh_geolocation,
+           after_remove: :refresh_geolocation
   has_many :feedbacks, dependent: :destroy, inverse_of: :vacancy
   has_one :vacancy_analytics, dependent: :destroy
   has_many :job_application_batches, dependent: :destroy
@@ -166,7 +171,10 @@ class Vacancy < ApplicationRecord
   # An FE college may want to post a vacancy at a campus in a completely different location from the
   # college's main address. These fields are exclusively reserved for storing that campus-specific
   # address and are only applicable to FE college vacancies.
-  %i[job_address_line1 job_address_line2 job_address_town job_address_county job_address_postcode].each do |address_field|
+  # Legacy: new listings use saved campuses instead. Kept until the convert_job_addresses_to_campuses task has run.
+  JOB_ADDRESS_FIELDS = %i[job_address_line1 job_address_line2 job_address_town job_address_county job_address_postcode].freeze
+
+  JOB_ADDRESS_FIELDS.each do |address_field|
     validates address_field, absence: true, if: -> { organisations.any? && !for_an_fe_college? }
   end
 
@@ -179,6 +187,7 @@ class Vacancy < ApplicationRecord
   before_save -> { self.publish_on = nil if type_changed?(from: "PublishedVacancy", to: "DraftVacancy") }
 
   after_save :update_conversation_searchable_content, if: -> { saved_change_to_job_title? }
+  after_save :save_main_site_organisation_ids, if: -> { @main_site_organisation_ids }
 
   EQUAL_OPPORTUNITIES_PUBLICATION_THRESHOLD = 5
   EXPIRY_TIME_OPTIONS = %w[8:00 9:00 12:00 15:00 23:59].freeze
@@ -233,6 +242,24 @@ class Vacancy < ApplicationRecord
 
   def for_an_fe_college?
     organisations.any?(&:fe_college?)
+  end
+
+  # The organisations whose main site (rather than only one of their campuses) is a location for this job
+  def main_site_organisation_ids
+    return @main_site_organisation_ids if @main_site_organisation_ids
+
+    excluded_ids = persisted? ? organisation_vacancies.where(main_site: false).pluck(:organisation_id) : []
+    organisations.map(&:id) - excluded_ids
+  end
+
+  def main_site_organisation_ids=(ids)
+    @main_site_organisation_ids = ids.map(&:to_s)
+    refresh_geolocation
+  end
+
+  def main_site_organisations
+    ids = main_site_organisation_ids
+    organisations.select { |organisation| organisation.id.in?(ids) }
   end
 
   # colleges don't support the benefits question
@@ -321,24 +348,6 @@ class Vacancy < ApplicationRecord
     blobs.reject(&:malware_scan_clean?)
   end
 
-  def geocode_job_address
-    address = [job_address_line1, job_address_town, job_address_postcode].reject(&:blank?).join(", ")
-
-    if address.blank?
-      self.geolocation = nil
-      self.uk_geolocation = nil
-      refresh_geolocation
-      return
-    end
-
-    coordinates = Geocoding.new(address).coordinates
-    return if coordinates == Geocoding::COORDINATES_NO_MATCH
-
-    geopoint = GeoFactories::FACTORY_4326.point(coordinates.second, coordinates.first)
-    self.geolocation = geopoint
-    self.uk_geolocation = GeoFactories.convert_wgs84_to_sr27700(geopoint)
-  end
-
   def job_address_fields
     [job_address_line1, job_address_line2, job_address_town, job_address_county, job_address_postcode]
   end
@@ -375,24 +384,26 @@ class Vacancy < ApplicationRecord
   #   * the job location was changed to "central office"
   # In the former case, it gets an argument, which we don't need and thus ignore
 
-  def refresh_geolocation(_school_added_or_removed = nil) # rubocop:disable Metrics/PerceivedComplexity, Metrics/AbcSize
+  def refresh_geolocation(_school_added_or_removed = nil)
     # Don't override the vacancy-specific job location if one has been specified.
     return if job_address_fields.any?(&:present?)
 
-    # simplecov:disable
-    self.geolocation = if organisations.one?
-                         organisation.geopoint
-                       else
-                         points = organisations.filter_map(&:geopoint)
-                         points.presence && points.first.factory.multi_point(points)
-                       end
-    self.uk_geolocation = if organisations.one?
-                            organisation.uk_geopoint
-                          else
-                            uk_points = organisations.filter_map(&:uk_geopoint)
-                            uk_points.presence && uk_points.first.factory.multi_point(uk_points)
-                          end
-    # simplecov:enable
+    locations = main_site_organisations + campuses.to_a
+    self.geolocation = single_or_multi_point(locations.map(&:geopoint), many: locations.many?)
+    self.uk_geolocation = single_or_multi_point(locations.map(&:uk_geopoint), many: locations.many?)
+  end
+
+  def single_or_multi_point(points, many:)
+    return points.first unless many
+
+    points = points.compact
+    points.presence && points.first.factory.multi_point(points)
+  end
+
+  def save_main_site_organisation_ids
+    organisation_vacancies.where(organisation_id: @main_site_organisation_ids).update_all(main_site: true)
+    organisation_vacancies.where.not(organisation_id: @main_site_organisation_ids).update_all(main_site: false)
+    @main_site_organisation_ids = nil
   end
 
   def resettable?

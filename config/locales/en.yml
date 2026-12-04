@@ -470,6 +470,7 @@ en:
       false: Visas cannot be sponsored.
     listing:
       enable_job_applications_tag: "Quick Apply"
+      job_locations: Where this job is based
       schools:
         address: Address
         age_range: Age range

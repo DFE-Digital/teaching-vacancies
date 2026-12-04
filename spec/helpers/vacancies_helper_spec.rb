@@ -212,6 +212,31 @@ RSpec.describe VacanciesHelper do
     end
   end
 
+  context "when a college vacancy uses saved campuses" do
+    let(:college) { create(:college, name: "City College", town: "Brighton", county: "East Sussex", postcode: "BN1 1AA") }
+    let(:campus) { create(:campus, organisation: college, name: "Riverside campus", address_line1: "10 Campus Road", town: "Hove", county: nil, postcode: "BN3 3AA") }
+
+    context "with a campus only" do
+      let(:vacancy) { create(:vacancy, organisations: [college], campuses: [campus], main_site_organisation_ids: []) }
+
+      it "describes the campus" do
+        expect(helper.vacancy_address(vacancy)).to eq("10 Campus Road, Hove, BN3 3AA")
+        expect(helper.vacancy_job_location(vacancy)).to eq("City College, Hove")
+        expect(helper.vacancy_job_locations(vacancy)).to eq("<li>Riverside campus, 10 Campus Road, Hove, BN3 3AA</li>")
+      end
+    end
+
+    context "with the main site and a campus" do
+      let(:vacancy) { create(:vacancy, organisations: [college], campuses: [campus]) }
+
+      it "describes more than one location" do
+        expect(helper.vacancy_location_count(vacancy)).to eq(2)
+        expect(helper.vacancy_job_location(vacancy)).to eq("More than one location, City College")
+        expect(helper.vacancy_full_job_location(vacancy)).to eq("City College, Brighton, East Sussex, BN1 1AA and 1 other location")
+      end
+    end
+  end
+
   describe "#vacancy_full_job_location" do
     subject { helper.vacancy_full_job_location(vacancy) }
 

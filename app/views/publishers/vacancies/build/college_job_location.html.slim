@@ -1,0 +1,41 @@
+- content_for :page_title_prefix, page_title_prefix(step_process, form, heading: t("publishers.vacancies.build.college_job_location.heading"))
+- form_class = Publishers::JobListing::CollegeJobLocationForm
+- grouped = location_organisations.many?
+
+= form_for form, url: wizard_path(current_step), method: :patch do |f|
+  = f.govuk_error_summary
+
+  = f.govuk_check_boxes_fieldset :location_ids,
+    legend: { text: vacancy_form_page_heading(vacancy, step_process, back_path: back_path, heading: t("publishers.vacancies.build.college_job_location.heading")), tag: "h1", size: "l" },
+    hint: { text: t("publishers.vacancies.build.college_job_location.hint") } do
+    - location_organisations.each_with_index do |organisation, index|
+      - if grouped
+        h2.govuk-heading-s class="govuk-!-margin-top-4"
+          = organisation.name
+      = f.govuk_check_box :location_ids, form_class.location_id(:organisation, organisation.id),
+        label: { text: t("publishers.vacancies.build.college_job_location.main_site", name: organisation.name) },
+        hint: { text: full_address(organisation) },
+        link_errors: index.zero?
+      - organisation.campuses.kept.ordered.each do |campus|
+        = f.govuk_check_box :location_ids, form_class.location_id(:campus, campus.id),
+          label: { text: campus.name },
+          hint: { text: campus.address }
+
+    = f.govuk_check_box_divider t("publishers.vacancies.build.college_job_location.or")
+
+    = f.govuk_check_box :location_ids, form_class::NEW_CAMPUS,
+      label: { text: t("publishers.vacancies.build.college_job_location.new_campus") },
+      hint: { text: t("publishers.vacancies.build.college_job_location.new_campus_hint") } do
+      - colleges = location_organisations.select(&:fe_college?)
+      - if colleges.many?
+        = f.govuk_collection_radio_buttons :new_campus_organisation_id, colleges, :id, :name,
+          legend: { text: t("publishers.vacancies.build.college_job_location.new_campus_organisation"), size: "s" }
+      = f.govuk_text_field :new_campus_name, label: { text: t("publishers.vacancies.build.college_job_location.name") }, hint: { text: t("publishers.vacancies.build.college_job_location.name_hint") }
+      = f.govuk_text_field :new_campus_address_line1, label: { text: t("publishers.vacancies.build.college_job_location.address_line1") }, autocomplete: "address-line1"
+      = f.govuk_text_field :new_campus_address_line2, label: { text: t("publishers.vacancies.build.college_job_location.address_line2") }, autocomplete: "address-line2"
+      = f.govuk_text_field :new_campus_town, label: { text: t("publishers.vacancies.build.college_job_location.town") }, width: "two-thirds", autocomplete: "address-level2"
+      = f.govuk_text_field :new_campus_county, label: { text: t("publishers.vacancies.build.college_job_location.county") }, width: "two-thirds"
+      = f.govuk_text_field :new_campus_postcode, label: { text: t("publishers.vacancies.build.college_job_location.postcode") }, width: 10, autocomplete: "postal-code"
+
+  div class="govuk-!-margin-top-6"
+    = render "publishers/vacancies/vacancy_form_partials/submit", f: f

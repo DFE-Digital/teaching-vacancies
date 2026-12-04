@@ -12,8 +12,8 @@ class Api::MarkersController < Api::ApplicationController
       heading_text: heading_text,
       heading_url: heading_url,
       anonymised_id: anonymised_id,
-      name: organisation.name,
-      address: full_address(organisation),
+      name: campus&.name || organisation.name,
+      address: campus&.address || full_address(organisation),
       description: description,
       details: details,
     }
@@ -27,6 +27,10 @@ class Api::MarkersController < Api::ApplicationController
 
   def organisation
     @organisation ||= Organisation.find(params[:parent_id])
+  end
+
+  def campus
+    @campus ||= organisation.campuses.find_by(id: params[:campus_id]) if params[:campus_id].present?
   end
 
   def heading_text

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_04_100100) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "citext"
@@ -78,6 +78,22 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.datetime "updated_at", null: false
     t.index ["job_application_batch_id"], name: "index_batchable_job_applications_on_job_application_batch_id"
     t.index ["job_application_id"], name: "index_batchable_job_applications_on_job_application_id"
+  end
+
+  create_table "campuses", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.string "address_line1", null: false
+    t.string "address_line2"
+    t.string "county"
+    t.datetime "created_at", null: false
+    t.datetime "discarded_at"
+    t.geography "geopoint", limit: {srid: 4326, type: "st_point", geographic: true}
+    t.string "name", null: false
+    t.uuid "organisation_id", null: false
+    t.string "postcode", null: false
+    t.string "town", null: false
+    t.geometry "uk_geopoint", limit: {srid: 27700, type: "st_point"}
+    t.datetime "updated_at", null: false
+    t.index ["organisation_id"], name: "index_campuses_on_organisation_id"
   end
 
   create_table "conversations", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
@@ -544,6 +560,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
 
   create_table "organisation_vacancies", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at"
+    t.boolean "main_site", default: true, null: false
     t.uuid "organisation_id", null: false
     t.datetime "updated_at"
     t.uuid "vacancy_id", null: false
@@ -1063,6 +1080,15 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.index ["vacancy_id"], name: "index_vacancy_analytics_on_vacancy_id", unique: true
   end
 
+  create_table "vacancy_campuses", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
+    t.uuid "campus_id", null: false
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.uuid "vacancy_id", null: false
+    t.index ["campus_id"], name: "index_vacancy_campuses_on_campus_id"
+    t.index ["vacancy_id", "campus_id"], name: "index_vacancy_campuses_on_vacancy_id_and_campus_id", unique: true
+  end
+
   create_table "vacancy_conflict_attempts", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.integer "attempts_count", default: 1, null: false
     t.uuid "conflicting_vacancy_id", null: false
@@ -1135,6 +1161,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
   add_foreign_key "alert_runs", "subscriptions"
   add_foreign_key "batchable_job_applications", "job_application_batches"
   add_foreign_key "batchable_job_applications", "job_applications", on_delete: :nullify
+  add_foreign_key "campuses", "organisations"
   add_foreign_key "conversations", "job_applications"
   add_foreign_key "employments", "job_applications"
   add_foreign_key "employments", "jobseeker_profiles"
@@ -1193,6 +1220,8 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
   add_foreign_key "vacancies", "publisher_ats_api_clients"
   add_foreign_key "vacancies", "publishers"
   add_foreign_key "vacancy_analytics", "vacancies"
+  add_foreign_key "vacancy_campuses", "campuses"
+  add_foreign_key "vacancy_campuses", "vacancies"
   add_foreign_key "vacancy_conflict_attempts", "publisher_ats_api_clients"
   add_foreign_key "vacancy_conflict_attempts", "vacancies", column: "conflicting_vacancy_id"
   add_foreign_key "vacancy_templates", "organisations"

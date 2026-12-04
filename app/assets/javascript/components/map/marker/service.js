@@ -3,12 +3,15 @@ import axios from 'axios';
 import logger from '../../../lib/logging';
 
 const Service = class {
-  static async getMetaData({ id, parentId, markerType }) {
+  static async getMetaData({
+    id, parentId, campusId, markerType,
+  }) {
     if (!id) return false;
 
     const request = await axios.get(`/api/v1/markers/${id}`, {
       params: {
         parent_id: parentId,
+        campus_id: campusId,
         format: 'json',
         marker_type: markerType,
       },

@@ -1,0 +1,10 @@
+= f.govuk_error_summary
+
+= f.govuk_text_field :name, label: { text: t("publishers.organisations.campuses.form.name") }, hint: { text: t("publishers.organisations.campuses.form.name_hint") }
+= f.govuk_text_field :address_line1, label: { text: t("publishers.organisations.campuses.form.address_line1") }, autocomplete: "address-line1"
+= f.govuk_text_field :address_line2, label: { text: t("publishers.organisations.campuses.form.address_line2") }, autocomplete: "address-line2"
+= f.govuk_text_field :town, label: { text: t("publishers.organisations.campuses.form.town") }, width: "two-thirds", autocomplete: "address-level2"
+= f.govuk_text_field :county, label: { text: t("publishers.organisations.campuses.form.county") }, width: "two-thirds"
+= f.govuk_text_field :postcode, label: { text: t("publishers.organisations.campuses.form.postcode") }, width: 10, autocomplete: "postal-code"
+
+= f.govuk_submit t("buttons.save_changes")

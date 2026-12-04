@@ -17,6 +17,7 @@
 
 ActiveSupport::Inflector.inflections do |inflect|
   inflect.irregular "is", "are"
+  inflect.irregular "campus", "campuses"
 
   inflect.acronym "ECT"
   inflect.acronym "SENDCo"

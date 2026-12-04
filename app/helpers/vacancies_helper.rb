@@ -77,8 +77,8 @@ module VacanciesHelper
     end
   end
 
-  def page_title_prefix(step_process, form_object)
-    page_heading = t("publishers.vacancies.steps.#{step_process.current_step}")
+  def page_title_prefix(step_process, form_object, heading: nil)
+    page_heading = heading || t("publishers.vacancies.steps.#{step_process.current_step}")
     create_or_edit = step_process.vacancy.published? ? "edit" : "create"
     section_number = step_process.current_step_group_number
 
@@ -116,15 +116,22 @@ module VacanciesHelper
 
   def vacancy_job_locations(vacancy)
     safe_join(
-      vacancy.organisations.map do |organisation|
+      vacancy.main_site_organisations.map { |organisation|
         tag.li("#{organisation.school? ? organisation.name : t('organisations.job_location_heading.central_office')}, #{full_address(organisation)}")
-      end,
+      } + vacancy.campuses.map { |campus| tag.li(campus.name_and_address) },
     )
+  end
+
+  def vacancy_location_count(vacancy)
+    vacancy.main_site_organisations.size + vacancy.campuses.size
   end
 
   def vacancy_job_location(vacancy)
     organisation = vacancy.organisation
-    return "#{t('organisations.job_location_summary.at_multiple_locations')}, #{organisation.name}" if vacancy.organisations.many?
+    return "#{t('organisations.job_location_summary.at_multiple_locations')}, #{organisation.name}" if vacancy_location_count(vacancy) > 1
+
+    campus = vacancy.campuses.first
+    return address_join([organisation.name, campus.town, campus.county]) if campus
 
     if vacancy.for_an_fe_college? && vacancy.job_address_fields.reject(&:blank?).any?
       address_join([organisation.name, vacancy.job_address_town, vacancy.job_address_county])
@@ -143,8 +150,9 @@ module VacanciesHelper
   def vacancy_full_job_location(vacancy)
     organisation = vacancy.organisation
     text = address_join([organisation.name, organisation.town, organisation.county, organisation.postcode])
-    if vacancy.organisations.many?
-      t("organisations.full_job_location", name: text, count: vacancy.organisations.size - 1)
+    location_count = vacancy_location_count(vacancy)
+    if location_count > 1
+      t("organisations.full_job_location", name: text, count: location_count - 1)
     elsif vacancy.for_an_fe_college?
       address_join([organisation.name, vacancy_address(vacancy)])
     else
@@ -155,6 +163,7 @@ module VacanciesHelper
   def vacancy_address(vacancy)
     job_specific_address = vacancy.job_address_fields.reject(&:blank?)
     return job_specific_address.join(", ") if job_specific_address.any?
+    return vacancy.campuses.first.address if vacancy.campuses.any? && vacancy.main_site_organisations.none?
 
     [vacancy.organisation.address, vacancy.organisation.town, vacancy.organisation.county, vacancy.organisation.postcode].reject(&:blank?).join(", ")
   end

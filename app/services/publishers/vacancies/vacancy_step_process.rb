@@ -23,12 +23,10 @@ class Publishers::Vacancies::VacancyStepProcess < StepProcess
   private
 
   def job_details_steps
-    %i[job_location job_title confirm_job_address job_role education_phases key_stages subjects contract_information start_date pay_package].index_with do |step|
+    %i[job_location job_title job_role education_phases key_stages subjects contract_information start_date pay_package].index_with do |step|
       case step
       when :job_location
-        @organisation.school_group?
-      when :confirm_job_address
-        vacancy.for_an_fe_college?
+        @organisation.school_group? || @organisation.fe_college?
       when :education_phases
         vacancy.allow_phase_to_be_set?
       when :key_stages

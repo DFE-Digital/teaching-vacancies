@@ -76,6 +76,12 @@ h2.govuk-heading-m = t("organisations.show.summary.heading")
 - if organisation.geopoint?
   h2.govuk-heading-m = t("organisations.map.heading")
   p.govuk-body = full_address(organisation)
+  - campuses = organisation.campuses.kept.ordered
+  - if campuses.any?
+    h3.govuk-heading-s = t("organisations.campuses.heading")
+    ul.govuk-list
+      - campuses.each do |campus|
+        li = campus.name_and_address
 
   = tvs_map(markers: organisation_map_marker(organisation), marker: { type: "organisation", tracking: { link: "school_website_from_map" } })
 

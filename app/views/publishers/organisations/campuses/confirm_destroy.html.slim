@@ -1,0 +1,14 @@
+- content_for :page_title_prefix, t(".title", name: @campus.name)
+
+- content_for :breadcrumbs do
+  = govuk_back_link text: t("buttons.back"), href: publishers_organisation_path(@organisation, anchor: "campuses")
+
+span.govuk-caption-l = @organisation.name
+h1.govuk-heading-l = t(".title", name: @campus.name)
+
+p.govuk-body = @campus.address
+p.govuk-body = t(".description")
+
+= govuk_button_to t(".confirm"), publishers_organisation_campus_path(@organisation, @campus), method: :delete, warning: true
+
+= govuk_link_to t("buttons.cancel"), publishers_organisation_path(@organisation, anchor: "campuses"), no_visited_state: true

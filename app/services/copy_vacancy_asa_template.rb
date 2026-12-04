@@ -29,6 +29,7 @@ class CopyVacancyAsaTemplate
 
       new_vacancy.tap do |v|
         v.organisations = vacancy.organisations
+        copy_campuses(vacancy, v)
         v.send(:set_slug)
         v.save!(validate: false)
       end
@@ -37,6 +38,14 @@ class CopyVacancyAsaTemplate
     # rubocop:enable Metrics/AbcSize
 
     private
+
+    # Campuses removed from the profile since are dropped. An organisation left with none falls back to its main site.
+    def copy_campuses(vacancy, new_vacancy)
+      campuses = vacancy.campuses.kept.to_a
+      new_vacancy.campuses = campuses
+      new_vacancy.main_site_organisation_ids = vacancy.main_site_organisation_ids +
+        (vacancy.organisation_ids - campuses.map(&:organisation_id))
+    end
 
     def reset_date_fields(new_vacancy)
       new_vacancy.assign_attributes(expires_at: nil, start_date_type: nil, starts_on: nil,

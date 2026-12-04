@@ -90,6 +90,25 @@ RSpec.describe CopyVacancyAsaTemplate do
       end
     end
 
+    context "when the vacancy is at college campuses" do
+      let(:college) { create(:college) }
+      let(:other_college) { create(:college) }
+      let(:campus) { create(:campus, organisation: college) }
+      let(:removed_campus) { create(:campus, organisation: other_college) }
+      let(:vacancy) do
+        create(:vacancy, organisations: [college, other_college], publisher_organisation: college,
+                         campuses: [campus, removed_campus], main_site_organisation_ids: [])
+      end
+
+      before { removed_campus.discard }
+
+      it "copies the kept campuses and falls back to the main site of an organisation left without one" do
+        copy = Vacancy.find(result.id)
+        expect(copy.campuses).to eq([campus])
+        expect(copy.main_site_organisation_ids).to eq([other_college.id])
+      end
+    end
+
     it "does not copy the slug of a vacancy" do
       expect(Vacancy.find(result.id).slug).not_to eq("maths-teacher")
     end
