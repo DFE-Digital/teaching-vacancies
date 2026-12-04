@@ -159,8 +159,8 @@ RSpec.configure do |config|
     WebMock.disable_net_connect!(allow_localhost: true, allow: ALLOWED_HOSTS)
   end
 
-  config.before(:each, :stub_google_maps) do
-    stub_request(:get, %r{maps.googleapis.com/maps/api/place/autocomplete}).to_return(status: 200, body: '{"predictions": []}', headers: {})
+  config.before(:each, :stub_ordnance_survey) do
+    stub_request(:get, %r{api\.os\.uk/search/names/v1/find}).to_return(status: 200, body: '{"header": {"totalresults": 0}}', headers: {})
   end
 
   config.before do |example|
