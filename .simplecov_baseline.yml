@@ -661,10 +661,10 @@ app/controllers/jobseekers/job_applications/training_and_cpds_controller.rb:
     missed: 0
 app/controllers/jobseekers/job_applications_controller.rb:
   lines:
-    percent: 99.28
+    percent: 99.25
     missed: 1
   branches:
-    percent: 97.91
+    percent: 97.82
     missed: 1
 app/controllers/jobseekers/login_keys_controller.rb:
   lines:
@@ -680,49 +680,7 @@ app/controllers/jobseekers/notifications_controller.rb:
   branches:
     percent: 100.0
     missed: 0
-app/controllers/jobseekers/profiles/about_you_controller.rb:
-  lines:
-    percent: 90.0
-    missed: 1
-  branches:
-    percent: 50.0
-    missed: 1
-app/controllers/jobseekers/profiles/breaks_controller.rb:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/controllers/jobseekers/profiles/employments_controller.rb:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/controllers/jobseekers/profiles/job_preferences_controller.rb:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/controllers/jobseekers/profiles/job_preferences_locations_controller.rb:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
 app/controllers/jobseekers/profiles/personal_details_controller.rb:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/controllers/jobseekers/profiles/qualifications_controller.rb:
   lines:
     percent: 100.0
     missed: 0
@@ -738,7 +696,7 @@ app/controllers/jobseekers/profiles/qualified_teacher_status_controller.rb:
     missed: 0
 app/controllers/jobseekers/profiles_controller.rb:
   lines:
-    percent: 95.65
+    percent: 93.33
     missed: 1
   branches:
     percent: 100.0
@@ -1641,11 +1599,11 @@ app/form_models/jobseekers/job_applications/self_disclosure/personal_details_for
     missed: 0
 app/form_models/jobseekers/job_preferences_form.rb:
   lines:
-    percent: 97.59
-    missed: 2
+    percent: 68.67
+    missed: 26
   branches:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 6
 app/form_models/jobseekers/profile/add_another_form.rb:
   lines:
     percent: 100.0
@@ -1676,8 +1634,8 @@ app/form_models/jobseekers/profiles/delete_location_form.rb:
     missed: 0
 app/form_models/jobseekers/profiles/locations_form.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 84.61
+    missed: 2
   branches:
     percent: 100.0
     missed: 0
@@ -2418,18 +2376,18 @@ app/helpers/pdf_ui_helper.rb:
     missed: 1
 app/helpers/profiles_helper.rb:
   lines:
-    percent: 93.33
-    missed: 1
+    percent: 86.66
+    missed: 2
   branches:
     percent: 75.0
     missed: 3
 app/helpers/qualifications_helper.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 90.0
+    missed: 1
   branches:
-    percent: 100.0
-    missed: 0
+    percent: 50.0
+    missed: 1
 app/helpers/readable_vacancy_helper.rb:
   lines:
     percent: 100.0
@@ -3027,8 +2985,8 @@ app/models/college.rb:
     missed: 0
 app/models/concerns/application_and_profile_associated_record.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 33.33
+    missed: 8
   branches:
     percent: 100.0
     missed: 0
@@ -3172,20 +3130,6 @@ app/models/job_application_pdf.rb:
   branches:
     percent: 94.93
     missed: 4
-app/models/job_preferences.rb:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/models/job_preferences/location.rb:
-  lines:
-    percent: 85.71
-    missed: 3
-  branches:
-    percent: 50.0
-    missed: 1
 app/models/job_reference.rb:
   lines:
     percent: 100.0
@@ -3341,20 +3285,6 @@ app/models/pre_employment_check_set.rb:
     percent: 100.0
     missed: 0
 app/models/professional_body_membership.rb:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/models/profile_employment.rb:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/models/profile_employment_gap.rb:
   lines:
     percent: 100.0
     missed: 0
@@ -3863,8 +3793,8 @@ app/services/jobseekers/account_transfer.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 90.0
-    missed: 1
+    percent: 80.0
+    missed: 2
 app/services/jobseekers/close_account.rb:
   lines:
     percent: 100.0
@@ -4672,11 +4602,11 @@ app/views/jobseekers/email_preferences/edit.html.slim:
     missed: 0
 app/views/jobseekers/employments/_employments.html.slim:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 37
   branches:
-    percent: 85.71
-    missed: 2
+    percent: 0.0
+    missed: 14
 app/views/jobseekers/form_previews/show.html.slim:
   lines:
     percent: 100.0
@@ -4742,8 +4672,8 @@ app/views/jobseekers/job_applications/_unexplained_employment_break.html.slim:
     missed: 1
 app/views/jobseekers/job_applications/about_your_application.html.slim:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 10
   branches:
     percent: 100.0
     missed: 0
@@ -5279,181 +5209,6 @@ app/views/jobseekers/peak_times_mailer/reminder.text.erb:
   branches:
     percent: 100.0
     missed: 0
-app/views/jobseekers/profiles/about_you/_summary.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/about_you/edit.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/about_you/show.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/breaks/_fields.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/breaks/confirm_destroy.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/breaks/edit.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/breaks/new.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/employments/_employment_fields.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/employments/_summary.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/employments/edit.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/employments/new.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/employments/review.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences/_job_preferences.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences/_summary.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences/key_stages.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences/locations.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences/phases.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences/review.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences/roles.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences/subjects.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences/working_patterns.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences_locations/delete_location.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences_locations/edit.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences_locations/index.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/job_preferences_locations/new.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
 app/views/jobseekers/profiles/personal_details/_summary.html.slim:
   lines:
     percent: 80.76
@@ -5468,56 +5223,7 @@ app/views/jobseekers/profiles/personal_details/edit.html.slim:
   branches:
     percent: 100.0
     missed: 0
-app/views/jobseekers/profiles/qualifications/_summary.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/qualifications/confirm_destroy.html.slim:
-  lines:
-    percent: 57.89
-    missed: 16
-  branches:
-    percent: 50.0
-    missed: 3
-app/views/jobseekers/profiles/qualifications/edit.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/qualifications/new.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/qualifications/review.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/qualifications/select_category.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
 app/views/jobseekers/profiles/qualified_teacher_status/edit.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/jobseekers/profiles/qualified_teacher_status/show.html.slim:
   lines:
     percent: 100.0
     missed: 0
@@ -5547,11 +5253,11 @@ app/views/jobseekers/qualifications/_fields.html.slim:
     missed: 1
 app/views/jobseekers/qualifications/_qualifications.html.slim:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 19
   branches:
-    percent: 100.0
-    missed: 0
+    percent: 0.0
+    missed: 6
 app/views/jobseekers/qualifications/fields/_degree.html.slim:
   lines:
     percent: 100.0
@@ -7848,13 +7554,6 @@ lib/rubocop/cop/custom/rake_task_invoke.rb:
   branches:
     percent: 100.0
     missed: 0
-lib/tasks/backfill_about_you.rake:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
 lib/tasks/backfill_fe_role_qts_required.rake:
   lines:
     percent: 100.0
@@ -7891,13 +7590,6 @@ lib/tasks/discard_invalid_subscriptions.rake:
     percent: 100.0
     missed: 0
 lib/tasks/fauapi.rake:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-lib/tasks/migrate_legacy_job_preferences.rake:
   lines:
     percent: 100.0
     missed: 0

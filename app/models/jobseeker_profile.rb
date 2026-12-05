@@ -4,11 +4,6 @@ class JobseekerProfile < ApplicationRecord
   belongs_to :jobseeker
 
   has_one :personal_details, dependent: :destroy
-  has_one :job_preferences, dependent: :destroy
-  has_many :employments, class_name: "ProfileEmployment", dependent: :destroy
-  has_many :employment_jobs, -> { where(employment_type: :job) }, class_name: "ProfileEmployment"
-  has_many :employment_gaps, -> { where(employment_type: :break) }, class_name: "ProfileEmploymentGap"
-  has_many :qualifications, dependent: :destroy
 
   delegate :first_name, :last_name, to: :personal_details, allow_nil: true
   delegate :email, to: :jobseeker
@@ -43,16 +38,6 @@ class JobseekerProfile < ApplicationRecord
     end
   end
 
-  def self.prepare_associations(record)
-    # FIX: Persist the parent record first so it has a UUID for the nested
-    # child associations to use when their own `prepare` methods call `.save!`
-    record.save! if record.new_record?
-
-    record.assign_attributes(
-      job_preferences: JobPreferences.prepare(jobseeker_profile: record),
-    )
-  end
-
   def self.jobseeker(record)
     record.jobseeker
   end
@@ -63,14 +48,6 @@ class JobseekerProfile < ApplicationRecord
 
   def full_name
     [first_name, last_name].join(" ").presence || "Jobseeker"
-  end
-
-  def unexplained_employment_gaps
-    @unexplained_employment_gaps ||= Jobseekers::JobApplications::EmploymentGapFinder.new(self).significant_gaps
-  end
-
-  def current_or_most_recent_employment
-    employments.job.find_by(is_current_role: true) || employments.job.order(started_on: :desc).first
   end
 
   private
