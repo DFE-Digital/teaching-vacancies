@@ -125,6 +125,6 @@ class Jobseeker < ApplicationRecord
   end
 
   def saved_data_preventing_transfer?
-    job_applications.any? || jobseeker_profile&.qualifications&.any? || jobseeker_profile&.employments&.any?
+    job_applications.any?
   end
 end
