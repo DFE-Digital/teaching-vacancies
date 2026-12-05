@@ -114,3 +114,9 @@ EducationGap:
   job_application:
     ColumnPresenceChecker:
       enabled: false
+# we still have legacy qualification data attached to profiles
+# so this constraint cannot be enforced yet
+Qualification:
+  job_application:
+    ColumnPresenceChecker:
+      enabled: false
