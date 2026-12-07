@@ -2,7 +2,7 @@ class Publishers::JobListing::VacancyForm < BaseForm
   # so that these can be passed through the 'params' hash
   attr_writer :completed_steps
 
-  def initialize(params = {}, vacancy = nil)
+  def initialize(params, vacancy)
     @params = params
     @vacancy = vacancy
 
