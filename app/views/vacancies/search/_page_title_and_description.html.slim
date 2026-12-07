@@ -3,4 +3,4 @@
   - content_for :page_description, landing_page.meta_description
 - else
   - content_for :page_title_prefix, t(".title", count: page_number,
-    heading: t("jobs.search_result_title.sorted_by_#{vacancies_search.sort.sort_by}", count: number_with_delimiter(vacancies_search.total_count)))
+    heading: t("jobs.search_result_title.sorted_by_#{sort.sort_by}", count: number_with_delimiter(total_count)))

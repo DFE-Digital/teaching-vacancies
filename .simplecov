@@ -112,6 +112,9 @@ if ENV.fetch("COVERAGE", 0).to_i.positive?
     skip "app/views/support_users/service_data/index.html.slim"
     skip "lib/dsi_client.rb"
 
+    # coverage is convinced that this file has a branch coverage error when it has no branches, so exclude it
+    skip "app/views/vacancies/search/_banner.html.slim"
+
     # These are markdown files, so coverage does not really make sense
     posts = %w[index show subcategory]
     posts.each do |l|

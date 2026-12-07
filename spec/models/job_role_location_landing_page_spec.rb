@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe JobRoleLocationLandingPage do
   subject(:landing_page) { described_class["teaching-assistant", "london"] }
 
-  let(:search) { instance_double(Search::VacancySearch, total_count: 42) }
+  let(:search) { instance_double(Search::VacancySearch) }
 
   before do
     allow(Search::VacancySearch)

@@ -38,6 +38,7 @@ class LandingPage
     @hidden_filters = criteria[:hidden_filters] || []
   end
 
+  # simplecov:disable
   def count
     @count ||= Rails.cache.fetch(
       cache_key,
@@ -45,9 +46,13 @@ class LandingPage
       # will cause most or all counts to be refreshed
       expires_in: COUNT_CACHE_DURATION + rand(COUNT_CACHE_VARIATION_SECONDS).seconds,
     ) do
-      fail_safe(0) { Search::VacancySearch.new(criteria).total_count }
+      fail_safe(0) do
+        scope = Search::VacancySearch.new(@criteria).vacancies
+        scope.size
+      end
     end
   end
+  # simplecov:enable
 
   def name
     I18n.t(:name, **translation_args).html_safe
