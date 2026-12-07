@@ -664,7 +664,7 @@ app/controllers/jobseekers/job_applications_controller.rb:
     percent: 99.28
     missed: 1
   branches:
-    percent: 97.95
+    percent: 97.91
     missed: 1
 app/controllers/jobseekers/login_keys_controller.rb:
   lines:

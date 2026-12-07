@@ -341,7 +341,7 @@ VCR.configure do |config|
         r1.parsed_uri.scheme == r2.parsed_uri.scheme &&
         r1.parsed_uri.port == r2.parsed_uri.port &&
         r1.parsed_uri.path == r2.parsed_uri.path &&
-        URI::QueryParams.parse(r1.parsed_uri.query).except("key") == URI::QueryParams.parse(r2.parsed_uri.query).except("key")
+        Rack::Utils.parse_query(r1.parsed_uri.query).except("key") == Rack::Utils.parse_query(r2.parsed_uri.query).except("key")
     else
       r1.uri == r2.uri
     end
@@ -349,7 +349,7 @@ VCR.configure do |config|
 
   config.filter_sensitive_data("<GOOGLE_LOCATION_SEARCH_API_KEY>") do |interaction|
     if interaction.request.parsed_uri.host == "maps.googleapis.com"
-      URI::QueryParams.parse(interaction.request.parsed_uri.query)["key"]
+      Rack::Utils.parse_query(interaction.request.parsed_uri.query)["key"]
     end
   end
 
