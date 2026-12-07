@@ -186,5 +186,31 @@ RSpec.describe "Job applications build" do
         expect(response.body).to include(organisation_job_application_forms_path(vacancy.id))
       end
     end
+
+    context "when requesting a draft vacancy outside the current organisation" do
+      let(:other_school) { create(:school) }
+
+      it "does not find another organisation's draft" do
+        draft = create(:draft_vacancy, organisations: [other_school], publisher_organisation: other_school)
+
+        expect { get(organisation_job_build_path(draft.id, :job_role)) }.to raise_error(ActiveRecord::RecordNotFound)
+      end
+
+      it "finds a draft the publisher created for another of their organisations" do
+        draft = create(:draft_vacancy, organisations: [other_school], publisher_organisation: other_school, publisher:)
+
+        get(organisation_job_build_path(draft.id, :job_role))
+
+        expect(response).to have_http_status(:ok)
+      end
+
+      it "finds a draft without a location that a colleague created for the current organisation" do
+        draft = create(:draft_vacancy, organisations: [], publisher_organisation: trust)
+
+        get(organisation_job_build_path(draft.id, :job_role))
+
+        expect(response).to have_http_status(:ok)
+      end
+    end
   end
 end

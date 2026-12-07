@@ -57,4 +57,24 @@ RSpec.describe "Job applications self disclosure" do
         .to change { self_disclosure_request.reload.status }.from("sent").to("received_off_service")
     end
   end
+
+  context "when the job application belongs to another organisation's vacancy" do
+    let(:other_job_application) do
+      create(:job_application, :status_submitted, vacancy: create(:vacancy),
+                                                  self_disclosure_request: build(:self_disclosure_request, :sent, self_disclosure: build(:self_disclosure)))
+    end
+
+    it "does not show the self disclosure" do
+      expect {
+        get(organisation_job_job_application_self_disclosure_path(vacancy.id, other_job_application.id, format: :pdf))
+      }.to raise_error(ActiveRecord::RecordNotFound)
+    end
+
+    it "does not update the self disclosure request" do
+      expect {
+        patch(organisation_job_job_application_self_disclosure_path(vacancy.id, other_job_application.id))
+      }.to raise_error(ActiveRecord::RecordNotFound)
+      expect(other_job_application.self_disclosure_request.reload.status).to eq("sent")
+    end
+  end
 end

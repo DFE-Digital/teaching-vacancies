@@ -18,12 +18,14 @@ RSpec.describe "Publishers::Vacancies::ExpiredFeedbacksController" do
       let(:job_id) { vacancy.id.to_s } # use unsigned ID to force fallback
 
       context  "when a hiring staff user is logged in" do
-        # rubocop:disable RSpec/AnyInstance
         before do
-          # Stub authenticate_scope! to simulate a logged-in user
-          allow_any_instance_of(Publishers::Vacancies::ExpiredFeedbacksController).to receive(:authenticate_scope!) { vacancy.publisher }
+          sign_in(valid_publisher, scope: :publisher)
+          # rubocop:disable RSpec/AnyInstance
+          allow_any_instance_of(Publishers::BaseController).to receive(:current_organisation).and_return(vacancy.organisations.first)
+          # rubocop:enable RSpec/AnyInstance
         end
-        # rubocop:enable RSpec/AnyInstance
+
+        after { sign_out(valid_publisher) }
 
         it "finds the vacancy via fallback and updates it" do
           expect {
@@ -33,6 +35,15 @@ RSpec.describe "Publishers::Vacancies::ExpiredFeedbacksController" do
            .to({ "hired_status" => "hired_other_free", "listed_elsewhere" => "listed_dont_know" })
 
           expect(response).to redirect_to(submitted_organisation_job_expired_feedback_path)
+        end
+
+        it "does not update another organisation's vacancy" do
+          other_vacancy = create(:vacancy)
+
+          expect {
+            post "/organisation/jobs/#{other_vacancy.id}/expired-feedback", params: valid_params
+          }.to raise_error(ActiveRecord::RecordNotFound)
+          expect(other_vacancy.reload.hired_status).to be_nil
         end
       end
 

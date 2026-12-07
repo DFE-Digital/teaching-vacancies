@@ -76,7 +76,7 @@ class Publishers::VacanciesController < Publishers::Vacancies::WizardBaseControl
            else
              {}
            end
-    @vacancy = DraftVacancy.create!(template.vacancy_attributes.merge(orgs))
+    @vacancy = DraftVacancy.create!(template.vacancy_attributes.merge(orgs, publisher: current_publisher, publisher_organisation: current_organisation))
     redirect_to organisation_job_build_path(@vacancy.id, next_invalid_step)
   end
 

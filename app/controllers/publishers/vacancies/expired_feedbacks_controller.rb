@@ -35,7 +35,7 @@ class Publishers::Vacancies::ExpiredFeedbacksController < Publishers::Vacancies:
       @vacancy = signed_vacancy
     else
       authenticate_scope!
-      @vacancy = Vacancy.find(params[:job_id])
+      @vacancy = current_organisation.all_internal_vacancies.find(params[:job_id])
     end
   end
 end
