@@ -39,6 +39,6 @@ class Publishers::Vacancies::JobApplications::SelfDisclosureController < Publish
   end
 
   def set_job_application
-    @job_application = ::JobApplication.includes(:self_disclosure_request).find(params[:job_application_id])
+    @job_application = @vacancy.job_applications.includes(:self_disclosure_request).find(params[:job_application_id])
   end
 end

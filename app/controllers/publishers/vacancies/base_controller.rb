@@ -10,10 +10,14 @@ module Publishers
 
       def set_vacancy
         # Scope to internal vacancies to disallow editing of external ones
+        id = params[:job_id].presence || params[:id]
+        @vacancy = vacancies.find_by(id:) || accessible_drafts.find(id)
+      end
 
-        # As the vacancy is not associated with an organisation upon creation, calling the vacancies method will return an empty array as an organisation is not associated
-        # with it. To fix this, before the vacancy's status is set (and therefore before an organisation is associated), we find the job from the vacancies where status is nil.
-        @vacancy = vacancies.find_by(id: params[:job_id].presence || params[:id]) || DraftVacancy.find(params[:job_id].presence || params[:id])
+      # Drafts can fall outside the current organisation's vacancies when they have no location yet,
+      # or when the publisher has set the location to another of their organisations.
+      def accessible_drafts
+        DraftVacancy.where(publisher: current_publisher).or(DraftVacancy.where(publisher_organisation: current_organisation))
       end
 
       def vacancies
