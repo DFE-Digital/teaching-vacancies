@@ -17,6 +17,9 @@
 
     = render "organisation", organisation: @organisation
 
+    - if @organisation.fe_college?
+      = render "campuses", organisation: @organisation
+
     - if current_organisation.trust_or_la? && @organisation.school_group?
       h2.govuk-heading-m class="govuk-!-margin-top-8"
         = t(".schools")

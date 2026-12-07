@@ -47,6 +47,7 @@ class Organisation < ApplicationRecord
   has_many :organisation_publisher_preferences, dependent: :destroy
 
   has_many :vacancy_templates, dependent: :destroy
+  has_many :campuses, dependent: :destroy
 
   scope :not_closed, -> { where.not(establishment_status: CLOSED_ESTABLISHMENT_STATUSES) }
   scope :schools, -> { where(type: "School") }

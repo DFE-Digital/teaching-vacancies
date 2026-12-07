@@ -45,6 +45,8 @@ en:
       central_office: Head office location
     map:
       heading: Location and map
+    campuses:
+      heading: Campuses
     schools:
       index:
         heading: Schools

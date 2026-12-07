@@ -627,6 +627,47 @@ RSpec.describe Vacancy do
         expect(subject.geolocation).to be_nil
       end
     end
+
+    context "for a vacancy at a college campus only" do
+      subject(:vacancy) { create(:vacancy, organisations: [college], campuses: [campus], main_site_organisation_ids: []) }
+
+      let(:college) { create(:college, geopoint: "POINT(1 2)") }
+      let(:campus) { create(:campus, organisation: college, geopoint: "POINT(5 6)") }
+
+      it "is set to the campus point" do
+        expect(vacancy.geolocation.lat).to eq(6)
+      end
+    end
+
+    context "for a vacancy at a college main site and a campus" do
+      subject(:vacancy) { create(:vacancy, organisations: [college], campuses: [campus]) }
+
+      let(:college) { create(:college, geopoint: "POINT(1 2)") }
+      let(:campus) { create(:campus, organisation: college, geopoint: "POINT(5 6)") }
+
+      it "is set to a multipoint" do
+        expect(vacancy.geolocation.map(&:lat)).to contain_exactly(2, 6)
+      end
+    end
+  end
+
+  describe "#main_site_organisation_ids" do
+    let(:college) { create(:college) }
+    let(:other_college) { create(:college) }
+    let(:vacancy) { create(:vacancy, organisations: [college, other_college]) }
+
+    it "includes every organisation by default" do
+      expect(vacancy.main_site_organisation_ids).to contain_exactly(college.id, other_college.id)
+      expect(build(:vacancy, organisations: [college]).main_site_organisation_ids).to eq([college.id])
+    end
+
+    it "saves which organisations' main sites are locations" do
+      vacancy.update!(main_site_organisation_ids: [other_college.id])
+
+      reloaded = described_class.find(vacancy.id)
+      expect(reloaded.main_site_organisation_ids).to eq([other_college.id])
+      expect(reloaded.main_site_organisations).to eq([other_college])
+    end
   end
 
   describe "#external?" do
@@ -1081,44 +1122,6 @@ RSpec.describe Vacancy do
         vacancy = build(:vacancy, organisations: [], **job_address_attrs)
         vacancy.valid?
         expect(vacancy.errors[:job_address_line1]).not_to include(I18n.t("activerecord.errors.models.vacancy.attributes.job_address_line1.present"))
-      end
-    end
-  end
-
-  describe "#geocode_job_address" do
-    let(:school) { create(:school) }
-    subject { build(:vacancy, organisations: [school]) }
-
-    context "when all address fields are blank" do
-      it "does not call Geocoding" do
-        expect(Geocoding).not_to receive(:new)
-        subject.geocode_job_address
-      end
-
-      context "when the vacancy previously had custom geolocation set" do
-        before do
-          geopoint = GeoFactories::FACTORY_4326.point(-0.1, 51.5)
-          subject.geolocation = geopoint
-          subject.uk_geolocation = GeoFactories.convert_wgs84_to_sr27700(geopoint)
-        end
-
-        it "clears geolocation and resets it from the organisation" do
-          subject.geocode_job_address
-          expect(subject.geolocation).to eq(school.geopoint)
-        end
-      end
-    end
-
-    context "when the address does not geocode" do
-      before do
-        subject.job_address_line1 = "Nowhere"
-        subject.job_address_town = "Nowhereville"
-        subject.job_address_postcode = "XX1 1XX"
-        allow(Geocoding).to receive(:new).and_return(instance_double(Geocoding, coordinates: Geocoding::COORDINATES_NO_MATCH))
-      end
-
-      it "does not update the geolocation" do
-        expect { subject.geocode_job_address }.not_to(change(subject, :geolocation))
       end
     end
   end

@@ -3,7 +3,7 @@
   .markers data-map-target="markers" data-marker-tracking=@marker[:tracking].to_json
     - @markers.each do |marker|
       - if marker[:geopoint]
-        .markers__marker data-map-target="marker" data-marker-type=@marker[:type] data-id=marker[:id] data-parent-id=marker[:parent_id] data-point=marker[:geopoint]
+        .markers__marker *marker_attributes(marker)
 
   .map-component__container
     .sidebar-component data-map-sidebar-target="container" tabindex="-1"
