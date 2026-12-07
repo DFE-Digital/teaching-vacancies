@@ -2446,11 +2446,11 @@ app/helpers/status_tag_helper.rb:
     missed: 0
 app/helpers/vacancies_helper.rb:
   lines:
-    percent: 94.33
-    missed: 12
+    percent: 94.48
+    missed: 8
   branches:
-    percent: 91.54
-    missed: 12
+    percent: 91.89
+    missed: 6
 app/helpers/vacancies_options_helper.rb:
   lines:
     percent: 100.0
