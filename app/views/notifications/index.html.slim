@@ -1,9 +1,7 @@
 - content_for :page_title_prefix, t(".title", count: @unread_count)
 
-- if controller_path == "jobseekers/notifications"
-  - content_for :breadcrumbs do
-    = govuk_breadcrumbs breadcrumbs: { t("breadcrumbs.your_account") => jobseekers_account_path,
-                                     t("jobseekers.accounts.show.notifications.link") => "" }
+- content_for :breadcrumbs do
+  = account_breadcrumbs t(".heading")
 
 - if @notifications.any?
   - content_for :skip_links do

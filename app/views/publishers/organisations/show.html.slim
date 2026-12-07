@@ -1,8 +1,11 @@
 - content_for :page_title_prefix, t(".title", organisation_type: organisation_label(@organisation))
 
-- if current_organisation.school_group? && @organisation.school?
-  - content_for :breadcrumbs do
-    = govuk_breadcrumbs breadcrumbs: { t("nav.organisation_profile") => publishers_organisation_path(current_organisation), t("nav.school_profile") => nil }
+- content_for :breadcrumbs do
+  - if current_organisation.school_group? && @organisation.school?
+    = account_breadcrumbs t("nav.school_profile"),
+                          t("publishers.your_accounts.show.profile.link") => publishers_organisation_path(current_organisation)
+  - else
+    = account_breadcrumbs t("publishers.your_accounts.show.profile.link")
 
 - unless @organisation.profile_complete?
   = govuk_notification_banner title_text: t("banners.important"), classes: "govuk-!-margin-bottom-5" do |banner|

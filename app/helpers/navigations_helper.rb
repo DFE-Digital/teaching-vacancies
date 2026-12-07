@@ -19,11 +19,17 @@ module NavigationsHelper
     request.original_fullpath =~ %r{^/publishers/notifications}
   end
 
-  def schools_in_your_trust_active?
-    request.original_fullpath =~ %r{^/publishers/schools}
+  def profile_active?
+    request.original_fullpath =~ %r{^/publishers/organisations}
   end
 
   def your_account_active?
-    current_page?(jobseekers_account_path)
+    current_page?(jobseekers_account_path) || current_page?(publishers_account_path) || current_page?(publisher_root_path)
+  end
+
+  def account_breadcrumbs(current_page, parents = {})
+    account_path = publisher_signed_in? ? publishers_account_path : jobseekers_account_path
+
+    govuk_breadcrumbs breadcrumbs: { t("breadcrumbs.your_account") => account_path }.merge(parents, current_page => "")
   end
 end

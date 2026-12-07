@@ -1,8 +1,7 @@
 - content_for :page_title_prefix, t(".page_title")
 
 - content_for :breadcrumbs do
-  = govuk_breadcrumbs breadcrumbs: { t("breadcrumbs.your_account") => jobseekers_account_path,
-                                   t("jobseekers.accounts.show.profile.link") => "" }
+  = account_breadcrumbs t("jobseekers.accounts.show.profile.link")
 
 h1.govuk-heading-xl
   = t(".page_title")

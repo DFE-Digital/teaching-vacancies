@@ -1,24 +1,20 @@
 - content_for :page_title_prefix, t(".page_title")
 
-- sections = { applications: jobseekers_job_applications_path,
-    saved_jobs: jobseekers_saved_jobs_path,
-    job_alerts: jobseekers_subscriptions_path,
-    notifications: jobseekers_notifications_path,
-    profile: jobseekers_profile_path,
-    help: help_jobseekers_account_path }
-
-- link_text_overrides = { notifications: (t(".notifications.link_with_unread_html", count: @unread_notifications_count) if @unread_notifications_count.positive?) }
-
 h1.govuk-heading-l = t(".page_title")
 
 p.govuk-body = t(".lead_in")
 
 ul.govuk-list
-  - sections.each do |key, path|
-    - slug = key.to_s.dasherize
-    li class="govuk-section-break govuk-section-break--visible govuk-!-padding-top-3 govuk-!-padding-bottom-3"
-      .account-section
-        span class="icon icon--account-#{slug} account-section__icon account-section__icon--#{slug}"
-        div
-          h2.govuk-body class="govuk-!-margin-bottom-1" = govuk_link_to link_text_overrides[key] || t(".#{key}.link"), path
-          p.govuk-body class="govuk-!-margin-bottom-0" = t(".#{key}.description")
+  = render "shared/account_section", icon: "applications", path: jobseekers_job_applications_path,
+                                     link_text: t(".applications.link"), description: t(".applications.description")
+  = render "shared/account_section", icon: "saved-jobs", path: jobseekers_saved_jobs_path,
+                                     link_text: t(".saved_jobs.link"), description: t(".saved_jobs.description")
+  = render "shared/account_section", icon: "job-alerts", path: jobseekers_subscriptions_path,
+                                     link_text: t(".job_alerts.link"), description: t(".job_alerts.description")
+  = render "shared/account_section", icon: "notifications", path: jobseekers_notifications_path,
+                                     link_text: t(".notifications.link_with_count_html", count: @unread_notifications_count),
+                                     description: t(".notifications.description")
+  = render "shared/account_section", icon: "profile", path: jobseekers_profile_path,
+                                     link_text: t(".profile.link"), description: t(".profile.description")
+  = render "shared/account_section", icon: "help", path: help_jobseekers_account_path,
+                                     link_text: t(".help.link"), description: t(".help.description")

@@ -767,3 +767,24 @@ en:
           already_submitted: Feedback for this job has already been submitted
           heading: Give feedback
           title: Feedback
+    your_accounts:
+      show:
+        page_title: Your account
+        manage_jobs:
+          link: Manage jobs
+          description: View and manage your job listings, including drafts, scheduled and closed jobs.
+        messages:
+          link: Messages
+          description: Read and reply to messages from candidates about your job listings.
+        statistics:
+          link: Statistics
+          description: See an overview of your job listings and equal opportunities data.
+        notifications:
+          link_with_count_html:
+            zero: Notifications
+            one: Notifications (%{count}<span class="govuk-visually-hidden"> unread</span>)
+            other: Notifications (%{count}<span class="govuk-visually-hidden"> unread</span>)
+          description: Read updates about your job listings and hiring activity.
+        profile:
+          link: Profile
+          description: Manage the profile shown on your job listings.

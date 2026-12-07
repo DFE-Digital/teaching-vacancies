@@ -64,7 +64,7 @@ Rails.application.routes.draw do
 
   get "/jobseekers/account", to: "jobseekers/accounts#show", as: :jobseeker_root
 
-  get "/organisation", to: "publishers/vacancies#index", as: :publisher_root, defaults: { signing_in: "true" }
+  get "/organisation", to: "publishers/your_accounts#show", as: :publisher_root, defaults: { signing_in: "true" }
 
   get "/sha", to: "sha#sha"
 
@@ -202,7 +202,8 @@ Rails.application.routes.draw do
   }
 
   namespace :publishers do
-    resource :account do
+    resource :account, only: %i[show], controller: "your_accounts"
+    resource :account, only: %i[] do
       # Unsubscribe from expired vacancy feedback emails
       get "confirm-unsubscribe", to: "accounts#confirm_unsubscribe"
       patch "unsubscribe", to: "accounts#unsubscribe"

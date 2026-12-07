@@ -27,8 +27,8 @@
 @use 'layouts/help-guide';
 @use 'layouts/hero';
 
+@use 'layouts/accounts/show' as accounts_show;
 @use 'layouts/home/index';
-@use 'layouts/jobseekers/accounts/show' as jobseekers_account_show;
 @use 'layouts/jobseekers/profiles/job_preferences/locations';
 @use 'layouts/pages/list-school-job';
 @use 'layouts/posts/index' as index2;

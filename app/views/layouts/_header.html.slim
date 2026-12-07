@@ -3,9 +3,8 @@
     nav.govuk-header__navigation aria-label="Top Menu"
       ul.govuk-header__navigation-list
         - if publisher_signed_in?
-          li class="govuk-header__navigation-item#{" govuk-header__navigation-item--active" if schools_in_your_trust_active?}"
-            = link_to t("nav.organisation_profile", name: current_organisation.name),
-                      publishers_organisation_path(current_organisation),
+          li class="govuk-header__navigation-item#{" govuk-header__navigation-item--active" if your_account_active?}"
+            = link_to t("nav.your_account"), publishers_account_path,
                       class: "govuk-header__link"
           li.govuk-header__navigation-item
             = link_to t("nav.sign_out"), destroy_publisher_session_path,
@@ -37,6 +36,7 @@
     - navigation.with_navigation_item text: t("nav.messages"), href: publishers_candidate_messages_path, active: messages_active?
     - navigation.with_navigation_item text: "Statistics", href: publishers_current_year_statistics_path, active: statistics_active?
     - navigation.with_navigation_item text: t("nav.notifications_html", count: current_publisher.notifications.unread.count), href: publishers_notifications_path, active: notifications_active?
+    - navigation.with_navigation_item text: t("nav.profile"), href: publishers_organisation_path(current_organisation), active: profile_active?
   - else
     - navigation.with_navigation_item text: t("sub_nav.jobs"), href: jobs_path
     - navigation.with_navigation_item text: t("sub_nav.schools"), href: organisations_path
