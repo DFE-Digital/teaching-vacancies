@@ -11,7 +11,6 @@ class Publishers::JobListing::VacancyForm < BaseForm
 
   def params_to_save
     @params
-    # @params.to_h.symbolize_keys
   end
 
   # Some forms may cause some previously completed steps in the Vacancy to be marked as incomplete again after updating
