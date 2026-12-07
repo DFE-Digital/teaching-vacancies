@@ -661,10 +661,10 @@ app/controllers/jobseekers/job_applications/training_and_cpds_controller.rb:
     missed: 0
 app/controllers/jobseekers/job_applications_controller.rb:
   lines:
-    percent: 99.25
+    percent: 99.27
     missed: 1
   branches:
-    percent: 97.82
+    percent: 97.95
     missed: 1
 app/controllers/jobseekers/login_keys_controller.rb:
   lines:
@@ -696,7 +696,7 @@ app/controllers/jobseekers/profiles/qualified_teacher_status_controller.rb:
     missed: 0
 app/controllers/jobseekers/profiles_controller.rb:
   lines:
-    percent: 93.33
+    percent: 94.11
     missed: 1
   branches:
     percent: 100.0
@@ -1599,11 +1599,11 @@ app/form_models/jobseekers/job_applications/self_disclosure/personal_details_for
     missed: 0
 app/form_models/jobseekers/job_preferences_form.rb:
   lines:
-    percent: 68.67
-    missed: 26
+    percent: 97.59
+    missed: 2
   branches:
-    percent: 0.0
-    missed: 6
+    percent: 100.0
+    missed: 0
 app/form_models/jobseekers/profile/add_another_form.rb:
   lines:
     percent: 100.0
@@ -1634,8 +1634,8 @@ app/form_models/jobseekers/profiles/delete_location_form.rb:
     missed: 0
 app/form_models/jobseekers/profiles/locations_form.rb:
   lines:
-    percent: 84.61
-    missed: 2
+    percent: 100.0
+    missed: 0
   branches:
     percent: 100.0
     missed: 0
@@ -2376,18 +2376,18 @@ app/helpers/pdf_ui_helper.rb:
     missed: 1
 app/helpers/profiles_helper.rb:
   lines:
-    percent: 86.66
-    missed: 2
+    percent: 93.33
+    missed: 1
   branches:
     percent: 75.0
     missed: 3
 app/helpers/qualifications_helper.rb:
   lines:
-    percent: 90.0
-    missed: 1
+    percent: 100.0
+    missed: 0
   branches:
-    percent: 50.0
-    missed: 1
+    percent: 100.0
+    missed: 0
 app/helpers/readable_vacancy_helper.rb:
   lines:
     percent: 100.0
@@ -2985,8 +2985,8 @@ app/models/college.rb:
     missed: 0
 app/models/concerns/application_and_profile_associated_record.rb:
   lines:
-    percent: 33.33
-    missed: 8
+    percent: 100.0
+    missed: 0
   branches:
     percent: 100.0
     missed: 0
@@ -3793,8 +3793,8 @@ app/services/jobseekers/account_transfer.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 80.0
-    missed: 2
+    percent: 90.0
+    missed: 1
 app/services/jobseekers/close_account.rb:
   lines:
     percent: 100.0
@@ -4602,11 +4602,11 @@ app/views/jobseekers/email_preferences/edit.html.slim:
     missed: 0
 app/views/jobseekers/employments/_employments.html.slim:
   lines:
-    percent: 0.0
-    missed: 37
+    percent: 100.0
+    missed: 0
   branches:
-    percent: 0.0
-    missed: 14
+    percent: 85.71
+    missed: 2
 app/views/jobseekers/form_previews/show.html.slim:
   lines:
     percent: 100.0
@@ -4672,8 +4672,8 @@ app/views/jobseekers/job_applications/_unexplained_employment_break.html.slim:
     missed: 1
 app/views/jobseekers/job_applications/about_your_application.html.slim:
   lines:
-    percent: 0.0
-    missed: 10
+    percent: 100.0
+    missed: 0
   branches:
     percent: 100.0
     missed: 0
@@ -5253,11 +5253,11 @@ app/views/jobseekers/qualifications/_fields.html.slim:
     missed: 1
 app/views/jobseekers/qualifications/_qualifications.html.slim:
   lines:
-    percent: 0.0
-    missed: 19
+    percent: 100.0
+    missed: 0
   branches:
-    percent: 0.0
-    missed: 6
+    percent: 100.0
+    missed: 0
 app/views/jobseekers/qualifications/fields/_degree.html.slim:
   lines:
     percent: 100.0
