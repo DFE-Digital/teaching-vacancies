@@ -69,12 +69,31 @@ RSpec.describe EncryptedFieldsPlaintextMirror do
     end
   end
 
-  it "repairs a copy that has drifted the next time the record changes" do
-    referee.update_columns(name_plaintext: "stale")
+  it "leaves the copies of fields that are not being saved to the backfill" do
+    referee.update_columns(name_plaintext: nil)
 
     referee.reload.update!(relationship: "Mentor")
 
-    expect(referee.reload.name_plaintext).to eq("Alex Example")
+    expect(referee.reload.name_plaintext).to be_nil
+  end
+
+  it "does not let a stale instance overwrite a newer copy when saving something else" do
+    referee.update_columns(name_plaintext: nil)
+    stale = Referee.find(referee.id)
+
+    Referee.find(referee.id).update!(name: "Sam Example")
+    stale.update!(relationship: "Mentor")
+
+    expect(referee.reload).to have_attributes(name: "Sam Example", name_plaintext: "Sam Example")
+  end
+
+  it "writes both values when a stale instance sets a field back to what it loaded" do
+    stale = Referee.find(referee.id)
+
+    Referee.find(referee.id).update!(name: "Sam Example")
+    stale.update!(name: "Alex Example")
+
+    expect(referee.reload).to have_attributes(name: "Alex Example", name_plaintext: "Alex Example")
   end
 
   it "does not turn a save without changes into an update" do
@@ -101,13 +120,27 @@ RSpec.describe EncryptedFieldsPlaintextMirror do
     expect { DfE::Analytics::Fields.check! }.not_to raise_error
   end
 
-  it "filters the plain text columns from logs and Sentry" do
-    # deliberately left readable
-    unfiltered = %w[current_sign_in_ip_plaintext last_sign_in_ip_plaintext true_and_complete_plaintext]
-    filter = ActiveSupport::ParameterFilter.new(Rails.application.config.filter_parameters)
-    columns = EncryptedFields.models.flat_map { |model| model.column_names.grep(/_plaintext\z/) }
+  describe "filtering" do
+    let(:columns) { EncryptedFields.models.flat_map { |model| model.column_names.grep(/_plaintext\z/) }.uniq }
+    let(:values) { columns.index_with("value") }
 
-    expect(columns.reject { |column| filter.filter(column => "value")[column] == "[FILTERED]" }).to match_array(unfiltered)
+    def readable(filtered)
+      filtered.select { |_, value| value == "value" }.keys
+    end
+
+    it "filters the plain text columns from logs" do
+      filter = ActiveSupport::ParameterFilter.new(Rails.application.config.filter_parameters)
+
+      # the declaration flag is deliberately left readable
+      expect(readable(filter.filter(values))).to eq(%w[true_and_complete_plaintext])
+    end
+
+    # Sentry uses a shorter list than the logs, so check what it actually sends
+    it "filters the plain text columns from Sentry events" do
+      event = Struct.new(:extra, :tags, :request, :fingerprint, :user, :contexts).new(values)
+
+      expect(readable(Sentry.configuration.before_send.call(event, nil).extra)).to eq(%w[true_and_complete_plaintext])
+    end
   end
 
   it "is included in every model with encrypted attributes" do
