@@ -1,9 +1,10 @@
 - content_for :page_title_prefix, t(".title")
 
-- content_for :before_main do
-  = govuk_notification_banner title_text: t("banners.important"), classes: "govuk-!-margin-top-3 govuk-!-margin-bottom-0" do |notification_banner|
-    - notification_banner.with_heading(text: t(".profiles_retired_banner.title"))
-    p.govuk-body = t(".profiles_retired_banner.description")
+- unless publisher_signed_in?
+  - content_for :before_main do
+    = govuk_notification_banner title_text: t("banners.important"), classes: "govuk-!-margin-top-3 govuk-!-margin-bottom-0" do |notification_banner|
+      - notification_banner.with_heading(text: t(".profiles_retired_banner.title"))
+      p.govuk-body = t(".profiles_retired_banner.description")
 
 = render "search", form: @form
 
