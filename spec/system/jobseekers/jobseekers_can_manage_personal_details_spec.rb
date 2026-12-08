@@ -14,13 +14,12 @@ RSpec.describe "Jobseekers can manage their personal details" do
 
   describe "changing personal details" do
     context "when filling in the profile for the first time" do
+      let(:jobseeker) { create(:jobseeker, :with_profile) }
       let(:first_name) { Faker::Fantasy::Tolkien.character }
       let(:last_name) { Faker::Name.last_name }
 
       before do
-        visit jobseekers_profile_path
-        click_on "Your profile"
-        click_link("Add personal details")
+        visit edit_jobseekers_profile_personal_details_path
       end
 
       context "with an error" do
