@@ -31,16 +31,48 @@ RSpec.describe EncryptedFields::Backfill do
     expect { expect { result }.not_to have_enqueued_job(DfE::Analytics::SendEvents) }.not_to(change { referee.reload.updated_at })
   end
 
-  it "does not overwrite a record saved since it was read" do
+  # runs the block once, between the backfill reading the row and writing it
+  def while_backfilling
     allow(EncryptedFields).to receive(:find_each_record).and_wrap_original do |original, *args, &block|
       original.call(*args) do |record|
-        Referee.find(record.id).update!(name: "Sam Example")
+        yield
         block.call(record)
       end
     end
+  end
 
-    expect(result).to have_attributes(updated: 0, changed_concurrently: 1)
-    expect(referee.reload.name_plaintext).to eq("Sam Example")
+  it "reads a record saved since it was read again, and fills in the rest of it" do
+    while_backfilling { Referee.find(referee.id).update!(name: "Sam Example") }
+
+    expect(result).to have_attributes(updated: 1, changed_concurrently_ids: [])
+    expect(referee.reload).to have_attributes(name_plaintext: "Sam Example", email_plaintext: referee.email)
+    expect(EncryptedFields::Verification.new(Referee).call).to be_success
+  end
+
+  it "reports a record that changes every time it is read" do
+    names = (1..described_class::ATTEMPTS).map { |number| "Name #{number}" }
+    allow(EncryptedFields).to receive(:plaintext_value).and_wrap_original do |original, value|
+      Referee.find(referee.id).update_columns(name: names.shift) if value == referee.email
+      original.call(value)
+    end
+
+    expect(result).to have_attributes(updated: 0, changed_concurrently_ids: [referee.id])
+    expect(result).not_to be_success
+  end
+
+  it "ignores a record deleted since it was read" do
+    while_backfilling { Referee.delete(referee.id) }
+
+    expect(result).to have_attributes(updated: 0, changed_concurrently_ids: [])
+    expect(result).to be_success
+  end
+
+  it "removes null bytes from the copy, which verification accepts" do
+    Referee.where(id: referee.id).update_all(name_ciphertext: Referee.generate_name_ciphertext("Alex\u0000Example"))
+
+    expect(result).to have_attributes(updated: 1, failed_ids: [])
+    expect(referee.reload).to have_attributes(name: "Alex\u0000Example", name_plaintext: "AlexExample")
+    expect(EncryptedFields::Verification.new(Referee).call).to be_success
   end
 
   it "reports records it cannot decrypt and carries on" do
@@ -85,12 +117,30 @@ RSpec.describe EncryptedFields::Backfill do
     end
   end
 
-  EncryptedFields::MODEL_NAMES.each do |name|
+  {
+    "Employment" => -> { create(:employment, job_application: create(:job_application)) },
+    "JobApplication" => -> { create(:job_application) },
+    "JobReference" => -> { create(:job_reference, reference_request: create(:reference_request), punctuality: "good") },
+    "Jobseeker" => -> { create(:jobseeker, current_sign_in_ip: "192.0.2.1") },
+    "JobseekerProfile" => -> { create(:jobseeker_profile, teacher_reference_number: "1234567") },
+    "PersonalDetails" => -> { create(:personal_details) },
+    "Publisher" => -> { create(:publisher) },
+    "Qualification" => -> { create(:qualification, finished_studying_details: "Details", job_application: create(:job_application)) },
+    "Referee" => -> { create(:referee) },
+    "SelfDisclosure" => -> { create(:self_disclosure, self_disclosure_request: create(:self_disclosure_request)) },
+  }.each do |name, factory|
     context "with the #{name} table" do
       let(:model) { name.constantize }
 
-      it "can read it" do
-        expect { result }.not_to raise_error
+      before do
+        instance_exec(&factory)
+        model.unscoped.find_each { |record| blank_copies(record) }
+      end
+
+      it "backfills it so that it verifies" do
+        expect(result.updated).to be_positive
+        expect(result).to be_success
+        expect(EncryptedFields::Verification.new(model).call).to be_success
       end
     end
   end

@@ -30,7 +30,8 @@ class EncryptedFields::Verification
 
     model.plaintext_mirrored_fields.each do |field|
       # strict equality: nil, false and "" are all different
-      add_mismatch(field, record.id) unless record.public_send(field) == record["#{field}_plaintext"]
+      expected = EncryptedFields.plaintext_value(record.public_send(field))
+      add_mismatch(field, record.id) unless expected == record["#{field}_plaintext"]
     end
   rescue Lockbox::DecryptionError
     result.failed_ids << record.id
