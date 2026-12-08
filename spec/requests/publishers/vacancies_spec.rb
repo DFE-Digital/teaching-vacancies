@@ -31,4 +31,16 @@ RSpec.describe "Publisher vacancies dashboard" do
       end
     end
   end
+
+  describe "GET job location step" do
+    let(:vacancy) { create(:draft_vacancy, organisations: [organisation]) }
+
+    context "when a local authority publisher has not chosen their schools" do
+      it "redirects to choose schools" do
+        get organisation_job_build_path(vacancy.id, :job_location)
+
+        expect(response).to redirect_to(new_publishers_publisher_preference_path)
+      end
+    end
+  end
 end

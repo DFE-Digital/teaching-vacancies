@@ -29,6 +29,16 @@ RSpec.describe "Publisher Your account page" do
         expect(response).to have_http_status(:ok)
       end
     end
+
+    context "when a local authority publisher has not chosen their schools" do
+      let(:organisation) { create(:local_authority) }
+
+      it "redirects to choose schools" do
+        get publishers_account_path
+
+        expect(response).to redirect_to(new_publishers_publisher_preference_path)
+      end
+    end
   end
 
   describe "GET publisher root after signing in" do

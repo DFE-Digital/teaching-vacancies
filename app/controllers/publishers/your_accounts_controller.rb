@@ -1,7 +1,7 @@
 class Publishers::YourAccountsController < Publishers::BaseController
-  # Publishers are asked to choose their schools (local authorities only) and complete their
-  # organisation profile before they land on their account page after signing in.
-  before_action :require_local_authority_to_choose_schools, only: %i[show], if: -> { params[:signing_in].present? }
+  # Local authority publishers must choose their schools before using their account page, as it links to
+  # journeys that depend on that choice. All publishers are asked to complete their profile after signing in.
+  before_action :require_local_authority_to_choose_schools, only: %i[show]
   before_action :require_complete_profile, only: %i[show], if: -> { params[:signing_in].present? }
 
   def show
