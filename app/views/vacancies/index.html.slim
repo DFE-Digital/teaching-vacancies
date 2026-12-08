@@ -16,7 +16,7 @@
     p = t("subscriptions.link.help_text_html", link: govuk_link_to(t("subscriptions.link.text"), new_subscription_path(search_criteria: @form.to_hash, coordinates_present: @point_coordinates.present?)))
 
   - if @landing_page&.has_banner_image?
-    = render "vacancies/search/banner", f: f, form: @form
+    = render "vacancies/search/banner", f: f, form: @form, landing_page: @landing_page, point_coordinates: @point_coordinates
 
   .govuk-grid-row
     .govuk-grid-column-one-third-at-desktop class="govuk-!-margin-bottom-3"
@@ -29,7 +29,7 @@
       = f.hidden_field :organisation_slug, value: @vacancies_search.organisation_slug
 
     .govuk-grid-column-two-thirds-at-desktop
-      = render "vacancies/search/fields_and_button", f: f, form: @form, show_keyword: true
+      = render "vacancies/search/fields_and_button", f: f, form: @form, show_keyword: true, point_coordinates: @point_coordinates
 
       #search-results
         - if any_vacancies
