@@ -104,6 +104,10 @@ Rails.application.config.filter_parameters += %i[
   reason_for_leaving
   would_reemploy_current_reason
   would_reemploy_any_reason
+  how_do_you_know_the_candidate
+  name_plaintext
+  organisation_plaintext
+  sign_in_ip
 ] + [
   /^age$/i,
 ]

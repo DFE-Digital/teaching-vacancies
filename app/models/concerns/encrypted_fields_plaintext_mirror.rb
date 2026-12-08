@@ -7,9 +7,7 @@ module EncryptedFieldsPlaintextMirror
   extend ActiveSupport::Concern
 
   included do
-    # A save with nothing to write must stay that way, so that it doesn't touch `updated_at`
-    # or send an update to DfE Analytics.
-    before_save :mirror_encrypted_fields_to_plaintext, if: -> { new_record? || has_changes_to_save? }
+    before_save :mirror_encrypted_fields_to_plaintext
   end
 
   class_methods do
@@ -20,13 +18,23 @@ module EncryptedFieldsPlaintextMirror
 
   private
 
+  # Only copies the fields this save is writing. Copying others could overwrite a newer copy with
+  # the value this instance loaded. Existing gaps are filled by the backfill.
   def mirror_encrypted_fields_to_plaintext
     self.class.plaintext_mirrored_fields.each do |field|
-      # false for records loaded without the ciphertext column
-      next unless has_attribute?(field)
+      # has_attribute? is false for records loaded without the ciphertext column
+      next unless has_attribute?(field) && saving_encrypted_field?(field)
 
       # no presence or truthiness checks: false and "" must be copied as they are
       self["#{field}_plaintext"] = public_send(field)
+      # write it even if it matches what this instance loaded, which may be out of date
+      attribute_will_change!("#{field}_plaintext")
     end
+  end
+
+  # The attribute changes without its ciphertext when mutated in place or set with `self[]=`
+  def saving_encrypted_field?(field)
+    will_save_change_to_attribute?(field) ||
+      will_save_change_to_attribute?(EncryptedFields.ciphertext_column(self.class, field))
   end
 end
