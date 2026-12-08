@@ -104,8 +104,6 @@ Rails.application.config.filter_parameters += %i[
   reason_for_leaving
   would_reemploy_current_reason
   would_reemploy_any_reason
-  true_and_complete
-  sign_in_ip
 ] + [
   /^age$/i,
 ]
