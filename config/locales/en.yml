@@ -180,6 +180,9 @@ en:
             sign_in: Jobseeker sign in
         title: For jobseekers
       alerts_description: Get emails about jobs you're interested in.
+      profiles_retired_banner:
+        description: The Profiles feature is being retired. Hiring staff can no longer view your profile. We are introducing a new streamlined replacement.
+        title: Your profile is no longer visible to schools
       personal_statement_section:
         description_html: You can apply for jobs, set up job alerts and %{personal_statement_guide_link}.
         link_text: read advice for jobseekers

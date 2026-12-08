@@ -51,6 +51,11 @@ RSpec.describe "home/index" do
       expect(rendered).to have_link(I18n.t("sub_nav.jobs"), href: jobs_path)
       expect(rendered).to have_link(I18n.t("sub_nav.schools"), href: organisations_path)
     end
+
+    it "renders the profiles retired banner" do
+      expect(rendered).to have_css(".govuk-notification-banner", text: I18n.t("home.index.profiles_retired_banner.title"))
+      expect(rendered).to have_content(I18n.t("home.index.profiles_retired_banner.description"))
+    end
   end
 
   context "when jobseeker is signed in" do
