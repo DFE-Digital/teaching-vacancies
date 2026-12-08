@@ -27,10 +27,20 @@ module EncryptedFields
     model.lockbox_attributes.fetch(field.to_sym).fetch(:encrypted_attribute)
   end
 
+  # What the plain text column should hold. Postgres text can't store null bytes, which the
+  # base64 ciphertext can.
+  def self.plaintext_value(value)
+    value.is_a?(String) ? value.delete("\u0000") : value
+  end
+
   # Loads only the columns needed to compare the encrypted and plain text values
-  def self.find_each_record(model, &)
+  def self.records(model)
     columns = model.plaintext_mirrored_fields.flat_map { |field| [ciphertext_column(model, field), "#{field}_plaintext"] }
 
-    model.unscoped.select(model.primary_key, *columns).find_each(batch_size: 500, &)
+    model.unscoped.select(model.primary_key, *columns)
+  end
+
+  def self.find_each_record(model, &)
+    records(model).find_each(batch_size: 500, &)
   end
 end

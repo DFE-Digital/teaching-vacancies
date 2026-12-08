@@ -108,6 +108,21 @@ RSpec.describe EncryptedFieldsPlaintextMirror do
     expect { partial.update!(relationship: "Mentor") }.not_to(change { referee.reload.name_plaintext })
   end
 
+  it "saves a value with a null byte, leaving it out of the copy only" do
+    referee.update!(name: "Alex\u0000Example")
+
+    expect(referee.reload).to have_attributes(name: "Alex\u0000Example", name_plaintext: "AlexExample")
+  end
+
+  it "leaves the plain text columns out of serialised records" do
+    records = [referee.reload, create(:jobseeker), create(:job_application)]
+
+    records.each do |record|
+      expect(record.as_json.keys.grep(/_plaintext/)).to be_empty
+      expect(record.serializable_hash(except: :id).keys.grep(/_plaintext|\Aid\z/)).to be_empty
+    end
+  end
+
   it "does not send the plain text columns to DfE Analytics" do
     attributes = DfE::Analytics.extract_model_attributes(referee)
 

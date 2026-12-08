@@ -22,5 +22,15 @@ RSpec.describe "encrypted_fields:backfill" do
       .and output(/could not decrypt ids: #{referee.id}/).to_stdout
       .and output(/could not be backfilled/).to_stderr
   end
+
+  it "fails and lists the ids that kept changing" do
+    result = EncryptedFields::Backfill::Result.new("Referee", 0, 0, [referee.id], [])
+    allow(EncryptedFields::Backfill).to receive(:new).and_return(instance_double(EncryptedFields::Backfill, call: result))
+
+    expect { subject.execute(arguments) }
+      .to raise_error(SystemExit)
+      .and output(/kept changing, run again, ids: #{referee.id}/).to_stdout
+      .and output(/could not be backfilled/).to_stderr
+  end
   # rubocop:enable RSpec/NamedSubject
 end

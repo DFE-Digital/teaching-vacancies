@@ -16,6 +16,14 @@ module EncryptedFieldsPlaintextMirror
     end
   end
 
+  # Keeps the copies out of `as_json` and friends, as Lockbox does for the encrypted attributes
+  def serializable_hash(options = nil)
+    options = options.to_h
+    copies = self.class.plaintext_mirrored_fields.map { |field| "#{field}_plaintext" }
+
+    super(options.merge(except: Array(options[:except]) + copies))
+  end
+
   private
 
   # Only copies the fields this save is writing. Copying others could overwrite a newer copy with
@@ -26,7 +34,7 @@ module EncryptedFieldsPlaintextMirror
       next unless has_attribute?(field) && saving_encrypted_field?(field)
 
       # no presence or truthiness checks: false and "" must be copied as they are
-      self["#{field}_plaintext"] = public_send(field)
+      self["#{field}_plaintext"] = EncryptedFields.plaintext_value(public_send(field))
       # write it even if it matches what this instance loaded, which may be out of date
       attribute_will_change!("#{field}_plaintext")
     end
