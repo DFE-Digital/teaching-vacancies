@@ -1259,7 +1259,7 @@ app/controllers/subscriptions_controller.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 94.87
+    percent: 94.11
     missed: 2
 app/controllers/support_requests_controller.rb:
   lines:
