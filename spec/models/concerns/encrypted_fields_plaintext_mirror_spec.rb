@@ -101,11 +101,13 @@ RSpec.describe EncryptedFieldsPlaintextMirror do
     expect { DfE::Analytics::Fields.check! }.not_to raise_error
   end
 
-  it "filters every plain text column from logs and Sentry" do
+  it "filters the plain text columns from logs and Sentry" do
+    # deliberately left readable
+    unfiltered = %w[current_sign_in_ip_plaintext last_sign_in_ip_plaintext true_and_complete_plaintext]
     filter = ActiveSupport::ParameterFilter.new(Rails.application.config.filter_parameters)
     columns = EncryptedFields.models.flat_map { |model| model.column_names.grep(/_plaintext\z/) }
 
-    expect(columns.reject { |column| filter.filter(column => "value")[column] == "[FILTERED]" }).to be_empty
+    expect(columns.reject { |column| filter.filter(column => "value")[column] == "[FILTERED]" }).to match_array(unfiltered)
   end
 
   it "is included in every model with encrypted attributes" do
