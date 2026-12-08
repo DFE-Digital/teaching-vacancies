@@ -50,11 +50,18 @@
     - organisation_ciphertext
     - email_ciphertext
     - phone_number_ciphertext
+    - name_plaintext
+    - job_title_plaintext
+    - organisation_plaintext
+    - email_plaintext
+    - phone_number_plaintext
   :publisher_ats_api_clients:
     - api_key
   :personal_details:
     - first_name_ciphertext
     - last_name_ciphertext
+    - first_name_plaintext
+    - last_name_plaintext
   :notes:
     - id
     - content
@@ -66,6 +73,7 @@
   :jobseeker_profiles:
     - teacher_reference_number_ciphertext
     - qualified_teacher_status_details
+    - teacher_reference_number_plaintext
   :job_preferences:
     - willing_to_relocate
   :job_applications:
@@ -108,10 +116,37 @@
     - baptism_address_ciphertext
     - baptism_date_ciphertext
     - ethos_and_aims_ciphertext
+    - first_name_plaintext
+    - last_name_plaintext
+    - previous_names_plaintext
+    - street_address_plaintext
+    - city_plaintext
+    - postcode_plaintext
+    - phone_number_plaintext
+    - teacher_reference_number_plaintext
+    - national_insurance_number_plaintext
+    - support_needed_details_plaintext
+    - close_relationships_details_plaintext
+    - further_instructions_plaintext
+    - rejection_reasons_plaintext
+    - gaps_in_employment_details_plaintext
+    - faith_plaintext
+    - place_of_worship_plaintext
+    - baptism_address_plaintext
+    - ethos_and_aims_plaintext
+    - religious_referee_name_plaintext
+    - religious_referee_address_plaintext
+    - religious_referee_role_plaintext
+    - religious_referee_email_plaintext
+    - religious_referee_phone_plaintext
+    - baptism_date_plaintext
   :employments:
     - organisation_ciphertext
     - job_title_ciphertext
     - main_duties_ciphertext
+    - organisation_plaintext
+    - job_title_plaintext
+    - main_duties_plaintext
   :emergency_login_keys:
     - id
     - not_valid_after
@@ -135,6 +170,7 @@
     - expired_vacancy_feedback_email_sent_at
   :qualifications:
     - finished_studying_details_ciphertext
+    - finished_studying_details_plaintext
   :feedbacks:
     - comment
     - other_unsubscribe_reason_comment
@@ -153,12 +189,16 @@
     - given_name_ciphertext
     - dismissed_new_features_page_at
     - unsubscribed_from_expired_vacancy_prompt_at
+    - family_name_plaintext
+    - given_name_plaintext
   :jobseekers:
     - current_sign_in_ip_ciphertext
     - last_sign_in_ip_ciphertext
     - account_merge_confirmation_code
     - last_sign_in_ip
     - current_sign_in_ip
+    - last_sign_in_ip_plaintext
+    - current_sign_in_ip_plaintext
   :organisations:
     - gias_data_hash
     - religious_character
@@ -198,6 +238,32 @@
     - under_investigation_details_ciphertext
     - warning_details_ciphertext
     - unable_to_undertake_reason_ciphertext
+    - employment_start_date_plaintext
+    - employment_end_date_plaintext
+    - punctuality_plaintext
+    - working_relationships_plaintext
+    - customer_care_plaintext
+    - adapt_to_change_plaintext
+    - deal_with_conflict_plaintext
+    - prioritise_workload_plaintext
+    - team_working_plaintext
+    - communication_plaintext
+    - problem_solving_plaintext
+    - general_attitude_plaintext
+    - technical_competence_plaintext
+    - leadership_plaintext
+    - under_investigation_details_plaintext
+    - warning_details_plaintext
+    - unable_to_undertake_reason_plaintext
+    - under_investigation_plaintext
+    - warnings_plaintext
+    - allegations_plaintext
+    - not_fit_to_practice_plaintext
+    - able_to_undertake_role_plaintext
+    - how_do_you_know_the_candidate_plaintext
+    - reason_for_leaving_plaintext
+    - would_reemploy_current_reason_plaintext
+    - would_reemploy_any_reason_plaintext
   reference_requests:
     - token
   :job_application_batches:
@@ -234,6 +300,28 @@
     - agreed_for_organisation_update_ciphertext
     - agreed_for_information_sharing_ciphertext
     - true_and_complete_ciphertext
+    - name_plaintext
+    - previous_names_plaintext
+    - address_line_1_plaintext
+    - address_line_2_plaintext
+    - city_plaintext
+    - country_plaintext
+    - postcode_plaintext
+    - phone_number_plaintext
+    - date_of_birth_plaintext
+    - has_unspent_convictions_plaintext
+    - has_spent_convictions_plaintext
+    - is_barred_plaintext
+    - has_been_referred_plaintext
+    - is_known_to_children_services_plaintext
+    - has_been_dismissed_plaintext
+    - has_been_disciplined_plaintext
+    - has_been_disciplined_by_regulatory_body_plaintext
+    - agreed_for_processing_plaintext
+    - agreed_for_criminal_record_plaintext
+    - agreed_for_organisation_update_plaintext
+    - true_and_complete_plaintext
+    - agreed_for_information_sharing_plaintext
   :subscriptions:
     - area
     - geopoint

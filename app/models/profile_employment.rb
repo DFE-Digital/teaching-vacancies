@@ -5,6 +5,8 @@ class ProfileEmployment < EmploymentRecord
   # Read comment below for more details.
   has_encrypted :organisation, :job_title, :main_duties
 
+  include EncryptedFieldsPlaintextMirror
+
   self.table_name = "employments"
 
   # This model was originally ignoring the following columns from the employments table:

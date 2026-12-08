@@ -37,6 +37,8 @@ class JobReference < ApplicationRecord
   has_encrypted :would_reemploy_current_reason
   has_encrypted :would_reemploy_any_reason
 
+  include EncryptedFieldsPlaintextMirror
+
   def mark_as_received
     vacancy = reference_request.referee.job_application.vacancy
     registered_publisher_user = vacancy.find_publisher_by_contact_email

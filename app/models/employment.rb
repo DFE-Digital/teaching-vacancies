@@ -6,6 +6,8 @@ class Employment < EmploymentRecord
 
   has_encrypted :organisation, :job_title, :main_duties
 
+  include EncryptedFieldsPlaintextMirror
+
   # KSIE dictates that we need a reason_for_leaving even for current role
   validates :reason_for_leaving, :main_duties, presence: true, if: -> { job? }
   validate :main_duties_does_not_exceed_maximum_words, if: -> { main_duties.present? }

@@ -101,6 +101,11 @@ Rails.application.config.filter_parameters += %i[
   under_investigation_details
   warning_details
   unable_to_undertake_reason
+  reason_for_leaving
+  would_reemploy_current_reason
+  would_reemploy_any_reason
+  true_and_complete
+  sign_in_ip
 ] + [
   /^age$/i,
 ]
