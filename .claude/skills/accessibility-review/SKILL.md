@@ -33,4 +33,7 @@ Drafted by the AI agent from the codebase. Not yet reviewed by UCD.
 
 ## Agreed rules
 
-None yet.
+- When a change removes text that tells users where they are, such as "Section 2 of 4" in a
+  caption or page title, say what replaces it for screen reader users, or flag that nothing
+  does. A visual-only replacement, such as a bar hidden from assistive technology, silently
+  leaves them with no cue.
