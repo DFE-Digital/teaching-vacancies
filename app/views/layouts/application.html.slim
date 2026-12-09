@@ -38,6 +38,7 @@ html.govuk-template.app-html-class lang="en"
         nav.govuk-breadcrumbs aria-label="Breadcrumbs"
           = content_for :breadcrumbs
       = render "layouts/flash_messages"
+      = content_for :before_main
       main#main-content.govuk-main-wrapper.govuk-main-wrapper--auto-spacing role="main"
         = yield
       = content_for :after_main

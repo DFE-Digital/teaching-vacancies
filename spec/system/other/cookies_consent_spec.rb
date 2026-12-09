@@ -114,7 +114,7 @@ RSpec.describe "Cookies consent" do
       click_on I18n.t("buttons.save_changes")
 
       expect(page).to have_current_path(root_path)
-      within ".govuk-notification-banner" do
+      within ".govuk-notification-banner--success" do
         expect(page).to have_content(I18n.t("cookies_preferences.success"))
       end
       expect(page).to_not have_content(I18n.t("cookies_preferences.banner.heading"))
