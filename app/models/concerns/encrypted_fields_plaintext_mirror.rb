@@ -6,6 +6,12 @@
 module EncryptedFieldsPlaintextMirror
   extend ActiveSupport::Concern
 
+  # What the plain text column should hold. Postgres text can't store null bytes, which the
+  # base64 ciphertext can.
+  def self.plaintext_value(value)
+    value.is_a?(String) ? value.delete("\u0000") : value
+  end
+
   included do
     before_save :mirror_encrypted_fields_to_plaintext
   end
@@ -14,14 +20,10 @@ module EncryptedFieldsPlaintextMirror
     def plaintext_mirrored_fields
       lockbox_attributes.keys.map(&:to_s).select { |field| column_names.include?("#{field}_plaintext") }
     end
-  end
 
-  # Keeps the copies out of `as_json` and friends, as Lockbox does for the encrypted attributes
-  def serializable_hash(options = nil)
-    options = options.to_h
-    copies = self.class.plaintext_mirrored_fields.map { |field| "#{field}_plaintext" }
-
-    super(options.merge(except: Array(options[:except]) + copies))
+    def ciphertext_column(field)
+      lockbox_attributes.fetch(field.to_sym).fetch(:encrypted_attribute)
+    end
   end
 
   private
@@ -34,7 +36,7 @@ module EncryptedFieldsPlaintextMirror
       next unless has_attribute?(field) && saving_encrypted_field?(field)
 
       # no presence or truthiness checks: false and "" must be copied as they are
-      self["#{field}_plaintext"] = EncryptedFields.plaintext_value(public_send(field))
+      self["#{field}_plaintext"] = EncryptedFieldsPlaintextMirror.plaintext_value(public_send(field))
       # write it even if it matches what this instance loaded, which may be out of date
       attribute_will_change!("#{field}_plaintext")
     end
@@ -42,7 +44,6 @@ module EncryptedFieldsPlaintextMirror
 
   # The attribute changes without its ciphertext when mutated in place or set with `self[]=`
   def saving_encrypted_field?(field)
-    will_save_change_to_attribute?(field) ||
-      will_save_change_to_attribute?(EncryptedFields.ciphertext_column(self.class, field))
+    will_save_change_to_attribute?(field) || will_save_change_to_attribute?(self.class.ciphertext_column(field))
   end
 end
