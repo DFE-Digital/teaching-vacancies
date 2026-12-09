@@ -20,6 +20,15 @@ class Publishers::Vacancies::VacancyStepProcess < StepProcess
     website: :application_link,
   }.freeze
 
+  # Counting one more step than there is keeps the bar from being full on the last question page
+  def progress_percentage
+    question_steps = steps - %i[review]
+    position = question_steps.index(current_step)
+    return if position.nil?
+
+    ((position + 1) * 100.0 / (question_steps.size + 1)).round
+  end
+
   private
 
   def job_details_steps

@@ -4,12 +4,18 @@
 - if @fieldset
   span.govuk-caption-l
     = caption
+  - if progress_percentage
+    span.vacancy-progress-bar aria-hidden="true"
+      span.vacancy-progress-bar__fill style="width: #{progress_percentage}%"
   = heading
 
 - else
   h1 class=heading_class
     span.govuk-caption-l
       = caption
+    - if progress_percentage
+      span.vacancy-progress-bar aria-hidden="true"
+        span.vacancy-progress-bar__fill style="width: #{progress_percentage}%"
     = heading
     - if sub_caption.present?
       span.govuk-caption-m class=sub_caption[:class]

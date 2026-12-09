@@ -20,9 +20,13 @@ class VacancyFormPageHeadingComponent < ApplicationComponent
   end
 
   def caption
-    return t("jobs.edit_job_caption", step: step_process.current_step_group_number, total: step_process.total_step_groups - 1) if vacancy.published?
+    vacancy.published? ? t("jobs.edit_job_caption") : t("jobs.create_job_caption")
+  end
 
-    t("jobs.create_job_caption", step: step_process.current_step_group_number, total: step_process.total_step_groups - 1)
+  def progress_percentage
+    return if vacancy.published?
+
+    step_process.progress_percentage
   end
 
   private

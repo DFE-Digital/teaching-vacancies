@@ -506,8 +506,8 @@ en:
           permanent: Permanent
           casual: Casual
         page_title:
-          create: Create job listing - [Section %{section_number} of 4] - Teaching Vacancies - GOV.UK
-          edit: Change job listing - [Section %{section_number} of 4] - Teaching Vacancies - GOV.UK
+          create: Create job listing
+          edit: Change job listing
         pay_package:
           step_title: Salary and allowances
         review:

@@ -116,7 +116,7 @@ RSpec.describe VacanciesHelper do
   describe "#page_title_prefix" do
     subject { helper.page_title_prefix(step_process, form_object) }
 
-    let(:step_process) { double(:step_process, vacancy: vacancy, current_step: :job_title, current_step_group_number: 1) }
+    let(:step_process) { double(:step_process, vacancy: vacancy, current_step: :job_title) }
     let(:form_object) { double(:form_object, errors: errors) }
 
     context "when the vacancy is published" do
@@ -126,7 +126,7 @@ RSpec.describe VacanciesHelper do
         let(:errors) { ["test error"] }
 
         it "returns the correct page title" do
-          expect(subject).to eq("Error: Job title - Change job listing - [Section 1 of 4] - Teaching Vacancies - GOV.UK")
+          expect(subject).to eq("Error: Job title - Change job listing")
         end
       end
 
@@ -134,7 +134,7 @@ RSpec.describe VacanciesHelper do
         let(:errors) { [] }
 
         it "returns the correct page title" do
-          expect(subject).to eq("Job title - Change job listing - [Section 1 of 4] - Teaching Vacancies - GOV.UK")
+          expect(subject).to eq("Job title - Change job listing")
         end
       end
     end
@@ -146,7 +146,7 @@ RSpec.describe VacanciesHelper do
         let(:errors) { ["test error"] }
 
         it "returns the correct page title" do
-          expect(subject).to eq("Error: Job title - Create job listing - [Section 1 of 4] - Teaching Vacancies - GOV.UK")
+          expect(subject).to eq("Error: Job title - Create job listing")
         end
       end
 
@@ -154,7 +154,7 @@ RSpec.describe VacanciesHelper do
         let(:errors) { [] }
 
         it "returns the correct page title" do
-          expect(subject).to eq("Job title - Create job listing - [Section 1 of 4] - Teaching Vacancies - GOV.UK")
+          expect(subject).to eq("Job title - Create job listing")
         end
       end
     end

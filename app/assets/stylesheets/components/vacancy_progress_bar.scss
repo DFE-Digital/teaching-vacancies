@@ -1,0 +1,17 @@
+@use 'govuk-frontend/dist/govuk/base' as *;
+
+.vacancy-progress-bar {
+  background-color: govuk-colour('black', $variant: 'tint-95');
+  border: 1px solid govuk-functional-colour(border);
+  display: block;
+  height: 8px;
+  margin-bottom: govuk-spacing(3);
+  margin-top: govuk-spacing(2);
+  max-width: 640px;
+
+  &__fill {
+    background-color: govuk-colour('blue');
+    display: block;
+    height: 100%;
+  }
+}
