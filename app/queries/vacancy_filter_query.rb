@@ -58,7 +58,7 @@ class VacancyFilterQuery
         selected_school_types << School::LA_SCHOOL_TYPE
       end
 
-      if organisation_types.include?("FE Colleges")
+      if organisation_types.include?("FE colleges")
         selected_school_types << School::COLLEGE_SCHOOL_TYPE
       end
 

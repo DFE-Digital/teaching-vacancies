@@ -205,8 +205,8 @@ RSpec.describe VacancyFilterQuery do
         end
       end
 
-      context "when organisation_types == ['FE Colleges']" do
-        let(:filters) { { organisation_types: ["FE Colleges"] } }
+      context "when organisation_types == ['FE colleges']" do
+        let(:filters) { { organisation_types: ["FE colleges"] } }
 
         it "will return vacancies associated with colleges" do
           expect(subject.map(&:job_title)).to contain_exactly("College QTS", "College non QTS")
