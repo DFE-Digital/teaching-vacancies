@@ -6,7 +6,7 @@ module Search
 
     include DistanceHelper
 
-    attr_reader :location, :location_filter, :polygon, :radius
+    attr_reader :location, :polygon, :radius
 
     def initialize(location, radius)
       radius_builder = Search::RadiusBuilder.new(location, radius)
@@ -18,22 +18,11 @@ module Search
         @location = nil
       elsif radius_builder.polygon.present?
         @polygon = LocationPolygon.buffered(@radius).with_name(location)
-      elsif @location.present?
-        @location_filter = build_location_filter
       end
     end
 
     def point_coordinates
-      location_filter[:point_coordinates]
-    end
-
-    private
-
-    def build_location_filter
-      {
-        point_coordinates: Geocoding.new(location).coordinates,
-        radius: convert_miles_to_metres(radius),
-      }
+      Geocoding.new(location).coordinates if location.present?
     end
   end
 end

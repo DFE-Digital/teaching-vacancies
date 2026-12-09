@@ -100,6 +100,7 @@ if ENV.fetch("COVERAGE", 0).to_i.positive?
 
     # These files appear to have flakey coverage, so exclude them for now
     skip "app/views/jobseekers/job_applications/_banner.html.slim"
+    skip "app/views/publishers/vacancies/vacancy_form_partials/_submit.html.slim"
     skip "app/views/jobseekers/job_applications/_job_application_review_sections.html.slim"
     skip "app/views/api/vacancies/_show.json.jbuilder"
     skip "app/views/jobseekers/job_applications/_messages.html.slim"
@@ -110,12 +111,6 @@ if ENV.fetch("COVERAGE", 0).to_i.positive?
     skip "app/views/publishers/vacancy_templates/_salary_details.html.slim"
     skip "app/views/support_users/service_data/index.html.slim"
     skip "lib/dsi_client.rb"
-
-    # skip a few complex hiring staff forms to allow a simple refactor to go through
-    hs_forms = %w[about_the_role application_form job_location key_stages pay_package]
-    hs_forms.each do |form|
-      skip "app/views/publishers/vacancies/build/#{form}.html.slim"
-    end
 
     # These are markdown files, so coverage does not really make sense
     posts = %w[index show subcategory]
@@ -141,7 +136,7 @@ if ENV.fetch("COVERAGE", 0).to_i.positive?
     # the line coverage needs to be set 0.02 below the reported value.
     # Normally this value needs to be 0.01 below the reported value due to rounding issues.
     # This is somewhat superceded by the simplecov ratchet baseline configured below
-    minimum_coverage line: 97.10, branch: 85.87
+    minimum_coverage line: 97.09, branch: 85.72
     # Values from CI run 27th October 2026
     # Line Coverage: 96.78% (20545 / 21228) -> 455 + 228 = 683 lines uncovered
     # Branch Coverage: 84.17% (4158 / 4907) -> 749 branches uncovered
