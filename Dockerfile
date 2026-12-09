@@ -7,7 +7,7 @@
 # These are packages we need over-and-beyond the base image
 ARG EXTRA_PACKAGES="imagemagick libpng libjpeg libxml2 libxslt tzdata shared-mime-info vips-poppler vips-magick proj-dev libpq postgresql18 openexr"
 # These are security patches to the base image
-ARG PROD_PACKAGES="busybox=1.37.0-r32"
+ARG PROD_PACKAGES="sqlite-libs=3.54.1-r0"
 
 FROM ruby:4.0.10-alpine3.24 AS builder
 
