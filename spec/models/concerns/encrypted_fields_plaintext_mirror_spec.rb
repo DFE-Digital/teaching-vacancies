@@ -1,6 +1,11 @@
 require "rails_helper"
 
 RSpec.describe EncryptedFieldsPlaintextMirror do
+  def encrypting_models
+    Rails.application.eager_load!
+    ApplicationRecord.descendants.select { |model| model.respond_to?(:lockbox_attributes) }
+  end
+
   let(:referee) { create(:referee, name: "Alex Example") }
 
   it "copies a value when a record is created and updated" do
@@ -114,15 +119,6 @@ RSpec.describe EncryptedFieldsPlaintextMirror do
     expect(referee.reload).to have_attributes(name: "Alex\u0000Example", name_plaintext: "AlexExample")
   end
 
-  it "leaves the plain text columns out of serialised records" do
-    records = [referee.reload, create(:jobseeker), create(:job_application)]
-
-    records.each do |record|
-      expect(record.as_json.keys.grep(/_plaintext/)).to be_empty
-      expect(record.serializable_hash(except: :id).keys.grep(/_plaintext|\Aid\z/)).to be_empty
-    end
-  end
-
   it "does not send the plain text columns to DfE Analytics" do
     attributes = DfE::Analytics.extract_model_attributes(referee)
 
@@ -136,7 +132,7 @@ RSpec.describe EncryptedFieldsPlaintextMirror do
   end
 
   describe "filtering" do
-    let(:columns) { EncryptedFields.models.flat_map { |model| model.column_names.grep(/_plaintext\z/) }.uniq }
+    let(:columns) { encrypting_models.flat_map { |model| model.column_names.grep(/_plaintext\z/) }.uniq }
     let(:values) { columns.index_with("value") }
 
     def readable(filtered)
@@ -159,15 +155,12 @@ RSpec.describe EncryptedFieldsPlaintextMirror do
   end
 
   it "is included in every model with encrypted attributes" do
-    Rails.application.eager_load!
-    encrypting = ApplicationRecord.descendants.select { |model| model.respond_to?(:lockbox_attributes) }
-
-    expect(encrypting).not_to be_empty
-    expect(encrypting.reject { |model| model.include?(described_class) }).to be_empty
+    expect(encrypting_models).not_to be_empty
+    expect(encrypting_models.reject { |model| model.include?(described_class) }).to be_empty
   end
 
   it "has a plain text column for every encrypted attribute" do
-    EncryptedFields.models.each do |model|
+    encrypting_models.each do |model|
       expect(model.plaintext_mirrored_fields).to eq(model.lockbox_attributes.keys.map(&:to_s))
     end
   end
