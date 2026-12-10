@@ -39,8 +39,8 @@ RSpec.describe "home/index" do
 
   shared_examples "renders the profiles retired banner" do
     it "renders the profiles retired banner" do
-      expect(rendered).to have_css(".govuk-notification-banner", text: I18n.t("home.index.profiles_retired_banner.title"))
-      expect(rendered).to have_content(I18n.t("home.index.profiles_retired_banner.description"))
+      expect(rendered).to have_css(".govuk-notification-banner", text: I18n.t("home.index.profiles_retired_banner.description"))
+      expect(rendered).to have_no_css(".govuk-notification-banner__heading")
     end
   end
 
@@ -59,7 +59,9 @@ RSpec.describe "home/index" do
       expect(rendered).to have_link(I18n.t("sub_nav.schools"), href: organisations_path)
     end
 
-    it_behaves_like "renders the profiles retired banner"
+    it "does not render the profiles retired banner" do
+      expect(rendered).to have_no_content(I18n.t("home.index.profiles_retired_banner.description"))
+    end
   end
 
   context "when jobseeker is signed in" do
@@ -88,7 +90,7 @@ RSpec.describe "home/index" do
     end
 
     it "does not render the profiles retired banner" do
-      expect(rendered).to have_no_content(I18n.t("home.index.profiles_retired_banner.title"))
+      expect(rendered).to have_no_content(I18n.t("home.index.profiles_retired_banner.description"))
     end
   end
 end
