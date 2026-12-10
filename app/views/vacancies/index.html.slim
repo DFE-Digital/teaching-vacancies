@@ -37,8 +37,6 @@
             span.govuk-visually-hidden = t("jobs.search_summary.label")
             span.search-summary__criteria = summary_text
             span.search-summary__change = t("jobs.search_summary.change")
-          - elsif @vacancies_search.organisation_slug.present?
-            = t("jobs.search_summary.empty_keyword_only")
           - else
             = t("jobs.search_summary.empty")
         = render "vacancies/search/fields_and_button", f: f, form: @form, show_keyword: true

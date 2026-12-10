@@ -7591,11 +7591,11 @@ app/views/vacancies/campaign_landing_page.html.slim:
     missed: 12
 app/views/vacancies/index.html.slim:
   lines:
-    percent: 96.36
-    missed: 2
+    percent: 98.14
+    missed: 1
   branches:
-    percent: 89.28
-    missed: 3
+    percent: 92.3
+    missed: 2
 app/views/vacancies/listing/_banner.html.slim:
   lines:
     percent: 76.92
