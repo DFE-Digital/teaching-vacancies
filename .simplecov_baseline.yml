@@ -664,7 +664,7 @@ app/controllers/jobseekers/job_applications_controller.rb:
     percent: 99.28
     missed: 1
   branches:
-    percent: 97.91
+    percent: 97.95
     missed: 1
 app/controllers/jobseekers/login_keys_controller.rb:
   lines:
@@ -1298,11 +1298,11 @@ app/controllers/sitemap_controller.rb:
     missed: 0
 app/controllers/subscriptions_controller.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 97.6
+    missed: 5
   branches:
-    percent: 94.11
-    missed: 2
+    percent: 74.62
+    missed: 15
 app/controllers/support_requests_controller.rb:
   lines:
     percent: 100.0
@@ -1382,10 +1382,10 @@ app/controllers/support_users/sessions_controller.rb:
     missed: 1
 app/controllers/vacancies_controller.rb:
   lines:
-    percent: 96.77
-    missed: 3
+    percent: 98.47
+    missed: 2
   branches:
-    percent: 89.47
+    percent: 90.0
     missed: 4
 app/controllers/warden_controller.rb:
   lines:
@@ -2446,10 +2446,10 @@ app/helpers/status_tag_helper.rb:
     missed: 0
 app/helpers/vacancies_helper.rb:
   lines:
-    percent: 95.2
+    percent: 95.37
     missed: 8
   branches:
-    percent: 91.89
+    percent: 92.1
     missed: 6
 app/helpers/vacancies_options_helper.rb:
   lines:
@@ -3730,8 +3730,8 @@ app/services/campaign_search_params_merger.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 82.14
-    missed: 5
+    percent: 85.71
+    missed: 4
 app/services/copy_vacancy_asa_template.rb:
   lines:
     percent: 100.0
@@ -5718,7 +5718,7 @@ app/views/layouts/_header.html.slim:
     percent: 100.0
     missed: 0
   branches:
-    percent: 92.85
+    percent: 94.44
     missed: 1
 app/views/layouts/_phase_banner.html.slim:
   lines:
@@ -7335,7 +7335,7 @@ app/views/subscriptions/_fields.html.slim:
     percent: 100.0
     missed: 0
   branches:
-    percent: 66.66
+    percent: 88.23
     missed: 2
 app/views/subscriptions/_form.html.slim:
   lines:
@@ -7358,34 +7358,6 @@ app/views/subscriptions/_subscription_details.html.slim:
   branches:
     percent: 75.0
     missed: 1
-app/views/subscriptions/campaign/_fields.html.slim:
-  lines:
-    percent: 95.0
-    missed: 1
-  branches:
-    percent: 50.0
-    missed: 3
-app/views/subscriptions/campaign/_form.html.slim:
-  lines:
-    percent: 81.81
-    missed: 2
-  branches:
-    percent: 50.0
-    missed: 1
-app/views/subscriptions/campaign/_job_roles_fields.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
-app/views/subscriptions/campaign/new.html.slim:
-  lines:
-    percent: 100.0
-    missed: 0
-  branches:
-    percent: 100.0
-    missed: 0
 app/views/subscriptions/confirm.html.slim:
   lines:
     percent: 92.3
@@ -7402,11 +7374,11 @@ app/views/subscriptions/edit.html.slim:
     missed: 0
 app/views/subscriptions/new.html.slim:
   lines:
-    percent: 85.71
-    missed: 3
-  branches:
-    percent: 50.0
+    percent: 90.47
     missed: 2
+  branches:
+    percent: 75.0
+    missed: 1
 app/views/subscriptions/unsubscribe.html.slim:
   lines:
     percent: 100.0
@@ -7584,10 +7556,10 @@ app/views/vacancies/_vacancy_banner.html.slim:
     missed: 0
 app/views/vacancies/campaign_landing_page.html.slim:
   lines:
-    percent: 82.92
-    missed: 7
+    percent: 95.12
+    missed: 2
   branches:
-    percent: 40.0
+    percent: 57.14
     missed: 12
 app/views/vacancies/index.html.slim:
   lines:
@@ -7699,7 +7671,7 @@ app/views/vacancies/search/_filters.html.slim:
     percent: 100.0
     missed: 0
   branches:
-    percent: 50.0
+    percent: 53.33
     missed: 7
 app/views/vacancies/search/_job_roles_filters.html.slim:
   lines:

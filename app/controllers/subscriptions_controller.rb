@@ -9,21 +9,29 @@ class SubscriptionsController < ApplicationController
 
   def new
     @point_coordinates = params[:coordinates_present] == "true"
-    @ect_job_alert = params[:ect_job_alert]
-    @fe_job_alert = params[:fe_job_alert]
-    session[:subscription_autopopulated] = params[:search_criteria].present?
-    @form = Jobseekers::SubscriptionForm.new(new_form_attributes)
+    has_search_criteria = params[:search_criteria].present?
+    session[:subscription_autopopulated] = has_search_criteria
+    @form = Jobseekers::SubscriptionForm.new(has_search_criteria ? search_criteria_params : {})
     @organisation = Organisation.friendly.find(search_criteria_params[:organisation_slug]) if organisation_job_alert?
+  end
 
-    render("subscriptions/campaign/new") if campaign_link?
+  def campaign
+    @point_coordinates = false
+    @campaign = params[:campaign]
+    # remember campaign in session so we can use it in the create action
+    session[:campaign] = @campaign
+
+    @form = Jobseekers::SubscriptionForm.new(search_criteria_params.merge(email))
+    @organisation = nil
+
+    render :new
   end
 
   def create # rubocop:disable Metrics/AbcSize
     @form = Jobseekers::SubscriptionForm.new(subscription_params)
+    @campaign = session[:campaign]
 
-    if @form.invalid?
-      @form.campaign.present? ? render("subscriptions/campaign/new") : render(:new)
-    else
+    if @form.valid?
       recaptcha_protected(form: @form) do
         subscription = Jobseekers::CreateSubscription.new(@form, recaptcha_reply&.score).call
         trigger_subscription_event(:job_alert_subscription_created, subscription)
@@ -36,6 +44,8 @@ class SubscriptionsController < ApplicationController
           render :confirm
         end
       end
+    else
+      render :new
     end
   end
 
@@ -161,7 +171,6 @@ class SubscriptionsController < ApplicationController
       hidden_data: {
         email_identifier: subscription.email,
       },
-
     }
 
     trigger_dfe_analytics_event(type, event_data)
@@ -191,8 +200,6 @@ class SubscriptionsController < ApplicationController
                                                  :location,
                                                  :organisation_slug,
                                                  :radius,
-                                                 :campaign,
-                                                 :user_name,
                                                  { teaching_job_roles: [],
                                                    support_job_roles: [],
                                                    visa_sponsorship_availability: [],
