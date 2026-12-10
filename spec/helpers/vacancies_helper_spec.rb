@@ -668,7 +668,7 @@ RSpec.describe VacanciesHelper do
 
   describe "#organisation_type_options" do
     it "includes colleges" do
-      expect(organisation_type_options).to include(["FE colleges", nil])
+      expect(organisation_type_options).to include(["fe_colleges", "FE colleges", nil])
     end
   end
 end

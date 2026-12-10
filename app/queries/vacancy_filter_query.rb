@@ -50,15 +50,15 @@ class VacancyFilterQuery
     def organisation_type_filters(organisation_types)
       selected_school_types = []
 
-      if organisation_types.include?("Academy")
+      if organisation_types.include?("academy")
         selected_school_types.push(School::ACADEMY_TYPE, School::FREE_SCHOOL_TYPE)
       end
 
-      if organisation_types.include?("Local authority maintained schools")
+      if organisation_types.include?("local_authority")
         selected_school_types << School::LA_SCHOOL_TYPE
       end
 
-      if organisation_types.include?("FE colleges")
+      if organisation_types.include?("fe_colleges")
         selected_school_types << School::COLLEGE_SCHOOL_TYPE
       end
 

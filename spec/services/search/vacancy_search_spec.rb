@@ -48,7 +48,7 @@ RSpec.describe Search::VacancySearch do
     let(:working_patterns) { ["full_time"] }
     let(:quick_apply) { ["quick_apply"] }
     let(:subjects) { ["Maths"] }
-    let(:organisation_types) { ["Academy"] }
+    let(:organisation_types) { ["academy"] }
     let(:school_types) { ["faith_school"] }
     let(:visa_sponsorship_availability) { ["true"] }
 
