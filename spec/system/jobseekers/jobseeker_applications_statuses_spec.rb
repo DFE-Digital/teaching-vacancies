@@ -8,29 +8,24 @@ RSpec.describe "Jobseekers applications statuses" do
   before do
     login_as(jobseeker, scope: :jobseeker)
     use_ab_test jobseeker, :trn_on_apply, :apply
+    visit job_path(vacancy)
   end
 
   after { logout }
 
-  context "when the jobseeker has a profile" do
-    before do
-      visit job_path(vacancy)
-    end
-
-    context "when the jobseeker has not completed any details in their profile" do
-      it "shows all sections with the status tag 'incomplete'" do
-        within ".banner-buttons" do
-          click_on I18n.t("jobseekers.job_applications.banner_links.apply")
-        end
-
-        click_button "Start application"
-
-        expect(page).to have_css("#personal_details", text: I18n.t("shared.status_tags.incomplete"))
-        expect(page).to have_css("#professional_status", text: I18n.t("shared.status_tags.incomplete"))
-        expect(page).to have_css("#qualifications", text: I18n.t("shared.status_tags.incomplete"))
-        expect(page).to have_css("#training_and_cpds", text: I18n.t("shared.status_tags.incomplete"))
-        expect(page).to have_css("#employment_history", text: I18n.t("shared.status_tags.incomplete"))
+  context "when the jobseeker has not completed any details in their profile" do
+    it "shows all sections with the status tag 'incomplete'" do
+      within ".banner-buttons" do
+        click_on I18n.t("jobseekers.job_applications.banner_links.apply")
       end
+
+      click_button "Start application"
+
+      expect(page).to have_css("#personal_details", text: I18n.t("shared.status_tags.incomplete"))
+      expect(page).to have_css("#professional_status", text: I18n.t("shared.status_tags.incomplete"))
+      expect(page).to have_css("#qualifications", text: I18n.t("shared.status_tags.incomplete"))
+      expect(page).to have_css("#training_and_cpds", text: I18n.t("shared.status_tags.incomplete"))
+      expect(page).to have_css("#employment_history", text: I18n.t("shared.status_tags.incomplete"))
     end
   end
 end

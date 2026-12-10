@@ -265,6 +265,10 @@ class Jobseekers::JobApplicationsController < Jobseekers::JobApplications::BaseC
     end
   end
 
+  def profile
+    @profile ||= current_jobseeker.jobseeker_profile
+  end
+
   def quick_apply?
     current_jobseeker.has_submitted_native_job_application?
   end
