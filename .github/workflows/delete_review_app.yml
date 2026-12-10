@@ -94,7 +94,7 @@ jobs:
           workload_identity_provider: projects/689616473831/locations/global/workloadIdentityPools/teaching-vacancies/providers/teaching-vacancies
 
       - name: Set up Ruby
-        uses: ruby/setup-ruby@v1.346.0
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973   # Pinned at v1.349.0
 
       - name: Download fetch_config.rb
         shell: bash

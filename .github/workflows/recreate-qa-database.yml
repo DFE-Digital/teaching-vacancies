@@ -47,7 +47,7 @@ jobs:
         echo "PARAMETER_STORE_ENVIRONMENT=${PARAMETER_STORE_ENVIRONMENT}" >> $GITHUB_ENV
 
     - name: Set up Ruby
-      uses: ruby/setup-ruby@v1.346.0
+      uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973   # Pinned at v1.349.0
 
     - name: Download fetch_config.rb
       shell: bash
