@@ -7,7 +7,7 @@ RSpec.describe "encrypted_fields:verify" do
 
   # rubocop:disable RSpec/NamedSubject
   it "reports success" do
-    expect { subject.execute(arguments) }.to output(/Referee: checked=1 mismatched_fields=0/).to_stdout
+    expect { subject.execute(arguments) }.to output(/Referee: checked=1 out_of_step=0 failed=0/).to_stdout
   end
 
   it "fails on a mismatch or a record it cannot decrypt" do
@@ -17,7 +17,7 @@ RSpec.describe "encrypted_fields:verify" do
 
     expect { subject.execute(arguments) }
       .to raise_error(SystemExit)
-      .and output(/name: 1 mismatched.*could not decrypt ids: #{referee.id}/m).to_stdout
+      .and output(/out_of_step=1.*could not decrypt ids: #{referee.id}/m).to_stdout
       .and output(/Verification failed/).to_stderr
   end
   # rubocop:enable RSpec/NamedSubject

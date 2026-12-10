@@ -50,6 +50,21 @@ RSpec.describe EncryptedFields::Backfill do
     expect(EncryptedFields::Verification.new(Referee).call).to be_success
   end
 
+  it "only writes the copies that are wrong, so a save to another field does not block it" do
+    # every copy right, apart from the name
+    described_class.new(model).call
+    Referee.where(id: referee.id).update_all(name_plaintext: nil)
+    allow(EncryptedFields).to receive(:find_each_record).and_wrap_original do |original, *args, &block|
+      original.call(*args) do |record|
+        Referee.find(record.id).update!(email: "new@contoso.com")
+        block.call(record)
+      end
+    end
+
+    expect(result).to have_attributes(updated: 1, changed_concurrently: 0)
+    expect(referee.reload).to have_attributes(name_plaintext: "Alex Example", email_plaintext: "new@contoso.com")
+  end
+
   it "removes null bytes from the copy, which verification accepts" do
     Referee.where(id: referee.id).update_all(name_ciphertext: Referee.generate_name_ciphertext("Alex\u0000Example"))
 

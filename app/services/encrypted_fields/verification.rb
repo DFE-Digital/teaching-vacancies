@@ -1,19 +1,26 @@
-# Compares each decrypted value with its plain text copy. Results hold record ids and counts only,
-# never field values.
+# Checks that every plain text copy matches its encrypted value. Run it after the backfill, and
+# again some days later to confirm the save trigger is keeping them in step.
+# Results hold counts and record ids only, never field values.
 class EncryptedFields::Verification
+  # Enough ids to investigate, without printing a million of them on a first run.
   SAMPLE_SIZE = 20
 
-  Mismatch = Struct.new(:total, :sample_ids)
-
-  Result = Struct.new(:model_name, :checked, :mismatches, :failed_ids) do
+  Result = Struct.new(:model_name, :checked, :out_of_step, :sample_ids, :failed_ids) do
     def success?
-      mismatches.empty? && failed_ids.empty?
+      out_of_step.zero? && failed_ids.empty?
+    end
+
+    def report
+      lines = ["#{model_name}: checked=#{checked} out_of_step=#{out_of_step} failed=#{failed_ids.size}"]
+      lines << "  for example ids: #{sample_ids.join(', ')}" if sample_ids.any?
+      lines << "  could not decrypt ids: #{failed_ids.join(', ')}" if failed_ids.any?
+      lines.join("\n")
     end
   end
 
   def initialize(model)
     @model = model
-    @result = Result.new(model.name, 0, {}, [])
+    @result = Result.new(model.name, 0, 0, [], [])
   end
 
   def call
@@ -27,19 +34,11 @@ class EncryptedFields::Verification
 
   def verify(record)
     result.checked += 1
+    return if EncryptedFields.stale_copies(model, record).empty?
 
-    model.plaintext_mirrored_fields.each do |field|
-      # strict equality: nil, false and "" are all different
-      expected = EncryptedFieldsPlaintextMirror.plaintext_value(record.public_send(field))
-      add_mismatch(field, record.id) unless expected == record["#{field}_plaintext"]
-    end
+    result.out_of_step += 1
+    result.sample_ids << record.id if result.sample_ids.size < SAMPLE_SIZE
   rescue Lockbox::DecryptionError
     result.failed_ids << record.id
-  end
-
-  def add_mismatch(field, id)
-    mismatch = result.mismatches[field] ||= Mismatch.new(0, [])
-    mismatch.total += 1
-    mismatch.sample_ids << id if mismatch.sample_ids.size < SAMPLE_SIZE
   end
 end
