@@ -34,6 +34,7 @@ class SubscriptionsController < ApplicationController
     if @form.valid?
       recaptcha_protected(form: @form) do
         subscription = Jobseekers::CreateSubscription.new(@form, recaptcha_reply&.score).call
+        session[:campaign].delete
         trigger_subscription_event(:job_alert_subscription_created, subscription)
         @subscription = subscription.decorate
         if jobseeker_signed_in?
