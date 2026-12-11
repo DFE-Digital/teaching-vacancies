@@ -1,7 +1,7 @@
 require "rails_helper"
 
 RSpec.describe VacancyFormPageHeadingComponent, type: :component do
-  let(:organisation) { create(:school, name: "Teaching Vacancies Academy") }
+  let(:organisation) { build_stubbed(:school, name: "Teaching Vacancies Academy") }
   let(:current_step) { :job_location }
   let(:progress_percentage) { 25 }
 
@@ -12,12 +12,10 @@ RSpec.describe VacancyFormPageHeadingComponent, type: :component do
                                                                progress_percentage: progress_percentage)
   end
 
-  subject { described_class.new(vacancy, vacancy_step_process) }
+  let(:component) { described_class.new(vacancy, vacancy_step_process) }
 
   before do
-    allow(subject).to receive(:current_organisation).and_return(organisation)
-
-    render_inline(subject)
+    render_inline(component)
   end
 
   context "when vacancy is not published" do
@@ -41,7 +39,7 @@ RSpec.describe VacancyFormPageHeadingComponent, type: :component do
   end
 
   context "when vacancy is published" do
-    let(:vacancy) { create(:vacancy, organisations: [organisation], job_title: "Test job title", completed_steps: %w[job_location job_role review]) }
+    let(:vacancy) { build_stubbed(:vacancy, organisations: [organisation], job_title: "Test job title", completed_steps: %w[job_location job_role review]) }
 
     it "shows the edit caption without a section number" do
       expect(page).to have_css(".govuk-caption-l", exact_text: I18n.t("jobs.edit_job_caption"))

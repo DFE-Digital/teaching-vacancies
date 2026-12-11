@@ -363,8 +363,8 @@ app/components/vacancy_form_page_heading_component.rb:
     percent: 100.0
     missed: 0
   branches:
-    percent: 66.66
-    missed: 2
+    percent: 100.0
+    missed: 0
 app/controllers/api/application_controller.rb:
   lines:
     percent: 100.0

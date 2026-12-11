@@ -1,5 +1,4 @@
 class VacancyFormPageHeadingComponent < ApplicationComponent
-  delegate :current_organisation, to: :helpers
   attr_reader :sub_caption
 
   def initialize(vacancy, step_process, heading: nil, sub_caption: {})
