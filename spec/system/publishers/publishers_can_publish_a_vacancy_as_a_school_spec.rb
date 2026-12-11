@@ -23,7 +23,7 @@ RSpec.describe "Creating a vacancy" do
       let(:school) { create(:school) }
 
       it "starts on the job title page" do
-        expect(page).to have_content(I18n.t("jobs.create_job_caption", step: 1, total: 4))
+        expect(page).to have_content(I18n.t("jobs.create_job_caption"))
         expect(publisher_job_title_page).to be_displayed
       end
     end

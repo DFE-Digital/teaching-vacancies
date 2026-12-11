@@ -80,7 +80,6 @@ module VacanciesHelper
   def page_title_prefix(step_process, form_object)
     page_heading = t("publishers.vacancies.steps.#{step_process.current_step}")
     create_or_edit = step_process.vacancy.published? ? "edit" : "create"
-    section_number = step_process.current_step_group_number
 
     prefix = if form_object.errors.present?
                "Error: "
@@ -88,7 +87,7 @@ module VacanciesHelper
                ""
              end
 
-    "#{prefix}#{page_heading} - #{t("publishers.vacancies.build.page_title.#{create_or_edit}", section_number: section_number)}"
+    "#{prefix}#{page_heading} - #{t("publishers.vacancies.build.page_title.#{create_or_edit}")}"
   end
 
   def review_page_title_prefix(vacancy)

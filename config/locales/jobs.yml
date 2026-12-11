@@ -176,8 +176,8 @@ en:
 
 
     create_a_job_title: Create a job listing for %{organisation}
-    edit_job_caption: Change job listing - section %{step} of %{total}
-    create_job_caption: Create a job listing - section %{step} of %{total}
+    edit_job_caption: Change job listing
+    create_job_caption: Create a job listing
 
     ect_status: Is this role suitable for an early career teacher (ECT)?
     fields:

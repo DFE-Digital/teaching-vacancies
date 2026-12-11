@@ -243,4 +243,34 @@ RSpec.describe Publishers::Vacancies::VacancyStepProcess do
       end
     end
   end
+
+  describe "#progress_percentage" do
+    let(:question_steps) { subject.steps - %i[review] }
+
+    context "when on the first step" do
+      let(:current_step) { :job_location }
+
+      it "shows a little progress" do
+        expect(question_steps.first).to eq(:job_location)
+        expect(subject.progress_percentage).to eq((100.0 / (question_steps.size + 1)).round)
+      end
+    end
+
+    context "when on the last step before review" do
+      let(:current_step) { :confirm_contact_details }
+
+      it "is almost but not quite full" do
+        expect(subject.progress_percentage).to eq((question_steps.size * 100.0 / (question_steps.size + 1)).round)
+        expect(subject.progress_percentage).to be < 100
+      end
+    end
+
+    context "when on a step this listing does not need" do
+      let(:current_step) { :review }
+
+      it "returns nil" do
+        expect(subject.progress_percentage).to be_nil
+      end
+    end
+  end
 end
