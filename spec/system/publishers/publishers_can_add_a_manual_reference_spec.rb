@@ -53,7 +53,8 @@ RSpec.describe "Publishers can add a manual reference" do
       expect(created_referee.attributes
                             .symbolize_keys.except(:created_at, :updated_at, :email_ciphertext, :id,
                                                    :name_ciphertext, :job_application_id, :organisation_ciphertext,
-                                                   :job_title_ciphertext, :phone_number_ciphertext)).to eq(referee_attrs)
+                                                   :job_title_ciphertext, :phone_number_ciphertext)
+                            .reject { |attribute, _| attribute.end_with?("_plaintext") }).to eq(referee_attrs)
       expect(ReferenceRequest.last.referee).to eq(created_referee)
     end
   end

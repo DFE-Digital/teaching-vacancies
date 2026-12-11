@@ -3,6 +3,8 @@ class PersonalDetails < ApplicationRecord
 
   has_encrypted :first_name, :last_name
 
+  include EncryptedFieldsPlaintextMirror
+
   validates :jobseeker_profile, uniqueness: true
 
   validates :first_name, :last_name, presence: true

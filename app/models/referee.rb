@@ -6,6 +6,8 @@ class Referee < ApplicationRecord
 
   has_encrypted :name, :job_title, :organisation, :email, :phone_number
 
+  include EncryptedFieldsPlaintextMirror
+
   validates :email, email_address: true, if: -> { email_changed? } # Allows data created prior to validation to still be valid
 
   def duplicate

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_08_000000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "citext"
@@ -109,9 +109,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.boolean "is_current_role", default: false, null: false
     t.uuid "job_application_id"
     t.text "job_title_ciphertext"
+    t.text "job_title_plaintext"
     t.uuid "jobseeker_profile_id"
     t.text "main_duties_ciphertext"
+    t.text "main_duties_plaintext"
     t.text "organisation_ciphertext"
+    t.text "organisation_plaintext"
     t.text "reason_for_break", default: ""
     t.text "reason_for_leaving"
     t.date "started_on"
@@ -244,9 +247,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
   create_table "job_applications", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "age", default: "", null: false
     t.string "baptism_address_ciphertext"
+    t.text "baptism_address_plaintext"
     t.string "baptism_date_ciphertext"
+    t.date "baptism_date_plaintext"
     t.text "city_ciphertext"
+    t.text "city_plaintext"
     t.text "close_relationships_details_ciphertext"
+    t.text "close_relationships_details_plaintext"
     t.integer "completed_steps", default: [], null: false, array: true
     t.string "country", default: "", null: false
     t.datetime "created_at", null: false
@@ -257,11 +264,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.string "ethnicity", default: "", null: false
     t.string "ethnicity_description", default: "", null: false
     t.string "ethos_and_aims_ciphertext"
+    t.text "ethos_and_aims_plaintext"
     t.string "faith_ciphertext"
+    t.text "faith_plaintext"
     t.text "first_name_ciphertext"
+    t.text "first_name_plaintext"
     t.boolean "following_religion"
     t.text "further_instructions_ciphertext"
+    t.text "further_instructions_plaintext"
     t.text "gaps_in_employment_details_ciphertext"
+    t.text "gaps_in_employment_details_plaintext"
     t.string "gender", default: "", null: false
     t.string "gender_description", default: "", null: false
     t.boolean "has_close_relationships"
@@ -276,7 +288,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.boolean "is_support_needed"
     t.uuid "jobseeker_id", null: false
     t.text "last_name_ciphertext"
+    t.text "last_name_plaintext"
     t.text "national_insurance_number_ciphertext"
+    t.text "national_insurance_number_plaintext"
     t.boolean "notify_before_contact_referers"
     t.datetime "offered_at"
     t.integer "online_checks", default: 1, null: false
@@ -284,22 +298,32 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.string "orientation", default: "", null: false
     t.string "orientation_description", default: "", null: false
     t.text "phone_number_ciphertext"
+    t.text "phone_number_plaintext"
     t.string "place_of_worship_ciphertext"
+    t.text "place_of_worship_plaintext"
     t.text "postcode_ciphertext"
+    t.text "postcode_plaintext"
     t.text "previous_names_ciphertext"
+    t.text "previous_names_plaintext"
     t.string "qts_age_range_and_subject"
     t.string "qualified_teacher_status", default: "", null: false
     t.text "qualified_teacher_status_details", default: "", null: false
     t.string "qualified_teacher_status_year", default: "", null: false
     t.datetime "rejected_at"
     t.text "rejection_reasons_ciphertext"
+    t.text "rejection_reasons_plaintext"
     t.string "religion", default: "", null: false
     t.string "religion_description", default: "", null: false
     t.string "religious_referee_address_ciphertext"
+    t.text "religious_referee_address_plaintext"
     t.string "religious_referee_email_ciphertext"
+    t.text "religious_referee_email_plaintext"
     t.string "religious_referee_name_ciphertext"
+    t.text "religious_referee_name_plaintext"
     t.string "religious_referee_phone_ciphertext"
+    t.text "religious_referee_phone_plaintext"
     t.string "religious_referee_role_ciphertext"
+    t.text "religious_referee_role_plaintext"
     t.integer "religious_reference_type"
     t.datetime "reviewed_at", precision: nil
     t.text "safeguarding_issue_details"
@@ -307,9 +331,12 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.integer "status"
     t.string "statutory_induction_complete_details"
     t.text "street_address_ciphertext"
+    t.text "street_address_plaintext"
     t.datetime "submitted_at", precision: nil
     t.text "support_needed_details_ciphertext"
+    t.text "support_needed_details_plaintext"
     t.text "teacher_reference_number_ciphertext"
+    t.text "teacher_reference_number_plaintext"
     t.string "type"
     t.datetime "unsuccessful_at", precision: nil
     t.datetime "unsuccessful_interview_at"
@@ -353,46 +380,72 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
 
   create_table "job_references", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "able_to_undertake_role_ciphertext"
+    t.boolean "able_to_undertake_role_plaintext"
     t.string "adapt_to_change_ciphertext"
+    t.text "adapt_to_change_plaintext"
     t.string "allegations_ciphertext"
+    t.boolean "allegations_plaintext"
     t.boolean "can_give_reference"
     t.string "communication_ciphertext"
+    t.text "communication_plaintext"
     t.boolean "complete", default: false, null: false
     t.datetime "created_at", null: false
     t.boolean "currently_employed"
     t.string "customer_care_ciphertext"
+    t.text "customer_care_plaintext"
     t.string "deal_with_conflict_ciphertext"
+    t.text "deal_with_conflict_plaintext"
     t.string "email"
     t.string "employment_end_date_ciphertext"
+    t.date "employment_end_date_plaintext"
     t.string "employment_start_date_ciphertext"
+    t.date "employment_start_date_plaintext"
     t.string "general_attitude_ciphertext"
+    t.text "general_attitude_plaintext"
     t.text "how_do_you_know_the_candidate_ciphertext"
+    t.text "how_do_you_know_the_candidate_plaintext"
     t.boolean "is_reference_sharable"
     t.string "job_title"
     t.string "leadership_ciphertext"
+    t.text "leadership_plaintext"
     t.string "name"
     t.string "not_fit_to_practice_ciphertext"
+    t.boolean "not_fit_to_practice_plaintext"
     t.string "not_provided_reason"
     t.string "organisation"
     t.string "phone_number"
     t.string "prioritise_workload_ciphertext"
+    t.text "prioritise_workload_plaintext"
     t.string "problem_solving_ciphertext"
+    t.text "problem_solving_plaintext"
     t.string "punctuality_ciphertext"
+    t.text "punctuality_plaintext"
     t.text "reason_for_leaving_ciphertext"
+    t.text "reason_for_leaving_plaintext"
     t.uuid "reference_request_id", null: false
     t.string "team_working_ciphertext"
+    t.text "team_working_plaintext"
     t.string "technical_competence_ciphertext"
+    t.text "technical_competence_plaintext"
     t.string "unable_to_undertake_reason_ciphertext"
+    t.text "unable_to_undertake_reason_plaintext"
     t.string "under_investigation_ciphertext"
     t.string "under_investigation_details_ciphertext"
+    t.text "under_investigation_details_plaintext"
+    t.boolean "under_investigation_plaintext"
     t.datetime "updated_at", null: false
     t.string "warning_details_ciphertext"
+    t.text "warning_details_plaintext"
     t.string "warnings_ciphertext"
+    t.boolean "warnings_plaintext"
     t.string "working_relationships_ciphertext"
+    t.text "working_relationships_plaintext"
     t.boolean "would_reemploy_any"
     t.text "would_reemploy_any_reason_ciphertext"
+    t.text "would_reemploy_any_reason_plaintext"
     t.boolean "would_reemploy_current"
     t.text "would_reemploy_current_reason_ciphertext"
+    t.text "would_reemploy_current_reason_plaintext"
     t.index ["reference_request_id"], name: "index_job_references_on_reference_request_id", unique: true
   end
 
@@ -418,6 +471,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.boolean "requested_hidden_profile"
     t.string "statutory_induction_complete_details"
     t.text "teacher_reference_number_ciphertext"
+    t.text "teacher_reference_number_plaintext"
     t.datetime "updated_at", null: false
     t.index ["jobseeker_id"], name: "index_jobseeker_profiles_jobseeker_id", unique: true
   end
@@ -429,6 +483,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.datetime "created_at", null: false
     t.datetime "current_sign_in_at", precision: nil
     t.text "current_sign_in_ip_ciphertext"
+    t.text "current_sign_in_ip_plaintext"
     t.string "email", default: "", null: false
     t.boolean "email_opt_out", default: false, null: false
     t.text "email_opt_out_comment"
@@ -436,6 +491,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.string "govuk_one_login_id"
     t.datetime "last_sign_in_at", precision: nil
     t.text "last_sign_in_ip_ciphertext"
+    t.text "last_sign_in_ip_plaintext"
     t.integer "sign_in_count", default: 0, null: false
     t.datetime "updated_at", null: false
     t.index ["email"], name: "index_jobseekers_on_email", unique: true
@@ -601,9 +657,11 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.json "completed_steps", default: {}, null: false
     t.datetime "created_at", null: false
     t.text "first_name_ciphertext"
+    t.text "first_name_plaintext"
     t.boolean "has_right_to_work_in_uk"
     t.uuid "jobseeker_profile_id", null: false
     t.text "last_name_ciphertext"
+    t.text "last_name_plaintext"
     t.text "phone_number_ciphertext"
     t.boolean "phone_number_provided"
     t.datetime "updated_at", null: false
@@ -660,7 +718,9 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.string "email"
     t.boolean "email_opt_out", default: false, null: false
     t.text "family_name_ciphertext"
+    t.text "family_name_plaintext"
     t.text "given_name_ciphertext"
+    t.text "given_name_plaintext"
     t.string "oid", null: false
     t.datetime "unsubscribed_from_expired_vacancy_prompt_at", precision: nil
     t.datetime "updated_at"
@@ -684,6 +744,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
     t.datetime "created_at", null: false
     t.boolean "finished_studying"
     t.text "finished_studying_details_ciphertext"
+    t.text "finished_studying_details_plaintext"
     t.string "grade", default: "", null: false
     t.string "institution", default: "", null: false
     t.uuid "job_application_id"
@@ -712,12 +773,17 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
   create_table "references", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "email_ciphertext"
+    t.text "email_plaintext"
     t.boolean "is_most_recent_employer"
     t.uuid "job_application_id", null: false
     t.text "job_title_ciphertext"
+    t.text "job_title_plaintext"
     t.text "name_ciphertext"
+    t.text "name_plaintext"
     t.text "organisation_ciphertext"
+    t.text "organisation_plaintext"
     t.text "phone_number_ciphertext"
+    t.text "phone_number_plaintext"
     t.string "relationship", default: "", null: false
     t.datetime "updated_at", null: false
     t.index ["job_application_id"], name: "index_references_on_job_application_id"
@@ -761,29 +827,51 @@ ActiveRecord::Schema[8.1].define(version: 2026_09_10_072548) do
 
   create_table "self_disclosures", id: :uuid, default: -> { "gen_random_uuid()" }, force: :cascade do |t|
     t.string "address_line_1_ciphertext"
+    t.text "address_line_1_plaintext"
     t.string "address_line_2_ciphertext"
+    t.text "address_line_2_plaintext"
     t.string "agreed_for_criminal_record_ciphertext"
+    t.boolean "agreed_for_criminal_record_plaintext"
     t.string "agreed_for_information_sharing_ciphertext"
+    t.boolean "agreed_for_information_sharing_plaintext"
     t.string "agreed_for_organisation_update_ciphertext"
+    t.boolean "agreed_for_organisation_update_plaintext"
     t.string "agreed_for_processing_ciphertext"
+    t.boolean "agreed_for_processing_plaintext"
     t.string "city_ciphertext"
+    t.text "city_plaintext"
     t.string "country_ciphertext"
+    t.text "country_plaintext"
     t.datetime "created_at", null: false
     t.string "date_of_birth_ciphertext"
+    t.date "date_of_birth_plaintext"
     t.string "has_been_disciplined_by_regulatory_body_ciphertext"
+    t.boolean "has_been_disciplined_by_regulatory_body_plaintext"
     t.string "has_been_disciplined_ciphertext"
+    t.boolean "has_been_disciplined_plaintext"
     t.string "has_been_dismissed_ciphertext"
+    t.boolean "has_been_dismissed_plaintext"
     t.string "has_been_referred_ciphertext"
+    t.boolean "has_been_referred_plaintext"
     t.string "has_spent_convictions_ciphertext"
+    t.boolean "has_spent_convictions_plaintext"
     t.string "has_unspent_convictions_ciphertext"
+    t.boolean "has_unspent_convictions_plaintext"
     t.string "is_barred_ciphertext"
+    t.boolean "is_barred_plaintext"
     t.string "is_known_to_children_services_ciphertext"
+    t.boolean "is_known_to_children_services_plaintext"
     t.string "name_ciphertext"
+    t.text "name_plaintext"
     t.string "phone_number_ciphertext"
+    t.text "phone_number_plaintext"
     t.string "postcode_ciphertext"
+    t.text "postcode_plaintext"
     t.string "previous_names_ciphertext"
+    t.text "previous_names_plaintext"
     t.uuid "self_disclosure_request_id", null: false
     t.string "true_and_complete_ciphertext"
+    t.boolean "true_and_complete_plaintext"
     t.datetime "updated_at", null: false
     t.index ["self_disclosure_request_id"], name: "index_self_disclosures_on_self_disclosure_request_id", unique: true
   end
