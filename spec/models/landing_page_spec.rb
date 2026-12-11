@@ -10,8 +10,8 @@ RSpec.describe LandingPage do
   before do
     allow(Search::VacancySearch)
       .to receive(:new)
-      .with(hash_including(working_patterns: %w[part_time], subjects: %w[Potions Sorcery]))
-      .and_return(search)
+            .with(hash_including(working_patterns: %w[part_time], subjects: %w[Potions Sorcery]))
+            .and_return(search)
   end
 
   describe ".exists?" do
@@ -25,6 +25,13 @@ RSpec.describe LandingPage do
     it "returns a configured landing page instance if a landing page with the given slug exists" do
       expect(described_class["part-time-potions-and-sorcery-teacher-jobs"].slug)
         .to eq("part-time-potions-and-sorcery-teacher-jobs")
+      expect(described_class["part-time-potions-and-sorcery-teacher-jobs"].criteria).to eq(
+        {
+          working_patterns: %w[part_time],
+          subjects: %w[Potions Sorcery],
+          banner_image: "landing_pages/teaching_support_banner.jpg",
+        },
+      )
     end
 
     it "raises an error if no landing page with the given slug has been configured" do
