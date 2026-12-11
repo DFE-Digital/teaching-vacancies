@@ -1,7 +1,7 @@
 require "rails_helper"
 
 RSpec.describe VacancyFormPageFieldsetComponent, type: :component do
-  subject { described_class.new(vacancy, vacancy_step_process) }
+  let(:component) { described_class.new(vacancy, vacancy_step_process) }
 
   let(:organisation) { create(:school, name: "Teaching Vacancies Academy") }
   let(:current_step) { :job_location }
@@ -15,7 +15,7 @@ RSpec.describe VacancyFormPageFieldsetComponent, type: :component do
   end
 
   before do
-    render_inline(subject)
+    render_inline(component)
   end
 
   context "when vacancy is not published" do
