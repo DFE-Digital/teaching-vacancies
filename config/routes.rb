@@ -62,7 +62,7 @@ Rails.application.routes.draw do
     sign_in: "sign-in",
   }
 
-  get "/jobseekers/saved_jobs", to: "jobseekers/saved_jobs#index", as: :jobseeker_root
+  get "/jobseekers/account", to: "jobseekers/accounts#show", as: :jobseeker_root
 
   get "/organisation", to: "publishers/vacancies#index", as: :publisher_root, defaults: { signing_in: "true" }
 
@@ -180,6 +180,7 @@ Rails.application.routes.draw do
     resources :subscriptions, only: %i[index]
     resource :account, only: %i[show] do
       member do
+        get :help
         get :account_found
         get :account_not_found
       end
