@@ -9,23 +9,35 @@ class SubscriptionsController < ApplicationController
 
   def new
     @point_coordinates = params[:coordinates_present] == "true"
-    @ect_job_alert = params[:ect_job_alert]
-    @fe_job_alert = params[:fe_job_alert]
-    session[:subscription_autopopulated] = params[:search_criteria].present?
-    @form = Jobseekers::SubscriptionForm.new(new_form_attributes)
+    has_search_criteria = params[:search_criteria].present?
+    session[:subscription_autopopulated] = has_search_criteria
+    @form = Jobseekers::SubscriptionForm.new(has_search_criteria ? search_criteria_params : {})
     @organisation = Organisation.friendly.find(search_criteria_params[:organisation_slug]) if organisation_job_alert?
+    session.delete(:campaign)
+    session.delete(:utm_parameters)
+  end
 
-    render("subscriptions/campaign/new") if campaign_link?
+  def campaign
+    @point_coordinates = false
+    @campaign = params[:campaign]
+    # remember campaign in session so we can use it in the create action
+    session[:campaign] = @campaign
+    session[:utm_parameters] = params.permit(:utm_source, :utm_medium, :utm_campaign)
+
+    @form = Jobseekers::SubscriptionForm.new(search_criteria_params.merge(email))
+    @organisation = nil
+
+    render :new
   end
 
   def create # rubocop:disable Metrics/AbcSize
     @form = Jobseekers::SubscriptionForm.new(subscription_params)
+    @campaign = session[:campaign]
 
-    if @form.invalid?
-      @form.campaign.present? ? render("subscriptions/campaign/new") : render(:new)
-    else
+    if @form.valid?
       recaptcha_protected(form: @form) do
         subscription = Jobseekers::CreateSubscription.new(@form, recaptcha_reply&.score).call
+        session.delete(:campaign)
         trigger_subscription_event(:job_alert_subscription_created, subscription)
         @subscription = subscription.decorate
         if jobseeker_signed_in?
@@ -36,6 +48,8 @@ class SubscriptionsController < ApplicationController
           render :confirm
         end
       end
+    else
+      render :new
     end
   end
 
@@ -154,14 +168,16 @@ class SubscriptionsController < ApplicationController
       search_criteria: subscription.search_criteria,
       subscription_identifier: subscription.id,
     }
-    data[:utm_campaign] = params[:utm_campaign] if params[:utm_campaign].present?
+    utm_parameters = session.delete(:utm_parameters) || {}
+    %i[utm_campaign utm_source utm_medium].each do |utm_param|
+      data[utm_param] = utm_parameters[utm_param]
+    end
 
     event_data = {
       data: data,
       hidden_data: {
         email_identifier: subscription.email,
       },
-
     }
 
     trigger_dfe_analytics_event(type, event_data)
@@ -191,8 +207,6 @@ class SubscriptionsController < ApplicationController
                                                  :location,
                                                  :organisation_slug,
                                                  :radius,
-                                                 :campaign,
-                                                 :user_name,
                                                  { teaching_job_roles: [],
                                                    support_job_roles: [],
                                                    visa_sponsorship_availability: [],

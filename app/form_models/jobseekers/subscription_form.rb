@@ -13,9 +13,7 @@ class Jobseekers::SubscriptionForm < BaseForm
                 :subjects,
                 :phases,
                 :working_patterns,
-                :organisation_slug,
-                :campaign,
-                :user_name
+                :organisation_slug
 
   validates :email, presence: true, email_address: true
   validates :frequency, presence: true
@@ -39,8 +37,6 @@ class Jobseekers::SubscriptionForm < BaseForm
     @phases = params[:phases]&.reject(&:blank?) || search_criteria[:phases]
     @working_patterns = params[:working_patterns]&.reject(&:blank?) || search_criteria[:working_patterns]
     @organisation_slug = params[:organisation_slug]
-    @campaign = params[:campaign].presence || false
-    @user_name = params[:user_name]
 
     set_radius(params[:radius] || search_criteria[:radius])
   end
