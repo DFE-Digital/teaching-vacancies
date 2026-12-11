@@ -2,7 +2,7 @@
 order: 100
 title: Returning to teaching
 page_title: Returning to teaching advisers and support
-meta_description: Get support from an adviser on returning to teaching, restarting your career, finding a job, and adjusting after a break.
+meta_description: Learn about returning to teaching, restarting your career, finding a job, and adjusting after a break.
 date_posted: 08/09/2023
 date_updated: 11/09/2026
 category_tags: apply
@@ -11,32 +11,30 @@ card-image: "/content-assets/jobseeker-guides/return-to-teaching-in-england/retu
 
 ![A teacher talking to a pupil at a desk.](/content-assets/jobseeker-guides/return-to-teaching-800x300.jpg)
 
-If you’re thinking about returning to teaching and have previously taught or trained to teach in the UK, support is available.
+If you have previously taught or trained to teach in the UK and are considering returning to teaching in England, this guidance will help you understand your options and prepare. 
 
-If you trained to teach in the UK and are a UK citizen currently working abroad, find out about [returning to England to teach](https://teaching-vacancies.service.gov.uk/jobseeker-guides/return-to-teaching-in-england/return-to-england-after-teaching-overseas).
+Explore the [step-by-step guide](https://teaching-vacancies.service.gov.uk/jobseeker-guides/return-to-teaching-in-england/return-to-teaching-step-by-step) for help with refreshing your knowledge, gaining classroom experience, finding a role and preparing your application and interview. Start with the sections relevant to you. 
+
+If you trained to teach in the UK and are a UK citizen currently working abroad, find out about [returning to England to teach](https://teaching-vacancies.service.gov.uk/jobseeker-guides/return-to-teaching-in-england/return-to-england-after-teaching-overseas). 
 
 ## Get back into teaching
-Returning to teaching after a break might be easier than you think.
+Returning to teaching after a break might be easier than you think. 
 
-Time away and different life experiences can help give you a fresh perspective on being a teacher.
+A career break, and different life experiences, can help give you a fresh perspective on being a teacher. Schools are interested in recruiting former teachers like you. 
 
-Schools are interested in recruiting former teachers like you, so that you can continue your teaching career with them.
+A return to teaching provides you with an opportunity to take greater control of your career to shape a role that suits your skills, ambition and situation. 
 
-A return to teaching provides you with an opportunity to take greater control of your career to shape a role that suits your skills, ambition and situation.
-
-Flexible working options can also help you start back in a way that works for you. 
-
-Read the [step by step guide](/jobseeker-guides/return-to-teaching-in-england/return-to-teaching-step-by-step) to support your return to teaching.
+Flexible working options vary between schools and roles. Check vacancy details and discuss your needs with the school, including whether induction, mentoring or a gradual transition could support your return. 
 
 ## Advice and support for returning teachers
 
-The Department for Education (DfE) has been taking action to help schools support teachers with:
+Explore these resources on workload, wellbeing and flexible working to help you prepare questions about how a prospective school supports its staff: 
 
 * [improving workload and wellbeing](https://www.gov.uk/guidance/improve-workload-and-wellbeing-for-school-staff)
 * [looking after their mental health](https://www.gov.uk/guidance/education-staff-wellbeing-charter)
 * enabling [flexible working opportunities](https://www.gov.uk/government/collections/flexible-working-resources-for-teachers-and-schools)
 
-## Other things to consider
+## Other things to consider when getting back into teaching
 
 Getting back into teaching provides you with a chance to consider other things like:
 
@@ -50,4 +48,4 @@ You may find it useful to know how to:
   * [check salaries and other benefits](https://getintoteaching.education.gov.uk/salaries-and-benefits)
   * [ensure your pension is up to date](https://www.teacherspensions.co.uk/members/working-life/deferring-your-pension/return-to-pensionable-service.aspx)
 
-Find out how to [return to teaching](/jobseeker-guides/return-to-teaching-in-england/return-to-teaching-step-by-step).
+Find out how to [return to teaching by visiting our step-by-step guide](https://teaching-vacancies.service.gov.uk/jobseeker-guides/return-to-teaching-in-england/return-to-teaching-step-by-step) and browse vacancies [here](https://teaching-vacancies.service.gov.uk/).
