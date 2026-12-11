@@ -213,6 +213,14 @@ RSpec.describe VacancyFilterQuery do
         end
       end
 
+      context "when organisation_types uses the legacy display text values" do
+        let(:filters) { { organisation_types: ["Local authority maintained schools", "FE Colleges"] } }
+
+        it "maps them to the current keys" do
+          expect(subject.map(&:job_title)).to contain_exactly(vacancy3.job_title, "College QTS", "College non QTS")
+        end
+      end
+
       context "when organisation_types is empty" do
         let(:filters) { {} }
 
