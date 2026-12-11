@@ -15,7 +15,7 @@ RSpec.describe "Jobseekers can create a job alert from a mailing campaign", reca
       let(:params) { { email: email_address } }
       let(:new_subscription) { Subscription.last }
 
-      it "passes a11y", :a11y do
+      it "passes a11y", :a11y, :stub_google_maps do
         expect(page).to be_axe_clean
       end
 
