@@ -20,6 +20,7 @@ class SubscriptionsController < ApplicationController
     @campaign = params[:campaign]
     # remember campaign in session so we can use it in the create action
     session[:campaign] = @campaign
+    session[:utm_parameters] = params.permit(:utm_source, :utm_medium, :utm_campaign)
 
     @form = Jobseekers::SubscriptionForm.new(search_criteria_params.merge(email))
     @organisation = nil
@@ -165,7 +166,10 @@ class SubscriptionsController < ApplicationController
       search_criteria: subscription.search_criteria,
       subscription_identifier: subscription.id,
     }
-    data[:utm_campaign] = params[:utm_campaign] if params[:utm_campaign].present?
+    utm_parameters = session.delete(:utm_parameters) || {}
+    %i[utm_campaign utm_source utm_medium].each do |utm_param|
+      data[utm_param] = utm_parameters[utm_param]
+    end
 
     event_data = {
       data: data,

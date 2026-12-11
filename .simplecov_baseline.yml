@@ -1298,10 +1298,10 @@ app/controllers/sitemap_controller.rb:
     missed: 0
 app/controllers/subscriptions_controller.rb:
   lines:
-    percent: 87.82
+    percent: 88.13
     missed: 14
   branches:
-    percent: 53.12
+    percent: 50.0
     missed: 15
 app/controllers/support_requests_controller.rb:
   lines:
