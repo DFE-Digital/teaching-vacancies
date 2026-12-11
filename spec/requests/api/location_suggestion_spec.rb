@@ -13,7 +13,7 @@ RSpec.describe "Api::LocationSuggestion" do
   end
 
   describe "GET /api/v1/location_suggestion/lon?format=json", json: true do
-    let(:location_suggestion) { double(LocationSuggestion) }
+    let(:location_suggestion) { instance_double(LocationSuggestion) }
 
     before do
       allow(LocationSuggestion).to receive(:new).with(location).and_return(location_suggestion)
@@ -39,16 +39,51 @@ RSpec.describe "Api::LocationSuggestion" do
       end
     end
 
+    context "when the action cache is on", :geocode, :stub_ordnance_survey do
+      let(:location) { "pla" }
+      let(:store) { ActiveSupport::Cache::MemoryStore.new }
+      let(:legacy_key) { "views/www.example.com/api/v1/location_suggestion/pla.json" }
+
+      around do |example|
+        previous = [ActionController::Base.perform_caching, ActionController::Base.cache_store]
+        ActionController::Base.perform_caching = true
+        ActionController::Base.cache_store = store
+        example.run
+        ActionController::Base.perform_caching, ActionController::Base.cache_store = previous
+      end
+
+      before do
+        allow(LocationSuggestion).to receive(:new).and_call_original
+      end
+
+      it "does not serve a response cached before Ordnance Survey, which may hold Google suggestions" do
+        store.write(legacy_key, { query: location, suggestions: ["Place Road, London"] }.to_json)
+
+        get api_location_suggestion_path(api_version: 1, location:), params: { format: :json }
+
+        expect(json[:suggestions]).not_to include("Place Road, London")
+        expect(store.exist?("#{legacy_key}?cache_version=#{Api::LocationSuggestionController::CACHE_VERSION}")).to be(true)
+      end
+
+      it "does not cache the response when Ordnance Survey fails" do
+        stub_request(:get, %r{api\.os\.uk/search/names/v1/find}).to_timeout
+
+        get api_location_suggestion_path(api_version: 1, location:), params: { format: :json }
+
+        expect(response).to have_http_status(:service_unavailable)
+        expect(store.instance_variable_get(:@data)).to be_empty
+      end
+    end
+
     context "location is 3 or more characters long" do
       let(:suggestions) { ["first playful place, UK", "second place, UK"] }
-      let(:matched_terms) { [%w[playful place], %w[place]] }
 
       subject do
         get api_location_suggestion_path(api_version: 1), params: { format: :json, location: location }
       end
 
       before do
-        allow(location_suggestion).to receive(:suggest_locations).and_return([suggestions, matched_terms])
+        allow(location_suggestion).to receive(:suggest_locations).and_return(suggestions)
       end
 
       it "returns status :ok" do
@@ -56,34 +91,18 @@ RSpec.describe "Api::LocationSuggestion" do
         expect(response).to have_http_status(:ok)
         expect(json[:query]).to eq(location)
         expect(json[:suggestions]).to eq(suggestions)
-        expect(json[:matched_terms]).to eq(matched_terms)
-      end
-    end
-
-    context "LocationSuggestion raises RequestError" do
-      before do
-        allow(location_suggestion).to receive(:suggest_locations).and_raise(LocationSuggestion::RequestError, "HTTP error")
       end
 
-      it "returns status :bad_request" do
-        get api_location_suggestion_path(api_version: 1), params: { format: :json, location: location }
+      context "when Ordnance Survey is unavailable, so the suggestions would be incomplete" do
+        before { allow(location_suggestion).to receive(:suggest_locations).and_raise(Geocoding::OrdnanceSurvey::Unavailable) }
 
-        expect(response).to have_http_status(:bad_request)
-        expect(json[:error]).to eq("HTTP error")
-      end
-    end
+        it "returns status :service_unavailable, which is not cached" do
+          subject
 
-    context "LocationSuggestion raises GooglePlacesAutocompleteError" do
-      before do
-        allow(location_suggestion).to receive(:suggest_locations)
-          .and_raise(LocationSuggestion::GooglePlacesAutocompleteError, "Google error")
-      end
-
-      it "returns status :bad_request" do
-        get api_location_suggestion_path(api_version: 1), params: { format: :json, location: location }
-
-        expect(response).to have_http_status(:bad_request)
-        expect(json[:error]).to eq("Google error")
+          expect(response).to have_http_status(:service_unavailable)
+          expect(json[:error]).to eq("Location suggestions are unavailable")
+          expect(json).not_to have_key(:suggestions)
+        end
       end
     end
   end
