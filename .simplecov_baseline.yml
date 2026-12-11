@@ -2446,10 +2446,10 @@ app/helpers/status_tag_helper.rb:
     missed: 0
 app/helpers/vacancies_helper.rb:
   lines:
-    percent: 95.2
+    percent: 95.42
     missed: 8
   branches:
-    percent: 91.89
+    percent: 92.3
     missed: 6
 app/helpers/vacancies_options_helper.rb:
   lines:
@@ -7591,10 +7591,10 @@ app/views/vacancies/campaign_landing_page.html.slim:
     missed: 12
 app/views/vacancies/index.html.slim:
   lines:
-    percent: 97.5
+    percent: 98.14
     missed: 1
   branches:
-    percent: 90.0
+    percent: 92.3
     missed: 2
 app/views/vacancies/listing/_banner.html.slim:
   lines:
@@ -7701,6 +7701,13 @@ app/views/vacancies/search/_filters.html.slim:
   branches:
     percent: 50.0
     missed: 7
+app/views/vacancies/search/_filters_toggle_button.html.slim:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
 app/views/vacancies/search/_job_roles_filters.html.slim:
   lines:
     percent: 100.0
