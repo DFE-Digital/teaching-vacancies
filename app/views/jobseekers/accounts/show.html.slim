@@ -2,30 +2,19 @@
 
 h1.govuk-heading-l = t(".page_title")
 
-.govuk-grid-row
-  .govuk-grid-column-full
-    h2.govuk-heading-m = t(".change_sign_in.heading")
-    p = t(".change_sign_in.description")
-    p = t(".change_sign_in.change_details_description")
-    ul.govuk-list.govuk-list--bullet
-      li = t(".data_to_change_in_govuk_one_login.email")
-      li = t(".data_to_change_in_govuk_one_login.password")
-      li = t(".data_to_change_in_govuk_one_login.security_codes")
-    p = govuk_link_to t(".change_details_link_text"), "https://home.account.gov.uk/settings"
+p.govuk-body = t(".lead_in")
 
-    h2.govuk-heading-m = t(".find_account_details.heading")
-    p = t(".find_account_details.paragraph1")
-    p = t(".find_account_details.paragraph2", link: govuk_link_to(t(".find_account_details.link_text"), new_jobseekers_request_account_transfer_email_path)).html_safe
-
-    h2.govuk-heading-m = t(".close_account")
-    p = t(".close_account_explanation")
-
-    p = govuk_link_to t(".close_account"), jobseekers_confirm_destroy_account_path
-
-    h2.govuk-heading-m = t(".email_preferences.heading")
-    p = t(".email_preferences.description")
-    ul.govuk-list.govuk-list--bullet
-      li = t(".email_preferences.website_updates")
-      li = t(".email_preferences.tips_to_find_a_job")
-    p = t(".email_preferences.choose_to_only")
-    p = govuk_link_to t(".email_preferences.link"), edit_jobseekers_account_email_preferences_path
+ul.govuk-list
+  = render "shared/account_section", icon: "applications", path: jobseekers_job_applications_path,
+                                     link_text: t(".applications.link"), description: t(".applications.description")
+  = render "shared/account_section", icon: "saved-jobs", path: jobseekers_saved_jobs_path,
+                                     link_text: t(".saved_jobs.link"), description: t(".saved_jobs.description")
+  = render "shared/account_section", icon: "job-alerts", path: jobseekers_subscriptions_path,
+                                     link_text: t(".job_alerts.link"), description: t(".job_alerts.description")
+  = render "shared/account_section", icon: "notifications", path: jobseekers_notifications_path,
+                                     link_text: t(".notifications.link_with_count_html", count: @unread_notifications_count),
+                                     description: t(".notifications.description")
+  = render "shared/account_section", icon: "profile", path: jobseekers_profile_path,
+                                     link_text: t(".profile.link"), description: t(".profile.description")
+  = render "shared/account_section", icon: "help", path: help_jobseekers_account_path,
+                                     link_text: t(".help.link"), description: t(".help.description")

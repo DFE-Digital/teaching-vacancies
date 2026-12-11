@@ -15,7 +15,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
       let(:organisation) { create(:school) }
       let(:school_website_url) { "https://www.this-is-a-test-url.example.com" }
 
-      before { click_link I18n.t("nav.organisation_profile", name: organisation.name) }
+      before { click_link I18n.t("nav.profile"), match: :first }
 
       it "allows the publisher to edit the school's website" do
         within("div.govuk-summary-list__row#website") do
@@ -43,7 +43,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
       let(:new_school_website_url) { "https://www.this-is-a-new-test-url-for-a-school.example.com" }
 
       before do
-        click_link I18n.t("nav.organisation_profile", name: organisation.name)
+        click_link I18n.t("nav.profile"), match: :first
         # wait for page load
         find ".govuk-notification-banner"
         find ".govuk-footer"
@@ -103,7 +103,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
       let(:organisation) { create(:school) }
       let(:school_description) { "A lovely place" }
 
-      before { click_link I18n.t("nav.organisation_profile", name: organisation.name) }
+      before { click_link I18n.t("nav.profile"), match: :first }
 
       it "renders rich text formatting in the description" do
         organisation.update!(description: "<strong>Bold text</strong> and <em>italic text</em>")
@@ -141,7 +141,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
       let(:new_trust_description) { "A lovely trust" }
       let(:new_school_description) { "A lovely school" }
 
-      before { click_link I18n.t("nav.organisation_profile", name: organisation.name) }
+      before { click_link I18n.t("nav.profile"), match: :first }
 
       it "allows the publisher to edit the trust's description" do
         within("div.govuk-summary-list__row#description") do
@@ -188,7 +188,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
       let(:organisation) { create(:school) }
       let(:school_email) { "me@home.com" }
 
-      before { click_link I18n.t("nav.organisation_profile", name: organisation.name) }
+      before { click_link I18n.t("nav.profile"), match: :first }
 
       it "allows the publisher to edit the school's email" do
         within("div.govuk-summary-list__row#email") do
@@ -213,7 +213,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
       let(:new_trust_email) { "me@trust.com" }
       let(:new_school_email) { "me@school.com" }
 
-      before { click_link I18n.t("nav.organisation_profile", name: organisation.name) }
+      before { click_link I18n.t("nav.profile"), match: :first }
 
       it "allows the publisher to edit the trust's email" do
         within("div.govuk-summary-list__row#email") do
@@ -254,7 +254,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
       let(:organisation) { create(:school) }
       let(:school_safeguarding_information) { "A very safe school" }
 
-      before { click_link I18n.t("nav.organisation_profile", name: organisation.name) }
+      before { click_link I18n.t("nav.profile"), match: :first }
 
       it "allows the publisher to edit the school's safeguarding information" do
         within("div.govuk-summary-list__row#safeguarding_information") do
@@ -279,7 +279,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
       let(:new_trust_safeguarding_information) { "This trust is very safe" }
       let(:new_school_safeguarding_information) { "This school is very safe" }
 
-      before { click_link I18n.t("nav.organisation_profile", name: organisation.name) }
+      before { click_link I18n.t("nav.profile"), match: :first }
 
       it "allows the publisher to edit the trust's safeguarding information" do
         within("div.govuk-summary-list__row#safeguarding_information") do
@@ -320,7 +320,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
     let(:image_file_name) { "blank_image.png" }
 
     before do
-      click_link I18n.t("nav.organisation_profile", name: organisation.name)
+      click_link I18n.t("nav.profile"), match: :first
     end
 
     it "allows the publisher to edit the organisation's logo" do
@@ -345,7 +345,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
     let(:image_file_name) { "blank_image.png" }
 
     before do
-      click_link I18n.t("nav.organisation_profile", name: organisation.name)
+      click_link I18n.t("nav.profile"), match: :first
     end
 
     it "allows the publisher to delete the organisation's logo" do
@@ -369,7 +369,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
     let(:image_file_name) { "blank_image.png" }
 
     before do
-      click_link I18n.t("nav.organisation_profile", name: organisation.name)
+      click_link I18n.t("nav.profile"), match: :first
     end
 
     it "allows the publisher to edit the organisation's photo" do
@@ -394,7 +394,7 @@ RSpec.describe "Publishers can manage an organisation or school profile" do
     let(:image_file_name) { "blank_image.png" }
 
     before do
-      click_link I18n.t("nav.organisation_profile", name: organisation.name)
+      click_link I18n.t("nav.profile"), match: :first
     end
 
     it "allows the publisher to delete the organisation's photo" do

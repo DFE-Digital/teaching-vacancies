@@ -1,0 +1,8 @@
+/# locals: (icon:, link_text:, path:, description:)
+
+li class="govuk-section-break govuk-section-break--visible govuk-!-padding-top-3 govuk-!-padding-bottom-3"
+  .account-section
+    span class="icon account-section__icon account-section__icon--#{icon}"
+    div
+      h2.govuk-body class="govuk-!-margin-bottom-1" = govuk_link_to link_text, path
+      p.govuk-body class="govuk-!-margin-bottom-0" = description

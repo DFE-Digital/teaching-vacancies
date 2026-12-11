@@ -121,6 +121,9 @@ RSpec.describe "Publishers can filter vacancies in their dashboard" do
       check school1.name
       click_on I18n.t("buttons.save_and_continue")
 
+      expect(page).to have_css("h1", text: I18n.t("publishers.your_accounts.show.page_title"))
+      click_link I18n.t("nav.manage_jobs"), match: :first
+
       expect(page).to have_content("#{school1.name} (1)")
       expect(page).to_not have_content(school2.name)
       expect(page).to_not have_content(school1_draft_vacancy.job_title)

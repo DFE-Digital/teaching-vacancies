@@ -4,11 +4,17 @@ RSpec.describe "Jobseekers can sign in to their account" do
   context "when signing in an existing jobseeker already linked to a one login account" do
     let(:jobseeker) { create(:jobseeker) }
 
-    scenario "signs in the jobseeker and send them back to their applications page" do
+    scenario "signs in the jobseeker and sends them to their account page" do
       sign_in_jobseeker_govuk_one_login(jobseeker, navigate: true)
-      expect(page.current_path).to eq(jobseekers_job_applications_path)
-      expect(page).to have_css("h1", text: I18n.t("jobseekers.job_applications.index.page_title"))
+      expect(page.current_path).to eq(jobseekers_account_path)
+      expect(page).to have_css("h1", text: I18n.t("jobseekers.accounts.show.page_title"))
       expect(page).to have_link(text: I18n.t("nav.sign_out"))
+    end
+
+    scenario "can go to their saved jobs from their account page" do
+      sign_in_jobseeker_govuk_one_login(jobseeker, navigate: true)
+      click_link I18n.t("jobseekers.accounts.show.saved_jobs.link")
+      expect(page).to have_current_path(jobseekers_saved_jobs_path)
     end
   end
 
@@ -17,8 +23,8 @@ RSpec.describe "Jobseekers can sign in to their account" do
 
     it "allows them to sign in and reactivates their account" do
       sign_in_jobseeker_govuk_one_login(jobseeker, navigate: true)
-      expect(page.current_path).to eq(jobseekers_job_applications_path)
-      expect(page).to have_css("h1", text: I18n.t("jobseekers.job_applications.index.page_title"))
+      expect(page.current_path).to eq(jobseekers_account_path)
+      expect(page).to have_css("h1", text: I18n.t("jobseekers.accounts.show.page_title"))
       expect(page).to have_link(text: I18n.t("nav.sign_out"))
       expect(jobseeker.reload.account_closed_on).to be_nil
     end

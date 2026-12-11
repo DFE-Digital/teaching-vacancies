@@ -1,5 +1,8 @@
 - content_for :page_title_prefix, t(".page_title")
 
+- content_for :breadcrumbs do
+  = account_breadcrumbs t("jobseekers.accounts.show.saved_jobs.link")
+
 - if @saved_jobs.any?
   - content_for :skip_links do
     = govuk_skip_link(href: "#vacancy-results", text: t(".skip_link"))

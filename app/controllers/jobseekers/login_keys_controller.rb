@@ -21,7 +21,7 @@ class Jobseekers::LoginKeysController < AuthenticationController
       @login_key.destroy!
       sign_in(@jobseeker)
       trigger_jobseeker_sign_in_event(:success)
-      redirect_to jobseeker_root_path
+      redirect_to jobseekers_account_path
     else
       render(:new)
     end
@@ -43,7 +43,7 @@ class Jobseekers::LoginKeysController < AuthenticationController
   def redirect_signed_in_jobseekers
     return unless jobseeker_signed_in? && current_jobseeker.present?
 
-    redirect_to jobseeker_root_path
+    redirect_to jobseekers_account_path
   end
 
   def redirect_for_one_login_authentication

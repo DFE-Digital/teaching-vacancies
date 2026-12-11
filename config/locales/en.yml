@@ -51,6 +51,7 @@ en:
     job_applications: My applications
     jobs: Search results
     teaching_assistant: Teaching assistant jobs
+    your_account: Your account
 
   date:
     formats:
@@ -137,8 +138,8 @@ en:
     manage_jobs: Manage jobs
     messages: Messages
     manage_settings: Manage settings
+    profile: Profile
     school_profile: School profile
-    organisation_profile: "%{name} profile"
     notifications_html:
       zero: Notifications
       one: Notifications <span class="count-badge">%{count}<span class="govuk-visually-hidden"> unread</span></span>
@@ -156,7 +157,6 @@ en:
     support_user_dashboard: Support dashboard
     support_user_return_to_service: Return to Teaching Vacancies
     your_account: Your account
-    your_profile: Your profile
 
   number:
     currency:
