@@ -38,7 +38,6 @@ class LandingPage
     @hidden_filters = criteria[:hidden_filters] || []
   end
 
-  # simplecov:disable
   def count
     @count ||= Rails.cache.fetch(
       cache_key,
@@ -52,7 +51,6 @@ class LandingPage
       end
     end
   end
-  # simplecov:enable
 
   def name
     I18n.t(:name, **translation_args).html_safe
