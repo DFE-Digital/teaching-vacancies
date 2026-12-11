@@ -126,7 +126,7 @@ RSpec.describe VacanciesHelper do
         let(:errors) { ["test error"] }
 
         it "returns the correct page title" do
-          expect(subject).to eq("Error: Job title - Change job listing")
+          expect(subject).to eq("Error: Job title - Change job listing - Teaching Vacancies - GOV.UK")
         end
       end
 
@@ -134,7 +134,7 @@ RSpec.describe VacanciesHelper do
         let(:errors) { [] }
 
         it "returns the correct page title" do
-          expect(subject).to eq("Job title - Change job listing")
+          expect(subject).to eq("Job title - Change job listing - Teaching Vacancies - GOV.UK")
         end
       end
     end
@@ -146,7 +146,7 @@ RSpec.describe VacanciesHelper do
         let(:errors) { ["test error"] }
 
         it "returns the correct page title" do
-          expect(subject).to eq("Error: Job title - Create job listing")
+          expect(subject).to eq("Error: Job title - Create job listing - Teaching Vacancies - GOV.UK")
         end
       end
 
@@ -154,7 +154,7 @@ RSpec.describe VacanciesHelper do
         let(:errors) { [] }
 
         it "returns the correct page title" do
-          expect(subject).to eq("Job title - Create job listing")
+          expect(subject).to eq("Job title - Create job listing - Teaching Vacancies - GOV.UK")
         end
       end
     end
