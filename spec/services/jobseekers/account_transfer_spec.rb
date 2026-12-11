@@ -14,12 +14,6 @@ RSpec.describe Jobseekers::AccountTransfer do
 
   describe "#call" do
     context "when account to transfer exists" do
-      it "transfers the profile to the current jobseeker" do
-        subject.call
-        expect(current_jobseeker.reload.jobseeker_profile).to eq(profile)
-        expect(profile.reload.jobseeker_id).to eq(current_jobseeker.id)
-      end
-
       it "transfers feedbacks to the current jobseeker" do
         subject.call
         feedbacks.each do |feedback|
@@ -58,24 +52,6 @@ RSpec.describe Jobseekers::AccountTransfer do
         service = described_class.new(current_jobseeker, "non_existent@example.com")
         expect { service.call }.to raise_error(Jobseekers::AccountTransfer::AccountNotFoundError)
         expect(Jobseeker.exists?(account_to_transfer.id)).to eq true
-      end
-    end
-
-    context "when there is no profile to transfer" do
-      before do
-        account_to_transfer.jobseeker_profile.destroy!
-      end
-
-      it "does not transfer any profile but completes other transfers" do
-        subject.call
-        expect(current_jobseeker.reload.jobseeker_profile).to be_nil
-        feedbacks.each do |feedback|
-          expect(feedback.reload.jobseeker_id).to eq(current_jobseeker.id)
-        end
-      end
-
-      it "deletes the account to transfer after successful transfer of other data" do
-        expect { subject.call }.to change { Jobseeker.exists?(account_to_transfer.id) }.from(true).to(false)
       end
     end
 

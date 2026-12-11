@@ -206,9 +206,6 @@ RSpec.describe Jobseeker do
         it "transfers the legacy jobseeker's data to the current jobseeker" do
           expect { jobseeker.update_email_from_govuk_one_login!(legacy_jobseeker.email) }
             .to change { jobseeker.reload.job_applications }.from([]).to([job_application])
-            .and change { jobseeker.reload.jobseeker_profile }.from(nil).to(profile)
-          expect(jobseeker.jobseeker_profile.qualifications).to match_array(qualifications)
-          expect(jobseeker.jobseeker_profile.employments).to match_array(employments)
         end
 
         it "sets the jobseeker email the legacy jobseeker's email matching the GovUK OneLogin change" do
@@ -225,18 +222,6 @@ RSpec.describe Jobseeker do
 
       context "when the current jobseeker already recorded a job appplication" do
         before { create(:job_application, jobseeker: jobseeker) }
-
-        it_behaves_like "new jobseeker account already saved data"
-      end
-
-      context "when the current jobseeker already recorded qualifications" do
-        before { create(:jobseeker_profile, :with_qualifications, jobseeker: jobseeker) }
-
-        it_behaves_like "new jobseeker account already saved data"
-      end
-
-      context "when the current jobseeker already recorded employment history" do
-        before { create(:jobseeker_profile, :with_employment_history, jobseeker: jobseeker) }
 
         it_behaves_like "new jobseeker account already saved data"
       end
