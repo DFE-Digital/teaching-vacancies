@@ -346,17 +346,17 @@ app/components/tvs_classes_component.rb:
     missed: 0
 app/components/vacancy_form_page_heading_component.rb:
   lines:
-    percent: 90.9
+    percent: 91.66
     missed: 2
   branches:
-    percent: 30.0
+    percent: 41.66
     missed: 7
 app/components/vacancy_form_page_heading_component/vacancy_form_page_heading_component.html.slim:
   lines:
     percent: 100.0
     missed: 0
   branches:
-    percent: 66.66
+    percent: 75.0
     missed: 4
 app/controllers/api/application_controller.rb:
   lines:
@@ -2446,7 +2446,7 @@ app/helpers/status_tag_helper.rb:
     missed: 0
 app/helpers/vacancies_helper.rb:
   lines:
-    percent: 95.2
+    percent: 95.18
     missed: 8
   branches:
     percent: 91.89
