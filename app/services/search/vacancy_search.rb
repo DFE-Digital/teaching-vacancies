@@ -43,10 +43,6 @@ module Search
       @vacancies ||= scope
     end
 
-    def total_count
-      @total_count ||= vacancies.size
-    end
-
     def scope_without_location
       scope = @scope.includes(:organisations)
       scope = scope.in_organisation_ids(organisation.all_organisation_ids) if organisation

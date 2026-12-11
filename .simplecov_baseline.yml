@@ -4231,8 +4231,8 @@ app/services/search/similar_jobs.rb:
     missed: 0
 app/services/search/vacancy_search.rb:
   lines:
-    percent: 97.43
-    missed: 1
+    percent: 100.0
+    missed: 0
   branches:
     percent: 100.0
     missed: 0
