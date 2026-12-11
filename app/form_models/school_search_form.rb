@@ -37,6 +37,10 @@ class SchoolSearchForm < OrganisationSearchForm
     %w[faith_school special_school].map { |school_type| [school_type, I18n.t("organisations.filters.#{school_type}")] }
   end
 
+  def organisation_types=(value)
+    super(VacancyFilterQuery.map_legacy_organisation_types(Array(value)))
+  end
+
   def assign_attributes(new_attributes)
     if new_attributes.respond_to?(:permitted?) && !new_attributes.permitted?
       new_attributes = new_attributes.permit(*self.class.strong_params_args)

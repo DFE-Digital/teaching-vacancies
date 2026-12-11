@@ -22,6 +22,11 @@ class VacancyFilterQuery
   }.freeze
 
   class << self
+    # Keeps job alerts and bookmarked searches saved with the old display text values working.
+    def map_legacy_organisation_types(organisation_types)
+      organisation_types.map { |organisation_type| LEGACY_ORGANISATION_TYPES.fetch(organisation_type, organisation_type) }
+    end
+
     def call(scope, filters)
       job_roles_scope = job_roles_filters(filters)
       scopes = FILTERS.slice(*filters.keys)
@@ -71,11 +76,6 @@ class VacancyFilterQuery
       end
 
       Vacancy.joins(organisation_vacancies: :organisation).where(organisations: { school_type: selected_school_types }).distinct
-    end
-
-    # Keeps job alerts and bookmarked searches saved with the old display text values working.
-    def map_legacy_organisation_types(organisation_types)
-      organisation_types.map { |organisation_type| LEGACY_ORGANISATION_TYPES.fetch(organisation_type, organisation_type) }
     end
 
     def school_type_filters(school_types)
