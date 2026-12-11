@@ -185,8 +185,8 @@ RSpec.describe VacancyFilterQuery do
     end
 
     context "when organisation_types filter is selected" do
-      context "when organisation_types == ['Academy']" do
-        let(:filters) { { organisation_types: ["Academy"] } }
+      context "when organisation_types == ['academy']" do
+        let(:filters) { { organisation_types: ["academy"] } }
 
         it "will return vacancies associated with academies and free schools" do
           expect(subject)
@@ -197,19 +197,27 @@ RSpec.describe VacancyFilterQuery do
         end
       end
 
-      context "when organisation_types == ['Local authority maintained schools']" do
-        let(:filters) { { organisation_types: ["Local authority maintained schools"] } }
+      context "when organisation_types == ['local_authority']" do
+        let(:filters) { { organisation_types: ["local_authority"] } }
 
         it "will return vacancies associated with local authority maintained schools" do
           expect(subject).to contain_exactly(vacancy3)
         end
       end
 
-      context "when organisation_types == ['FE Colleges']" do
-        let(:filters) { { organisation_types: ["FE Colleges"] } }
+      context "when organisation_types == ['fe_colleges']" do
+        let(:filters) { { organisation_types: ["fe_colleges"] } }
 
         it "will return vacancies associated with colleges" do
           expect(subject.map(&:job_title)).to contain_exactly("College QTS", "College non QTS")
+        end
+      end
+
+      context "when organisation_types uses the legacy display text values" do
+        let(:filters) { { organisation_types: ["Local authority maintained schools", "FE Colleges"] } }
+
+        it "maps them to the current keys" do
+          expect(subject.map(&:job_title)).to contain_exactly(vacancy3.job_title, "College QTS", "College non QTS")
         end
       end
 
@@ -250,8 +258,8 @@ RSpec.describe VacancyFilterQuery do
         end
       end
 
-      context "when organisation_types includes both 'Academy' and 'Local authority maintained schools'" do
-        let(:filters) { { organisation_types: ["Academy", "Local authority maintained schools"] } }
+      context "when organisation_types includes both 'academy' and 'local_authority'" do
+        let(:filters) { { organisation_types: ["academy", "local_authority"] } }
 
         it "will return vacancies associated with local authority maintained schools, academies and free schools" do
           expect(subject)
