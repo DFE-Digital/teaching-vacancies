@@ -10,7 +10,7 @@ section.search.home-hero class="govuk-!-padding-4 govuk-!-margin-bottom-6" aria-
           hint: { text: t(".keyword_hint") },
           autocomplete: "off"
       .govuk-grid-column-one-half
-        = render "vacancies/search/location", f: f, label_text: t(".location_label"), hint_text: t(".location_hint"), label_size: "m"
+        = render "vacancies/search/location", f: f, point_coordinates: point_coordinates, label_text: t(".location_label"), hint_text: t(".location_hint"), label_size: "m"
         = render "vacancies/search/current_location", target: "location-field"
     = f.govuk_submit t("buttons.search"), class: "govuk-!-margin-top-4"
 

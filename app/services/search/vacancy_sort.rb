@@ -5,19 +5,12 @@ class Search::VacancySort < RecordSort
     super
   end
 
+  # defaults to the first option
   def options
     if location.present?
       [distance_option, publish_on_desc_option, closing_date_asc_option]
     else
       [closing_date_asc_non_default_option, publish_on_desc_option]
-    end
-  end
-
-  def default_sort_option
-    if location.present?
-      distance_option
-    else
-      closing_date_asc_non_default_option
     end
   end
 

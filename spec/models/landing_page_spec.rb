@@ -5,13 +5,13 @@ require "rails_helper"
 RSpec.describe LandingPage do
   subject(:landing_page) { described_class["part-time-potions-and-sorcery-teacher-jobs"] }
 
-  let(:search) { instance_double(Search::VacancySearch, total_count: 42) }
+  let(:search) { instance_double(Search::VacancySearch, vacancies: build_stubbed_list(:vacancy, 42)) }
 
   before do
     allow(Search::VacancySearch)
       .to receive(:new)
-      .with(hash_including(working_patterns: %w[part_time], subjects: %w[Potions Sorcery]))
-      .and_return(search)
+            .with(hash_including(working_patterns: %w[part_time], subjects: %w[Potions Sorcery]))
+            .and_return(search)
   end
 
   describe ".exists?" do
