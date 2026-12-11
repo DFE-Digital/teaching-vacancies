@@ -13,6 +13,8 @@ class SubscriptionsController < ApplicationController
     session[:subscription_autopopulated] = has_search_criteria
     @form = Jobseekers::SubscriptionForm.new(has_search_criteria ? search_criteria_params : {})
     @organisation = Organisation.friendly.find(search_criteria_params[:organisation_slug]) if organisation_job_alert?
+    session.delete(:campaign)
+    session.delete(:utm_parameters)
   end
 
   def campaign
