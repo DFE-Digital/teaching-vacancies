@@ -40,7 +40,7 @@
               h2 class="govuk-heading-m govuk-!-margin-bottom-3 govuk-!-margin-top-1" = sorted_by_string
             div class="right"
               = render "vacancies/search/sort", form: @form, vacancies_search: @vacancies_search, vacancies: @vacancies, display: "inline-dropdown"
-          - if @form.location
+          - if @form.location.present?
             p = "Jobs in or near #{@form.location}"
           .govuk-grid-row
             .govuk-grid-column-full
