@@ -17,7 +17,6 @@ RSpec.describe "vacancies/index" do
   let(:pagy) { pagy_array([vacancy]).first }
 
   before do
-    # allow(sort).to receive(:many?).and_return(false)
     allow(vacancies_search).to receive(:vacancies) { vacancies }
     assign :form, form
     assign :vacancies_search, vacancies_search
