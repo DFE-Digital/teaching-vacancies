@@ -5,6 +5,8 @@ RSpec.describe "Subscriptions" do
   let(:vacancy) { create(:vacancy, organisations: [build(:school)]) }
 
   describe "GET #new" do
+    let(:email) { Faker::Internet.email }
+
     context "with search criteria pre-populated" do
       it "sets subscription_autopopulated in the session so we can track it with subscription events" do
         get new_subscription_path(search_criteria: { keyword: "value" })
@@ -21,18 +23,6 @@ RSpec.describe "Subscriptions" do
       end
     end
 
-    context "when containing campaign parameters" do
-      let(:params) { { "email_contact" => "user@example.com", email_postcode: "SW12JP" } }
-
-      it "renders the template for the campaign users with pre-filled values" do
-        get(new_subscription_path, params:)
-
-        expect(response).to render_template("subscriptions/campaign/new")
-        expect(response.body).to include("user@example.com")
-                             .and include("SW12JP")
-      end
-    end
-
     context "when hit via the nqt job alerts url" do
       before { get "/sign-up-for-NQT-job-alerts" }
 
@@ -42,12 +32,42 @@ RSpec.describe "Subscriptions" do
     end
 
     context "when hit via the ECT job alerts url" do
-      let(:params) { { "ect_job_alert" => true, "search_criteria" => { "ect_statuses" => ["ect_suitable"] } } }
+      let(:params) { { email_contact: email, ect_job_alert: true, search_criteria: { "ect_statuses" => ["ect_suitable"] } } }
 
-      before { get ect_job_alerts_path }
+      before { get ect_job_alerts_path(params: { email_contact: email }) }
 
       it "includes the correct parameters" do
-        expect(request.parameters).to include(params)
+        expect(request.parameters.symbolize_keys.except(:controller, :action)).to eq(params)
+      end
+    end
+
+    context "when specifying ect settings" do
+      let(:params) do
+        { email_contact: email,
+          email_ect: "ect_suitable",
+          ect_job_alert: true,
+          search_criteria: { "ect_statuses" => ["ect_suitable"] } }
+      end
+
+      before { get ect_job_alerts_path(params: { email_contact: email, email_ect: "ect_suitable" }) }
+
+      it "includes the correct parameters" do
+        expect(request.parameters.symbolize_keys.except(:controller, :action)).to eq(params)
+      end
+    end
+
+    context "when hit via the FE job alerts url" do
+      let(:params) do
+        { email: email,
+          campaign: :fe_job_alert,
+          search_criteria: { "ect_statuses" => ["qts_not_needed"],
+                             "phases" => ["sixth_form_or_college"] } }
+      end
+
+      before { get fe_job_alerts_path(params: { email: email }) }
+
+      it "includes the correct parameters" do
+        expect(request.parameters.symbolize_keys.except(:controller, :action)).to eq(params)
       end
     end
   end

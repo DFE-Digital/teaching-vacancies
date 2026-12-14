@@ -10,7 +10,7 @@
     = f.hidden_field :organisation_slug, value: @organisation.slug
 
   .subscription-criteria
-    = render "fields", f: f
+    = render "fields", f: f, show_phases: true
 
   = govuk_details summary_text: t("subscriptions.unsubscribe.guidance.heading"), text: t("subscriptions.unsubscribe.guidance.body")
 

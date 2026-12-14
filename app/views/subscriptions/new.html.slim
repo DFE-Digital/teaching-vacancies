@@ -8,7 +8,7 @@
         h1.govuk-heading-l class="govuk-!-margin-top-4 govuk-!-padding-top-6"
           = t("subscriptions.new.banner.title")
       .govuk-grid-column-one-half
-        - if @fe_job_alert
+        - if @campaign == :fe_job_alert
           = image_tag("fe_job_alert_banner.jpg", size: "450x300", alt: "A teacher working with a further education student.")
         - else
           = image_tag("subscription_campaign_banner.jpg", size: "450x300", alt: "A teacher in a class with pupils.")
@@ -25,7 +25,7 @@
         = f.hidden_field :organisation_slug, value: @organisation.slug
 
       .subscription-criteria
-        = render "fields", f: f
+        = render "fields", f: f, show_phases: @campaign != :fe_job_alert
 
       = govuk_details summary_text: t("subscriptions.unsubscribe.guidance.heading"), text: t("subscriptions.unsubscribe.guidance.body")
 
