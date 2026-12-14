@@ -6,6 +6,8 @@ class Qualification < ApplicationRecord
   accepts_nested_attributes_for :qualification_results
   has_encrypted :finished_studying_details
 
+  include EncryptedFieldsPlaintextMirror
+
   SECONDARY_QUALIFICATIONS = %w[gcse as_level a_level].freeze
 
   enum :category, { gcse: 0, as_level: 1, a_level: 2, undergraduate: 4, postgraduate: 5, other: 6 }

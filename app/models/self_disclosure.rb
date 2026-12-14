@@ -11,6 +11,8 @@ class SelfDisclosure < ApplicationRecord
                 :true_and_complete,
                 :agreed_for_information_sharing, type: :boolean
 
+  include EncryptedFieldsPlaintextMirror
+
   validates :self_disclosure_request_id, uniqueness: true
 
   def self.find_or_create_by_and_prefill!(job_application)

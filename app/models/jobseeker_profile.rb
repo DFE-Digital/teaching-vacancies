@@ -19,6 +19,8 @@ class JobseekerProfile < ApplicationRecord
 
   has_encrypted :teacher_reference_number
 
+  include EncryptedFieldsPlaintextMirror
+
   has_rich_text :about_you_richtext
 
   validates :about_you_richtext, presence: true, on: :about_you
