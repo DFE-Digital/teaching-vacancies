@@ -69,6 +69,12 @@ class EncryptedFields::Backfill
   def write(record, stale)
     columns_to_set = stale.to_h { |field, value| ["#{field}_plaintext", value] }
 
+    # What the WHERE must match: this record's id, plus the encrypted value of each field we are
+    # about to fix, exactly as we read it a moment ago. For example:
+    #   { "id" => 42, "name_ciphertext" => "abc..." }
+    # If a user saves a new name in between, `name_ciphertext` changes, the WHERE matches no row
+    # and nothing is written. Only the fields we are fixing are checked, so a save to an unrelated
+    # field does not stop the backfill.
     record_as_we_read_it = { model.primary_key => record.id }
     stale.each_key do |field|
       ciphertext = model.ciphertext_column(field)
