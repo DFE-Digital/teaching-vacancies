@@ -23,6 +23,23 @@ RSpec.describe EncryptedFields::Backfill do
     expect(result).to have_attributes(updated: 0, already_in_step: 1)
   end
 
+  it "changes nothing except the wrong copies of the records that need them" do
+    described_class.new(model).call
+    untouched = create(:referee)
+    described_class.new(model).call
+    Referee.where(id: referee.id).update_all(name_plaintext: nil)
+    rows = -> { Referee.connection.select_all(Referee.unscoped.order(:id).to_sql).index_by { |row| row["id"] } }
+    before = rows.call
+
+    result
+    after = rows.call
+
+    expect(after[untouched.id]).to eq(before[untouched.id])
+    changed_columns = after[referee.id].keys.reject { |column| after[referee.id][column] == before[referee.id][column] }
+    expect(changed_columns).to eq(%w[name_plaintext])
+    expect(after[referee.id]["name_plaintext"]).to eq("Alex Example")
+  end
+
   it "does not change updated_at or send anything to DfE Analytics", :dfe_analytics do
     # a normal update is sent, so the expectation below can fail
     expect { referee.reload.update!(relationship: "Mentor") }.to have_enqueued_job(DfE::Analytics::SendEvents)

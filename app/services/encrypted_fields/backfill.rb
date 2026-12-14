@@ -49,13 +49,32 @@ class EncryptedFields::Backfill
     result.failed_ids << record.id
   end
 
-  # The WHERE also requires the ciphertext of each field we write to be unchanged since we read it.
-  # If a user changed a field in the meantime, we would otherwise write the old value over the
-  # newer copy their save made.
+  # Fixes the wrong copies of ONE record, and nothing else. For a referee whose name copy is
+  # missing, this runs exactly one statement:
+  #
+  #   UPDATE referees
+  #   SET    name_plaintext = 'Alex'              -- only the copies that are wrong
+  #   WHERE  id = 42                              -- only this record
+  #   AND    name_ciphertext = '<as we read it>'  -- only if nobody has changed it since
+  #
+  # It is `update_all` so that no callbacks run, `updated_at` stays as it is and DfE Analytics
+  # hears nothing. `update_all` does not skip anything else: it writes whatever it is given, which
+  # is why it is given a hash built only from `_plaintext` column names.
+  #
+  # The last condition is what makes it safe to run while the service is live. If a user saved
+  # this field after we read it, the ciphertext no longer matches, nothing is written, and the
+  # caller counts the record as changed while we ran. We never overwrite a newer copy.
+  #
+  # Returns the number of rows written: 1, or 0 if the record changed (or was deleted).
   def write(record, stale)
-    copies = stale.transform_keys { |field| "#{field}_plaintext" }
-    ciphertexts = stale.keys.map { |field| model.ciphertext_column(field) }
+    columns_to_set = stale.to_h { |field, value| ["#{field}_plaintext", value] }
 
-    model.unscoped.where(record.slice(model.primary_key, *ciphertexts)).update_all(copies)
+    record_as_we_read_it = { model.primary_key => record.id }
+    stale.each_key do |field|
+      ciphertext = model.ciphertext_column(field)
+      record_as_we_read_it[ciphertext] = record[ciphertext]
+    end
+
+    model.unscoped.where(record_as_we_read_it).update_all(columns_to_set)
   end
 end
