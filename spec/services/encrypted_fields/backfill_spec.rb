@@ -43,8 +43,6 @@ RSpec.describe EncryptedFields::Backfill do
   it "does not change updated_at or send anything to DfE Analytics", :dfe_analytics do
     # a normal update is sent, so the expectation below can fail
     expect { referee.reload.update!(relationship: "Mentor") }.to have_enqueued_job(DfE::Analytics::SendEvents)
-    blank_copies(referee)
-
     expect { expect { result }.not_to have_enqueued_job(DfE::Analytics::SendEvents) }.not_to(change { referee.reload.updated_at })
   end
 

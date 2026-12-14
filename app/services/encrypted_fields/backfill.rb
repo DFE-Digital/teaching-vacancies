@@ -52,7 +52,7 @@ class EncryptedFields::Backfill
   # Fixes the wrong copies of ONE record, and nothing else. For a referee whose name copy is
   # missing, this runs exactly one statement:
   #
-  #   UPDATE referees
+  #   UPDATE references
   #   SET    name_plaintext = 'Alex'              -- only the copies that are wrong
   #   WHERE  id = 42                              -- only this record
   #   AND    name_ciphertext = '<as we read it>'  -- only if nobody has changed it since
