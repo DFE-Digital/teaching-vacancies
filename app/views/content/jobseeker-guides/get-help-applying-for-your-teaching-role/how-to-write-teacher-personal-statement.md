@@ -106,27 +106,6 @@ You could include:
 * pastoral support – mentoring learners, helping with tutorial activities, or supporting wellbeing initiatives
 * community engagement – coordinating charity events, cultural celebrations or workshops with parents
 
-## If you're returning to teaching after a break
-If you’re thinking about returning to teaching after a break, support is available. 
-
-If you want to return to teaching in a primary or secondary school in England, you could be eligible for a [return to teaching adviser](https://getintoteaching.education.gov.uk/landing/return-to-teaching-advisers).
-
-If you’re interested in teaching in further education, you can get support from an [FE adviser](https://www.teachinfurthereducation.education.gov.uk/talk-to-an-advisor).
-
-If you want to return to teaching in a primary or secondary school, an adviser can help you:
-
-* [get classroom experience](https://teaching-vacancies.service.gov.uk/jobseeker-guides/return-to-teaching-in-england/find-classroom-experience)
-* find teaching jobs
-* apply and interview for jobs
-
-If you’re interested in teaching in further education, an adviser can help you:
-
-* understand if FE teaching is right for you
-* assess whether your experience is a good fit
-* understand training and funding options
-* create a strong application and improve your chances of securing an interview
-* prepare for interview
-
 <form class="button_to" method="get" action="/jobs">
     <button class="govuk-button" data-module="govuk-button" new_tab="false" type="submit">
         Search for roles
