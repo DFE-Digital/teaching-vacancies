@@ -11,11 +11,7 @@ class VacancyFormPageFieldsetComponent < ApplicationComponent
   end
 
   def caption
-    if vacancy.published?
-      t("jobs.edit_job_caption", step: step_process.current_step_group_number, total: 4)
-    else
-      t("jobs.create_job_caption", step: step_process.current_step_group_number, total: 4)
-    end
+    vacancy.published? ? t("jobs.edit_job_caption") : t("jobs.create_job_caption")
   end
 
   private
