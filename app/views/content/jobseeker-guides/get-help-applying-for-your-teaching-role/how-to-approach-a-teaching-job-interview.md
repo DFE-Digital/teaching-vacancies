@@ -12,10 +12,6 @@ card-image: "/content-assets/jobseeker-guides/get-help-applying-for-your-teachin
 
 Congratulations, you’ve been invited to an interview for a teaching job! What’s next? We’ve spoken to experienced teachers to get their top tips for success, including how to prepare answers to interview questions and what to expect during the teacher interview process. 
 
-If you want to return to teaching in a primary or secondary school in England after a break, you could be eligible for a [return to teaching adviser](https://getintoteaching.education.gov.uk/landing/return-to-teaching-advisers). 
-
-If you’re interested in teaching in further education, you can get support from an [FE adviser](https://www.teachinfurthereducation.education.gov.uk/talk-to-an-advisor). 
-
 ## 1. Confirm your attendance
 Make sure you accept the interview by email and reiterate your enthusiasm for the role. Make a note of any key staff names, who to ask for on your arrival, and what resources to bring with you. 
 
