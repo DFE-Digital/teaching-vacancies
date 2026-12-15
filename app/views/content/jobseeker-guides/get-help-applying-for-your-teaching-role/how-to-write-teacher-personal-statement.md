@@ -53,15 +53,15 @@ These examples can also help if you're invited to interview. Read our guidance o
 
 If you're a returning teacher, you can share how your time away from the classroom has also added to your skills and experience. [Find out more about returning to teaching](https://teaching-vacancies.service.gov.uk/jobseeker-guides/return-to-teaching-in-england).
 
-### Write specific examples
+## Write specific examples
 These 2 examples show the difference between a strong example and one that needs improvement.
 
-#### Example 1
+### Example 1
 "I have always wanted to be a teacher. I enjoy working with children and I think I would be good at this role."
 
 This example is very general, not tailored to the school or college, and does not give hiring staff a clear picture of skills, experience or any outcomes achieved.
 
-#### Example 2 
+### Example 2 
 "I am keen to apply for the teaching role at [school or college name here], where the emphasis on high expectations and inclusive practice reflects my own values.
 
 "In my current role, I introduced a behaviour strategy that reduced low level disruption and improved learner engagement, showing my commitment to the teachers' standards on managing behaviour and promoting good progress."
