@@ -14,21 +14,6 @@ class StepProcess
     step_groups.values.flatten
   end
 
-  # Returns the key of the current step group (i.e. the step group the current step is in)
-  def current_step_group
-    step_groups.find { |_, steps| current_step.in?(steps) }.first
-  end
-
-  # Returns the position of the current step group out of the whole set of groups
-  def current_step_group_number
-    step_groups.keys.index(current_step_group) + 1
-  end
-
-  # Returns the total number of all applicable step groups
-  def total_step_groups
-    step_groups.size
-  end
-
   # Returns the key of the next step from the current one
   def next_step
     return nil if current_step == steps.last
@@ -41,16 +26,6 @@ class StepProcess
     return nil if current_step == steps.first
 
     steps[steps.index(current_step) - 1]
-  end
-
-  # Returns whether the current step is the first step in the entire process
-  def first_step?
-    current_step == steps.first
-  end
-
-  # Returns whether the current step is the last step in the entire process
-  def last_step?
-    current_step == steps.last
   end
 
   def first_step_for_group(section)
