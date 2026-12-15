@@ -717,6 +717,10 @@ en:
         feedback:
           heading: Have time to share some feedback?
           description: Your feedback can help us improve how you can list jobs.
+        get_help:
+          heading: Get help with your job listing
+          body_html: If you have a question about your listing or a problem using Teaching Vacancies, %{link}.
+          link_text: contact the Teaching Vacancies helpdesk
         heading:
           published: Job listing published
           scheduled: Job listing scheduled

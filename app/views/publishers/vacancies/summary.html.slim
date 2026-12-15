@@ -8,6 +8,9 @@
       = govuk_panel title_text: t(".heading.scheduled"), text: ""
       p.govuk-body = t(".date_posted", date: @vacancy.publish_on.to_fs)
 
+    h2.govuk-heading-m = t(".get_help.heading")
+    p.govuk-body = t(".get_help.body_html", link: govuk_link_to(t(".get_help.link_text"), "https://teaching-vacancies.service.gov.uk/support_request/new"))
+
     h2.govuk-heading-m = t(".next_steps")
 
     - if @vacancy.publish_on.today?
