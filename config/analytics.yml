@@ -125,6 +125,7 @@ shared:
     - first_name
     - last_name
     - previous_names
+    - has_previous_names
     - street_address
     - city
     - postcode
@@ -550,6 +551,8 @@ shared:
     - last_name
     - created_at
     - has_right_to_work_in_uk
+    - has_previous_names
+    - previous_names
     - updated_at
   :training_and_cpds:
     - id

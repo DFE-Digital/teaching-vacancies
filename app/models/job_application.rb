@@ -3,6 +3,7 @@ class JobApplication < ApplicationRecord
   before_save :update_status_timestamp, if: %i[will_save_change_to_status? ignore_manually_set_timestamps?]
   before_save :update_online_checks_timestamp, if: :will_save_change_to_online_checks?
   before_save :reset_support_needed_details
+  before_save :reset_previous_names
   after_save :anonymise_equal_opportunities_fields, if: -> { saved_change_to_status? && status == "submitted" }
   after_save :update_conversation_searchable_content, if: lambda {
     conversations.present? && (saved_change_to_first_name? || saved_change_to_last_name?)
@@ -316,6 +317,10 @@ class JobApplication < ApplicationRecord
 
   def reset_support_needed_details
     self[:support_needed_details] = "" unless is_support_needed?
+  end
+
+  def reset_previous_names
+    self.previous_names = nil if has_previous_names == false
   end
 end
 # rubocop:enable Metrics/ClassLength

@@ -656,6 +656,13 @@ en:
       vacancy/expires_at: Application deadline (time)
     errors:
       models:
+        personal_details:
+          attributes:
+            has_previous_names:
+              inclusion: Select yes if you have used a different last name before
+            previous_names:
+              blank: Enter your previous last name or names
+
         message:
           attributes:
             content:

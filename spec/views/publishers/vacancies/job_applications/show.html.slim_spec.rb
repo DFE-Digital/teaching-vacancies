@@ -69,7 +69,7 @@ RSpec.describe "publishers/vacancies/job_applications/show" do
     expect(rendered).to have_css(".govuk-summary-list__key", text: "Last name")
     expect(rendered).to have_css(".govuk-summary-list__value", text: job_application.last_name)
 
-    expect(rendered).to have_css(".govuk-summary-list__key", text: "Previous names")
+    expect(rendered).to have_css(".govuk-summary-list__key", text: "Previous last name or names")
     expect(rendered).to have_css(".govuk-summary-list__value", text: job_application.previous_names)
 
     expect(rendered).to have_css(".govuk-summary-list__key", text: "Your address")
@@ -108,7 +108,7 @@ RSpec.describe "publishers/vacancies/job_applications/show" do
       expect(rendered).to have_css(".govuk-summary-list__key", text: "Last name")
       expect(rendered).to have_no_css(".govuk-summary-list__value", text: job_application.last_name)
 
-      expect(rendered).to have_css(".govuk-summary-list__key", text: "Previous names")
+      expect(rendered).to have_css(".govuk-summary-list__key", text: "Previous last name or names")
       expect(rendered).to have_no_css(".govuk-summary-list__value", text: job_application.previous_names)
 
       expect(rendered).to have_css(".govuk-summary-list__key", text: "Your address")

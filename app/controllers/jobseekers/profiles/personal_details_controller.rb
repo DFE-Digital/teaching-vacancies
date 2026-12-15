@@ -17,7 +17,7 @@ module Jobseekers::Profiles
     private
 
     def personal_details_params
-      params.expect(personal_details: %i[first_name last_name has_right_to_work_in_uk])
+      params.expect(personal_details: %i[first_name last_name has_previous_names previous_names has_right_to_work_in_uk])
     end
 
     def escape_path

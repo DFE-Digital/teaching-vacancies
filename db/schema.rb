@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_15_090000) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "citext"
@@ -277,6 +277,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_000000) do
     t.string "gender", default: "", null: false
     t.string "gender_description", default: "", null: false
     t.boolean "has_close_relationships"
+    t.boolean "has_previous_names"
     t.boolean "has_right_to_work_in_uk"
     t.boolean "has_safeguarding_issue"
     t.integer "imported_steps", default: [], null: false, array: true
@@ -658,12 +659,14 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_000000) do
     t.datetime "created_at", null: false
     t.text "first_name_ciphertext"
     t.text "first_name_plaintext"
+    t.boolean "has_previous_names"
     t.boolean "has_right_to_work_in_uk"
     t.uuid "jobseeker_profile_id", null: false
     t.text "last_name_ciphertext"
     t.text "last_name_plaintext"
     t.text "phone_number_ciphertext"
     t.boolean "phone_number_provided"
+    t.text "previous_names"
     t.datetime "updated_at", null: false
     t.index ["jobseeker_profile_id"], name: "index_personal_details_jobseeker_profile_id", unique: true
   end

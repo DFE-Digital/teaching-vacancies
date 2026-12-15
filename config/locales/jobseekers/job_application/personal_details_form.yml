@@ -30,6 +30,10 @@ en:
               inclusion: Select no if you have the right to work in the UK
             has_ni_number:
               inclusion: Select yes if you have a National Insurance number
+            has_previous_names:
+              inclusion: Select yes if you have used a different last name before
+            previous_names:
+              blank: Enter your previous last name or names
             personal_details_section_completed:
               inclusion: Select yes if you have completed this section
             working_pattern_details:
@@ -82,9 +86,12 @@ en:
 
   helpers:
     legend:
+      personal_details:
+        has_previous_names: Have you used a different last name before?
       jobseekers_job_application_personal_details_form:
         your_address: Your address
         has_ni_number: Do you have a National Insurance number?
+        has_previous_names: Have you used a different last name before?
         personal_details_section_completed: Have you completed this section?
         working_pattern_details: Working pattern preference details
         working_patterns: Working pattern preferences
@@ -98,6 +105,10 @@ en:
         change_email_link_text: Change your email address
         first_name: First name
         last_name: Last name
+        previous_names: Previous last name or names
+        has_previous_names_options:
+          "true": "Yes"
+          "false": "No"
 
       jobseekers_job_application_personal_details_form:
         city: Town or city
@@ -108,15 +119,17 @@ en:
         national_insurance_number_review: National Insurance number
         national_insurance_number: What is your National Insurance number?
         phone_number: Phone number
-        previous_names_optional: Previous names (optional)
-        previous_names_review: Previous names
-        previous_names_html: Previous names (optional<span class='govuk-visually-hidden'> field</span>)</span>
+        previous_names: Previous last name or names
+        previous_names_review: Previous last name or names
         street_address: Building and street
         teacher_reference_number_review: Teacher reference number (TRN)
         teacher_reference_number_html: Teacher reference number (TRN) (optional<span class='govuk-visually-hidden'> field</span>)</span>
         has_ni_number_options:
           "yes": "Yes"
           "no": No, I do not have one or I do not want to provide it yet
+        has_previous_names_options:
+          "true": "Yes"
+          "false": "No"
         personal_details_section_completed_options:
           false: No, I’ll come back to it later
           true: Yes, I've completed this section
@@ -136,6 +149,9 @@ en:
           false: No, I'll come back to it later
           true: Yes, I've completed this section
     hint:
+      personal_details:
+        has_previous_names: For example, after marriage, divorce, a deed poll or adoption.
+        previous_names: For example, a maiden name or name at birth, if it is different from the name you use now.
       jobseekers_profiles_personal_details_form_names_form:
         first_name: Or given names
         last_name: Or family name
@@ -149,6 +165,7 @@ en:
           You can find this on your National Insurance card,
           benefit letter, payslip or P60. It's made up of 2 letters, 6 numbers and a final letter.
         phone_number: Enter a phone number we can use to contact you, for example 01632 960 001, 07700 900 982 or +44 0808 157 0192
-        previous_names: For example, a maiden name or name at birth, if it is different from the name you use now
+        has_previous_names: For example, after marriage, divorce, a deed poll or adoption.
+        previous_names: For example, a maiden name or name at birth, if it is different from the name you use now.
         working_patterns: Some schools or colleges may consider part-time applicants, even if a role is advertised as full time. Select all that apply
         working_pattern_details: For example, 2 days a week or Monday to Wednesday

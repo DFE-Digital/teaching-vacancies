@@ -15,6 +15,11 @@
       label: { size: "m" },
       autocomplete: "family-name"
 
+  = f.govuk_radio_buttons_fieldset :has_previous_names, legend: { tag: "h2" } do
+    = f.govuk_radio_button :has_previous_names, "true", link_errors: true do
+      = f.govuk_text_field :previous_names, label: { size: "s" }
+    = f.govuk_radio_button :has_previous_names, "false"
+
   = f.govuk_radio_buttons_fieldset :has_right_to_work_in_uk,
     legend: { text: t(".visa"), tag: "h2" },
     hint: { text: t(".work.hint.text", link: govuk_link_to(t(".work.hint.link"), "https://getintoteaching.education.gov.uk/non-uk-teachers/visas-for-non-uk-teachers", target: "_blank")).html_safe } do

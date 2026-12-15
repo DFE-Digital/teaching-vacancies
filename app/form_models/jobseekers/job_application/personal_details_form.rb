@@ -35,7 +35,7 @@ module Jobseekers
 
       class << self
         def storable_fields
-          FIELDS + %i[national_insurance_number has_right_to_work_in_uk]
+          FIELDS + %i[national_insurance_number has_right_to_work_in_uk has_previous_names]
         end
 
         def unstorable_fields
@@ -45,6 +45,8 @@ module Jobseekers
         def load_form(model)
           new_attrs = {
             has_ni_number: model.national_insurance_number.present? ? "yes" : "no",
+            # applications started before this question existed only have previous_names
+            has_previous_names: model.previous_names.present? || model.has_previous_names,
           }.merge(completed_attrs(model, :personal_details))
           super.merge(new_attrs)
         end
@@ -67,6 +69,10 @@ module Jobseekers
 
       attribute :has_right_to_work_in_uk, :boolean
       validates :has_right_to_work_in_uk, inclusion: { in: [true, false] }, if: -> { personal_details_section_completed }
+
+      attribute :has_previous_names, :boolean
+      validates :has_previous_names, inclusion: { in: [true, false] }, if: -> { personal_details_section_completed }
+      validates :previous_names, presence: true, if: -> { has_previous_names }
 
       validates :working_patterns, presence: true
       validate :working_pattern_details_does_not_exceed_maximum_words

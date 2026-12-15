@@ -69,7 +69,7 @@ RSpec.describe JobApplicationPdf do
         [
           [I18n.t("first_name", scope:), job_application.first_name],
           [I18n.t("last_name", scope:), job_application.last_name],
-          [I18n.t("previous_names_optional", scope:), job_application.previous_names],
+          [I18n.t("previous_names_review", scope:), job_application.previous_names],
           [I18n.t("helpers.legend.jobseekers_job_application_personal_details_form.your_address"), address],
           [I18n.t("phone_number", scope:), job_application.phone_number],
           [I18n.t("email_address", scope:), job_application.email_address],

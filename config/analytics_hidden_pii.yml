@@ -87,6 +87,7 @@ shared:
     - jobseeker_profile_id
     - first_name
     - last_name
+    - previous_names
   self_disclosures:
     - name
     - previous_names

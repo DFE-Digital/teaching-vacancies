@@ -19,13 +19,13 @@ RSpec.describe "jobseekers/job_applications/show" do
     context "when the previous names field is filled in" do
       let(:job_application) { build_stubbed(:job_application, :status_shortlisted, jobseeker:, vacancy:, previous_names: "Georges Gilbert") }
 
-      it { is_expected.to have_text("Previous namesGeorges Gilbert") }
+      it { is_expected.to have_text("Previous last name or namesGeorges Gilbert") }
     end
 
     context "when the previous names field is absent" do
       let(:job_application) { build_stubbed(:job_application, :status_shortlisted, jobseeker:, vacancy:, previous_names: "") }
 
-      it { is_expected.to have_text("Previous namesNot entered") }
+      it { is_expected.to have_text("Previous last name or namesNot entered") }
     end
   end
 

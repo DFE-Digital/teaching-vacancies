@@ -238,6 +238,8 @@ en:
         personal_details:
           description: Provide some basic details about yourself, like how to contact you about this application.
           heading: Personal details
+          previous_names_profile_html: You can also save previous last name details on %{link} to reuse them on future applications.
+          previous_names_profile_link: your profile
           step_title: Personal details
           title: Personal details — Application
         upload_application_form:
@@ -776,6 +778,7 @@ en:
           last_name: Last name
           phone_number: Phone number
           phone_number_provided: Do you want to provide a phone number?
+          previous_names: Previous last name or names
           has_right_to_work_in_uk: Do you need Skilled Worker visa sponsorship?
       show:
         active: Active

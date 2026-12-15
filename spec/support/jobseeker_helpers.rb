@@ -91,7 +91,9 @@ module JobseekerHelpers
     check "Part time"
     fill_in "jobseekers_job_application_personal_details_form[working_pattern_details]", with: "I only work on days starting with T sorry."
     choose I18n.t("jobseekers.profiles.personal_details.edit.work.options.true")
-    choose I18n.t("helpers.label.jobseekers_job_application_personal_details_form.has_ni_number_options.yes")
+    within_fieldset(I18n.t("helpers.legend.jobseekers_job_application_personal_details_form.has_previous_names")) { choose "Yes" }
+    fill_in I18n.t("helpers.label.jobseekers_job_application_personal_details_form.previous_names"), with: Faker::Name.last_name
+    within_fieldset(I18n.t("helpers.legend.jobseekers_job_application_personal_details_form.has_ni_number")) { choose "Yes" }
     fill_in I18n.t("helpers.label.jobseekers_job_application_personal_details_form.national_insurance_number"), with: "AB 12 12 12 A"
 
     choose I18n.t("helpers.label.jobseekers_job_application_personal_details_form.personal_details_section_completed_options.true")

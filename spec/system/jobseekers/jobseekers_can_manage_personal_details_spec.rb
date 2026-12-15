@@ -40,10 +40,13 @@ RSpec.describe "Jobseekers can manage their personal details" do
         expect(page).to have_content("Do you need Skilled Worker visa sponsorship to work in the UK?")
         fill_in "personal_details[first_name]", with: first_name
         fill_in "personal_details[last_name]", with: last_name
-        choose "Yes"
+        within_fieldset("Have you used a different last name before?") { choose "Yes" }
+        fill_in "Previous last name or names", with: "Baggins"
+        choose "Yes, I need Skilled Worker visa sponsorship"
         click_on I18n.t("buttons.save_and_continue")
 
         expect(page).to have_content("#{first_name} #{last_name}")
+        expect(page).to have_content("Baggins")
         expect(page).to have_content("Yes, I need Skilled Worker visa sponsorship")
       end
     end
