@@ -14,6 +14,12 @@ class VacancyFormPageFieldsetComponent < ApplicationComponent
     vacancy.published? ? t("jobs.edit_job_caption") : t("jobs.create_job_caption")
   end
 
+  def progress_percentage
+    return if vacancy.published?
+
+    step_process.progress_percentage
+  end
+
   private
 
   attr_reader :vacancy, :step_process
