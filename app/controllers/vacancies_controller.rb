@@ -14,8 +14,7 @@ class VacanciesController < ApplicationController
     set_vacancies_after_search
   end
 
-  # rubocop:disable Metrics/AbcSize
-  def show
+  def show # rubocop:disable Metrics/AbcSize
     if session[:newly_created_user]
       @newly_created_user = true
       session.delete(:newly_created_user)
@@ -36,7 +35,6 @@ class VacanciesController < ApplicationController
     @similar_jobs = Search::SimilarJobs.new(vacancy).similar_jobs
     @vacancy = vacancy.decorate
   end
-  # rubocop:enable Metrics/AbcSize
 
   def apply
     vacancy = PublishedVacancy.live.friendly.find(params[:id])
@@ -78,6 +76,7 @@ class VacanciesController < ApplicationController
 
   def set_vacancies_after_search
     @vacancies_search = Search::VacancySearch.new(@form.to_hash, sort: @form.sort)
+    @point_coordinates = @vacancies_search.point_coordinates
     @wider_search_suggestions = Search::WiderSuggestionsBuilder.call(scope: @vacancies_search.scope_without_location,
                                                                      location: @form.location,
                                                                      radius: @form.radius,
@@ -139,7 +138,7 @@ class VacanciesController < ApplicationController
           search_criteria: @form.to_hash,
           sort_by: @form.sort.sort_by,
           page: @pagy.page,
-          total_count: @vacancies_search.total_count,
+          total_count: @pagy.count,
           vacancies_on_page: @vacancies.map(&:id),
           landing_page: params[:landing_page_slug],
         },
@@ -164,14 +163,14 @@ class VacanciesController < ApplicationController
   end
 
   def set_search_coordinates
-    @search_coordinates = Geocoding.new(@form.to_hash[:location]).coordinates
+    @search_coordinates = Geocoding.new(@form.location).coordinates
   end
 
   def do_not_show_distance?
     # We don't want to show distance if the user searches for a nationwide location such as "England" or if they search for a location we have a polygon for.
     # This is because the coordinates Google (or other providers) use for London (for example) could be miles away from the location of the school, even if the school is
     # actually in London which could potentially confuse jobseekers.
-    normalised_query = @form.to_hash[:location]&.strip&.downcase
+    normalised_query = @form.location&.strip&.downcase
     normalised_query.nil? || LocationQuery::NATIONWIDE_LOCATIONS.include?(normalised_query) || @vacancies_search.polygon.present?
   end
 

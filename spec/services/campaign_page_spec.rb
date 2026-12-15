@@ -3,7 +3,7 @@ require "rails_helper"
 RSpec.describe CampaignPage do
   subject(:campaign_page) { described_class["FAKE1+CAMPAIGN"] }
 
-  let(:search) { instance_double(Search::VacancySearch, total_count: 42) }
+  let(:search) { instance_double(Search::VacancySearch, vacancies: build_stubbed_list(:vacancy, 42)) }
 
   before do
     allow(Search::VacancySearch)

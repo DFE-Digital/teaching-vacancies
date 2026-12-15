@@ -13,7 +13,7 @@ RSpec.describe LocationLandingPage do
       .and_return(search)
   end
 
-  let(:search) { instance_double(Search::VacancySearch, total_count: 34) }
+  let(:search) { instance_double(Search::VacancySearch, vacancies: build_stubbed_list(:vacancy, 34)) }
 
   describe ".exists?" do
     it "returns whether a landing page exists for the given location name" do

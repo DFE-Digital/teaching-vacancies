@@ -5,7 +5,7 @@
     = govuk_notification_banner title_text: t("banners.important"), classes: "govuk-!-margin-top-3 govuk-!-margin-bottom-0" do
       p.govuk-body = t(".profiles_retired_banner.description")
 
-= render "search", form: @form
+= render "search", form: @form, point_coordinates: @point_coordinates
 
 .govuk-grid-row class="govuk-!-margin-top-6 govuk-!-margin-bottom-6"
   .govuk-grid-column-one-third

@@ -4,7 +4,7 @@ RSpec.describe OrganisationLandingPage do
   subject(:landing_page) { described_class["test-organisation-slug"] }
 
   let(:organisation) { instance_double(Organisation, name: "Test Organisation", slug: "test-organisation-slug") }
-  let(:search) { instance_double(Search::VacancySearch, total_count: 42) }
+  let(:search) { instance_double(Search::VacancySearch, vacancies: build_stubbed_list(:vacancy, 42)) }
 
   before do
     allow(Search::VacancySearch)
