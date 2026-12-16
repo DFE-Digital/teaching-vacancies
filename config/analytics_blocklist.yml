@@ -204,6 +204,11 @@
     - religious_character
     - slug
     - searchable_content
+    - religious_character
+    - number_of_pupils
+    - trust_school_flag_code
+    - trusts_code
+    - school_capacity
   :vacancy_analytics:
     - id
     - vacancy_id

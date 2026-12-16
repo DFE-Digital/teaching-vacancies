@@ -39,6 +39,8 @@ class Gias::ImportSchoolsAndLocalAuthorities
       phase: "PhaseOfEducation (code)",
       url: "SchoolWebsite",
       religious_character: "ReligiousCharacter (name)",
+      number_of_pupils: "NumberOfPupils",
+      school_capacity: "SchoolCapacity",
     }.freeze
 
     private
@@ -120,7 +122,6 @@ class Gias::ImportSchoolsAndLocalAuthorities
         local_authority_code: row["LA (code)"],
         name: row["LA (name)"],
         group_type: "local_authority",
-        gias_data: row.to_h.slice("LA (code)", "LA (name)"),
       }
     end
 

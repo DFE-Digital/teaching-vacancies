@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_000000) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_16_161041) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "btree_gist"
   enable_extension "citext"
@@ -643,6 +643,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_000000) do
     t.string "url"
     t.string "url_override"
     t.string "urn"
+    t.integer "number_of_pupils"
+    t.integer "school_capacity"
+    t.integer "trust_school_flag_code"
+    t.integer "trusts_code"
     t.index ["geopoint"], name: "index_organisations_on_geopoint", using: :gist
     t.index ["local_authority_code"], name: "index_organisations_on_local_authority_code", unique: true
     t.index ["searchable_content"], name: "index_organisations_on_searchable_content", using: :gin
