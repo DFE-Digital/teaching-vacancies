@@ -36,7 +36,7 @@ module OrganisationsHelper
       "ages #{organisation.minimum_age} to #{organisation.maximum_age}",
     ]
 
-    school_type_details.reject(&:blank?).reject { |str| str == I18n.t("vacancies.listing.schools.not_given") }.join(", ")
+    school_type_details.compact.join(", ")
   end
 
   def organisation_label(organisation)
