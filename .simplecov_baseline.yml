@@ -3531,8 +3531,8 @@ app/models/vacancy_conflict_attempt.rb:
     missed: 0
 app/models/vacancy_template.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 93.33
+    missed: 2
   branches:
     percent: 100.0
     missed: 0

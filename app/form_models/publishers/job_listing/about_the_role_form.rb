@@ -19,8 +19,6 @@ class Publishers::JobListing::AboutTheRoleForm < Publishers::JobListing::Vacancy
   attribute :further_details_provided, :boolean
   attribute :further_details
 
-  attr_accessor :organisation_type
-
   class << self
     def fields
       %i[flexi_working_details_provided
@@ -31,24 +29,6 @@ class Publishers::JobListing::AboutTheRoleForm < Publishers::JobListing::Vacancy
          flexi_working
          further_details_provided
          further_details]
-    end
-
-    def load_from_params(form_params, vacancy, current_publisher:)
-      super(form_params.merge(organisation_type: organisation_type(vacancy)), vacancy, current_publisher: current_publisher)
-    end
-
-    private
-
-    def organisation_type(vacancy)
-      if vacancy.central_office?
-        "trust"
-      elsif vacancy.for_multiple_organisations?
-        "schools"
-      elsif vacancy.for_an_fe_college?
-        "college"
-      else
-        "school"
-      end
     end
   end
 
@@ -67,10 +47,22 @@ class Publishers::JobListing::AboutTheRoleForm < Publishers::JobListing::Vacancy
 
   private
 
+  def organisation_type(vacancy)
+    if vacancy.central_office?
+      "trust"
+    elsif vacancy.for_multiple_organisations?
+      "schools"
+    elsif vacancy.for_an_fe_college?
+      "college"
+    else
+      "school"
+    end
+  end
+
   def school_offer_presence
     return if remove_html_tags(school_offer).present?
 
-    errors.add(:school_offer, :blank, organisation: organisation_type)
+    errors.add(:school_offer, :blank, organisation: organisation_type(vacancy))
   end
 
   def skills_and_experience_presence
