@@ -42,22 +42,22 @@ module OrganisationsHelper
   def organisation_label(organisation)
     if organisation.fe_college?
       "College"
-    elsif organisation.school?
-      "School"
-    else
+    elsif organisation.trust_or_la?
       "Organisation"
+    else
+      "School"
     end
   end
 
   def organisation_type_basic(organisation)
     if organisation.fe_college?
       "college"
-    elsif organisation.school?
-      "school"
+    elsif organisation.trust?
+      "trust"
     elsif organisation.local_authority?
       "local authority"
     else
-      "trust"
+      "school"
     end
   end
 
