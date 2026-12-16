@@ -34,6 +34,3 @@
       p.govuk-body = t(".publisher_section.signed_out.create_account_html", create_account_link: govuk_link_to(t(".publisher_section.signed_out.link_text.create_account"), page_path("dsi-account-request"), class: "govuk-link--no-visited-state"))
 
 = render "landing_page_links", school_counts: @school_counts, fe_counts: @fe_counts
-
-p.govuk-body class="govuk-!-margin-top-6"
-  = govuk_link_to(t(".browse_all"), jobs_path, class: "govuk-link--no-visited-state govuk-!-font-size-19")

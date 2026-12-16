@@ -5,7 +5,6 @@ module ComponentsHelper
     empty_section: "EmptySectionComponent",
     filters: "FiltersComponent",
     job_application_notes: "PublisherNotesOnJobApplicationComponent",
-    landing_page_link_group: "LandingPageLinkGroupComponent",
     tvs_map: "MapComponent",
     navigation_list: "NavigationListComponent",
     editor: "EditorComponent",
