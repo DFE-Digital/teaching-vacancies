@@ -184,6 +184,53 @@ RSpec.describe Organisation do
     end
   end
 
+  describe ".not_closed" do
+    let!(:open_trust) { create(:trust, establishment_status: "Open") }
+    let!(:closed_trust) { create(:trust, establishment_status: "Closed") }
+
+    it "returns open trusts and excludes closed trusts" do
+      expect(Organisation.trusts.not_closed).to contain_exactly(open_trust)
+    end
+  end
+
+  describe ".not_fe_colleges" do
+    let!(:school) { create(:school) }
+    let!(:trust) { create(:trust) }
+    let!(:college) { create(:college) }
+
+    it "returns schools and trusts but excludes FE colleges" do
+      expect(Organisation.not_fe_colleges).to contain_exactly(school, trust)
+    end
+  end
+
+  describe ".without_publishers_accepted_terms" do
+    let!(:college_without_publishers) { create(:college) }
+    let!(:college_with_unaccepted_publisher) { create(:college) }
+    let!(:college_with_accepted_publisher) { create(:college) }
+
+    before do
+      create(:publisher, accepted_terms_at: nil, organisations: [college_with_unaccepted_publisher])
+      create(:publisher, accepted_terms_at: Time.current, organisations: [college_with_accepted_publisher])
+    end
+
+    it "returns organisations with no publisher who has accepted the terms and conditions" do
+      expect(Organisation.without_publishers_accepted_terms).to contain_exactly(college_without_publishers, college_with_unaccepted_publisher)
+    end
+  end
+
+  describe ".eligible_for_external_publishing" do
+    let!(:school) { create(:school) }
+    let!(:trust) { create(:trust) }
+    let!(:discarded_school) { create(:school, :discarded) }
+    let!(:college) { create(:college) }
+    let!(:discarded_college) { create(:college, :discarded) }
+    let!(:discarded_trust) { create(:trust, discarded_at: Time.current) }
+
+    it "returns kept organisations only" do
+      expect(Organisation.eligible_for_external_publishing).to contain_exactly(school, trust, college)
+    end
+  end
+
   describe ".visible_to_jobseekers" do
     let!(:open_school) { create(:school, establishment_status: "Open", detailed_school_type: "Primary school") }
     let(:closed_school) { create(:school, establishment_status: "Closed", detailed_school_type: "Secondary school").tap(&:discard) }
@@ -212,8 +259,7 @@ RSpec.describe Organisation do
     end
 
     it "does not return closed trusts or closed or out-of-scope schools" do
-      expect(Organisation.visible_to_jobseekers.map(&:name))
-        .to match_array([open_school, registered_trust, unregistered_trust, fe_school].map(&:name))
+      expect(Organisation.visible_to_jobseekers).to contain_exactly(open_school, registered_trust, unregistered_trust, fe_school)
     end
   end
 
