@@ -58,7 +58,7 @@ again. It is safe to repeat.
 
 - The command's table shows `0/0` for both deployments. Run it again to see it again.
 - Open the public site. You should see the offline page ("Sorry, there is a problem with the service").
-- `https://teaching-vacancies-production.teacherservices.cloud/check` should not answer.
+- `https://teaching-vacancies-production.teacherservices.cloud/check` should return an error, not `200`.
 
 ### 5. Fallback if you can't get production access quickly: block at CloudFront
 
@@ -66,18 +66,46 @@ This route stops public traffic without Azure access. It needs the AWS `Deployme
 `Administrator` role (see [AWS roles](../infrastructure/aws-roles-and-cli-tools.md)).
 
 1. In the AWS console, open **WAF & Shield**, **Web ACLs**, choose scope **Global (CloudFront)**, and
-   open `teaching-vacancies-production-waf`.
-2. Add a rule: statement **String match**, field **URI path**, match type **Starts with**, string `/`.
-   Action **Block**, with response code **503**. Give it priority **0**, so it runs first.
-3. Save. It takes about a minute.
+   open `teaching-vacancies-production-waf` (staging and QA have their own, for testing).
+2. Add your own rule with these values:
 
-> **Limits. Read these before you rely on it.**
+   | Field | Value |
+   |---|---|
+   | Action | **Block** |
+   | Rule name | `emergency-block-all` |
+   | If a request | matches the statement |
+   | Inspect | URI path |
+   | Match type | Starts with string |
+   | String to match | `/` |
+   | Text transformation | None |
+   | Custom response | **Enable**, response code **503** |
+   | Response body | Create a custom response body, content type **HTML** (below) |
+
+   ```html
+   <!DOCTYPE html>
+   <html lang="en">
+   <head><meta charset="utf-8"><title>Sorry, there is a problem with the service</title></head>
+   <body>
+     <h1>Sorry, there is a problem with the service</h1>
+     <p>Please try again later.</p>
+     <p>Email teaching.vacancies@education.gov.uk if you would like more information or support.</p>
+   </body>
+   </html>
+   ```
+
+3. Make sure the rule is **first** in the rule order (priority 0), and save.
+4. Open the public site. You should see the message above.
+
+Without the response body, a 503 shows only the browser's own "This page isn't working" error. Without the
+custom response, users see CloudFront's "403 ERROR, the request could not be satisfied" page.
+
+**The rule stays until you remove it by hand.** Don't expect a deploy to remove it.
+
+> **Limits of this route**
 > - It does **not** cover the direct origin hostname `teaching-vacancies-production.teacherservices.cloud`,
->   which skips CloudFront. The app keeps running and can still be reached there.
+>   which skips CloudFront. The application keeps running there. It redirects ordinary page requests to the
+>   public address, but that is not a security barrier.
 > - It doesn't stop the worker.
-> - It is **not confirmed that the rule survives a deploy**. The ACL ignores rule changes in Terraform
->   (`ignore_changes = [rule]`), but the rules are separate Terraform resources, so an apply could still
->   reset it. This hasn't been tested yet. The freeze in step 1 matters even more on this route.
 >
 > Get production access and do steps 2 to 4 as soon as you can.
 
@@ -185,6 +213,6 @@ On a review app, `emergency-stop` and `emergency-restore` took effect almost imm
 showed a "no server is available" message. Production has more pods and hasn't been timed.
 
 Review apps run 1 web and 1 worker, QA and staging run 2 and 2. Look at the table each command prints.
-On QA and staging, also check the CloudFront offline page while the app is stopped, and, on staging,
-test the WAF block rule from step 5 (does it survive a `terraform plan`, and can the `Deployments`
-role edit it?). Until that is done, step 5 is unconfirmed.
+On QA and staging, also check the CloudFront offline page while the app is stopped. To test the WAF rule in
+step 5, use the QA or staging web ACL, and remove the rule when you finish. The origin hostnames for QA and
+staging include `.test`, for example `teaching-vacancies-staging.test.teacherservices.cloud`.
