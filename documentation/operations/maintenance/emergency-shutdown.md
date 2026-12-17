@@ -79,7 +79,9 @@ This route stops public traffic without Azure access. It needs the AWS `Deployme
    | String to match | `/` |
    | Text transformation | None |
    | Custom response | **Enable**, response code **503** |
-   | Response body | Create a custom response body, content type **HTML** (below) |
+   | Response body | Create a custom response body |
+   | Response body name | `problem-with-service` (copy and paste it: spaces aren't allowed) |
+   | Content type | **HTML**, with the body below |
 
    ```html
    <!DOCTYPE html>
