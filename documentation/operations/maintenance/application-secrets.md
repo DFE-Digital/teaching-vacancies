@@ -152,3 +152,68 @@ Used to integrate with the GovUK Notify API.
 1. Click Create an API key
 1. Add a specific name, select the type of key and click `Continue`
 1. Update `NOTIFY_KEY` in [AWS Systems Manager Parameter Store](https://eu-west-2.console.aws.amazon.com/systems-manager/parameters/?region=eu-west-2&tab=Table) `/teaching-vacancies/<env>/app/secrets` files
+
+## Rotating keys after a security incident
+
+The entries below cover the secrets that aren't described above. They are used by the
+[emergency shutdown](emergency-shutdown.md) runbook, which also gives the order to rotate in. Where
+the provider's own process isn't described here, rotate the secret in the provider's console and update
+its value in Parameter Store.
+
+### GitHub Actions secrets
+Repository and environment secrets used by the workflows, set under the repository's
+**Settings > Secrets and variables > Actions**:
+- `AWS_ACCESS_KEY_ID` and `AWS_SECRET_ACCESS_KEY`: create a new access key for the user in IAM, update both
+  secrets, then delete the old key. Do this first if you suspect the workflows' AWS access.
+- `RAILS_MASTER_KEY`: see below. It must match the value in Parameter Store.
+- `HTTP_BASIC_USER` and `HTTP_BASIC_PASSWORD`, `TEAMS_WEBHOOK_URL` and `TEAMS_WEBHOOK_URL_INFRA`: replace
+  at the source and update the secrets.
+- `AZURE_CLIENT_ID`, `AZURE_SUBSCRIPTION_ID` and `AZURE_TENANT_ID` identify the Azure login the
+  workflows use. They are not passwords. To cut the workflows' access to Azure, ask the platform team.
+
+### RAILS_MASTER_KEY and `config/credentials.yml.enc`
+The master key decrypts `config/credentials.yml.enc`, which holds the One Login key pair. The file
+is in the repository, so anyone with the old master key can read every earlier version of it. A new
+master key is not enough: **replace the secrets inside the file as well.**
+
+1. Show the current contents with `bin/rails credentials:show`. Keep the output out of the repository.
+1. Delete `config/credentials.yml.enc` and `config/master.key`, then run `bin/rails credentials:edit`. Rails
+   creates a new key and file.
+1. Add the contents back, replacing the secrets that need it (for example the One Login key pair, below).
+1. Put the new key in `RAILS_MASTER_KEY` in the GitHub Actions secrets and in Parameter Store, in
+   `/teaching-vacancies/<env>/app/secrets` for each environment. There is one credentials file, so every
+   environment must use the same key.
+1. Commit the new `config/credentials.yml.enc` and deploy. The image build needs the new key, so
+   the key and the file must change together.
+
+### GOV.UK One Login key pair
+The public and private keys are `one_login.public_key` and `one_login.private_key` in the credentials file.
+1. Generate a new key pair.
+1. Replace both values with `bin/rails credentials:edit`.
+1. Register the new public key with One Login (see [GOV.UK One Login](../../service/users/govuk-one-login.md)).
+   Jobseekers can't sign in until this is done.
+
+### Azure database, Redis and storage credentials
+`DATABASE_URL`, `REDIS_CACHE_URL` and the documents and images storage connection strings are created by
+Terraform, not stored by hand in Parameter Store. Rotate the credential in Azure, then run a reviewed Terraform
+plan and redeploy so the application picks up the new values. Ask the platform team if you are unsure.
+
+### Publisher ATS API client keys
+Each client has an `api_key` that vendors use to call the Publisher ATS API. Rotate with
+`PublisherAtsApiClient#rotate_api_key!`, or with the rotate action in the support console for that client.
+Both need the application running. Pass the new key to the vendor through a trusted channel.
+
+### Other keys
+Rotate in the provider's console, or generate a new random value for secrets we make ourselves
+(`rails secret`), then update Parameter Store:
+- `FIND_A_JOB_FTP_PASSWORD`, `ZENDESK_API_KEY`, `SMTP_PASSWORD`
+- `RECAPTCHA_V2_SECRET_KEY`, `RECAPTCHA_V2_SITE_KEY`, `RECAPTCHA_V3_SECRET_KEY`, `RECAPTCHA_V3_SITE_KEY`
+- `HTTP_BASIC_PASSWORD` and `SWAGGER_PASSWORD`
+- `SUBSCRIPTION_KEY_GENERATOR_SECRET`: breaks any legacy subscription links still in use.
+
+### Lockbox master key
+It encrypts the personal data columns (for example job references, self-disclosures and names). **Don't
+rotate it in a hurry**: rotating means re-encrypting every encrypted column. If it may have leaked, treat
+the encrypted personal data as exposed, follow the department's data breach process, and plan a
+re-encryption with the team. See
+[ADR 0017](../../adr/0017_stop_encrypting_individual_database_fields.md).
