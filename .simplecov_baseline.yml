@@ -344,14 +344,14 @@ app/components/tvs_classes_component.rb:
   branches:
     percent: 100.0
     missed: 0
-app/components/vacancy_form_page_fieldset_component.html.slim:
+app/components/vacancy_form_page_fieldset_component.rb:
   lines:
     percent: 100.0
     missed: 0
   branches:
     percent: 100.0
     missed: 0
-app/components/vacancy_form_page_fieldset_component.rb:
+app/components/vacancy_form_page_fieldset_component/vacancy_form_page_fieldset_component.html.slim:
   lines:
     percent: 100.0
     missed: 0
