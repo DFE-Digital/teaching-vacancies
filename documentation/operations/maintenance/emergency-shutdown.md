@@ -181,6 +181,9 @@ make review pr_id=NNNN emergency-stop
 make review pr_id=NNNN emergency-restore
 ```
 
+On a review app, `emergency-stop` and `emergency-restore` took effect almost immediately, and the stopped app
+showed a "no server is available" message. Production has more pods and hasn't been timed.
+
 Review apps run 1 web and 1 worker, QA and staging run 2 and 2. Look at the table each command prints.
 On QA and staging, also check the CloudFront offline page while the app is stopped, and, on staging,
 test the WAF block rule from step 5 (does it survive a `terraform plan`, and can the `Deployments`
