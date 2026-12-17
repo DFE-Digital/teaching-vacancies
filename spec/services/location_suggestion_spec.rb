@@ -275,6 +275,54 @@ RSpec.describe LocationSuggestion, :geocode do
       end
     end
 
+    context "when the search is a town whose name starts a nearby county's name" do
+      let(:location_input) { "Warwick" }
+      let(:os_entries) { [place("Warwick", "Town", easting: 428_000, northing: 265_000, district_borough: "Warwick", county_unitary: "Warwickshire")] }
+
+      before { create(:location_polygon, name: "warwickshire", centroid: "POINT(-1.5490 52.2810)") }
+
+      it "suggests the town as well as the county" do
+        expect(suggestions).to eq(["Warwick, Warwickshire", "Warwickshire"])
+      end
+    end
+
+    context "when the search, as typed in lower case, names an area with a different polygon name" do
+      let(:location_input) { "essex" }
+
+      before do
+        create(:location_polygon, name: "essex, southend and thurrock")
+        create(:location_polygon, name: "essex")
+      end
+
+      it "suggests the area once, by its display name" do
+        expect(suggestions).to eq(%w[Essex])
+      end
+    end
+
+    context "when the search is a place that Ordnance Survey also has outside England" do
+      let(:location_input) { "Cardiff" }
+      let(:os_entries) do
+        [
+          place("Cardiff", "City", country: "Wales"),
+          place("Walton Cardiff", "Town", county_unitary: "Gloucestershire"),
+          place("Cardiffshire", "City", county_unitary: "Devon"),
+        ]
+      end
+
+      it "does not give the search to a longer name, as Geocoding would not" do
+        expect(suggestions).to eq(["Cardiffshire, Devon", "Walton Cardiff, Gloucestershire"])
+      end
+    end
+
+    context "when the search looks like a postcode district that another district's postcodes also start with" do
+      let(:location_input) { "SW11" }
+      let(:os_entries) { [place("SW1 1AA", "Postcode"), place("SW11 2AB", "Postcode")] }
+
+      it "suggests the postcodes spelled as typed first" do
+        expect(suggestions).to eq(["SW11 2AB", "SW1 1AA"])
+      end
+    end
+
     context "when Ordnance Survey fails" do
       let(:location_input) { "Clap" }
 

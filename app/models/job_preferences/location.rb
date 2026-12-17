@@ -7,6 +7,8 @@ class JobPreferences < ApplicationRecord
     self.table_name = "job_preferences_locations"
     belongs_to :job_preferences
 
+    normalizes :name, with: ->(name) { name.strip }
+
     validates :name, presence: true, within_united_kingdom: true
     validates :radius, presence: true
 

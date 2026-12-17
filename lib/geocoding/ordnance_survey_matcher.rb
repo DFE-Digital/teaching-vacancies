@@ -66,11 +66,13 @@ class Geocoding
     # Tooting). When nothing is called exactly the first part of the search, in England or elsewhere (Cardiff is not
     # Walton Cardiff), the places with it as whole words are used, except villages and hamlets.
     def whole_word_places
-      return [] if results.any? { |place| name_match?(place) }
-
-      whole_word = /(\A|[\s-])#{Regexp.escape(segments.first)}(\z|[\s-])/i
-      results.select do |place|
-        place.in_england? && !place.minor? && whole_word.match?(place.name) && qualifiers_match?(place)
+      if results.any? { |place| name_match?(place) }
+        []
+      else
+        whole_word = /(\A|[\s-])#{Regexp.escape(segments.first)}(\z|[\s-])/i
+        results.select do |place|
+          place.in_england? && !place.minor? && whole_word.match?(place.name) && qualifiers_match?(place)
+        end
       end
     end
 
