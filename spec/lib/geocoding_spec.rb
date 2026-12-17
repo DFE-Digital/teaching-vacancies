@@ -142,6 +142,16 @@ RSpec.describe Geocoding, geocode: true do
         end
       end
 
+      context "when the location is a nationwide one such as England" do
+        let(:location) { "England" }
+        let(:os_entries) { [os_entry.merge("NAME1" => "New England", "LOCAL_TYPE" => "Suburban Area")] }
+
+        it "does not use Ordnance Survey" do
+          expect(subject.coordinates).to eq(google_coordinates)
+          expect(a_request(:get, os_url)).not_to have_been_made
+        end
+      end
+
       context "when the Ordnance Survey API key is blank" do
         before do
           allow(Geocoder).to receive(:config_for_lookup).and_call_original

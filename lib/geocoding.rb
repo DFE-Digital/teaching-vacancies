@@ -12,11 +12,19 @@ class Geocoding
   COUNTRY_SUFFIXES = ["uk", "united kingdom", "england", "gb", "great britain"].freeze
   UK_POSTCODE = /\A[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{2}\z/i
 
+  # Searching these names applies no location filter (see LocationQuery), so Ordnance Survey never answers for them:
+  # "England" must not become a place called "New England".
+  NATIONWIDE_LOCATIONS = ["england", "uk", "united kingdom", "britain", "great britain"].freeze
+
   ACCEPTED_UK_CENTROID_LOCATIONS = ["united kingdom", "uk", "gb", "great britain", "britain"].freeze
   COORDINATES_UK_CENTROID = [55.378051, -3.435973].freeze
   COORDINATES_NO_MATCH = [0, 0].freeze
 
   attr_reader :location
+
+  def self.nationwide?(location)
+    location.to_s.strip.downcase.delete(".").in?(NATIONWIDE_LOCATIONS)
+  end
 
   def initialize(location)
     @location = location
@@ -95,9 +103,11 @@ class Geocoding
 
   # No results if there is no key (Google then answers, as before Ordnance Survey) or the API fails (logged).
   def search_ordnance_survey(term)
-    return [] if term.blank? || !OrdnanceSurvey.configured?
-
-    OrdnanceSurvey.search(term)
+    if term.blank? || self.class.nationwide?(location) || !OrdnanceSurvey.configured?
+      []
+    else
+      OrdnanceSurvey.search(term)
+    end
   rescue OrdnanceSurvey::Unavailable
     []
   end
@@ -113,11 +123,11 @@ class Geocoding
   # "Bolton Abbey, Skipton": older Google Places suggestions name a nearby locality that Ordnance Survey doesn't record
   # for the place, so look the locality up too and use the place with that name that is closest to it.
   def place_near_locality(matcher)
-    return if segments.one? || postcode_segment || !matcher.name_matches?
-
-    # Every part after the name must describe the locality ("Newport, Newport, Wales" is not Newport, Newport).
-    locality = OrdnanceSurveyMatcher.new(segments: segments.drop(1), results: search_ordnance_survey(segments.second)).exact_match
-    matcher.nearest_to(locality) if locality
+    if segments.many? && postcode_segment.nil? && matcher.name_matches?
+      # Every part after the name must describe the locality ("Newport, Newport, Wales" is not Newport, Newport).
+      locality = OrdnanceSurveyMatcher.new(segments: segments.drop(1), results: search_ordnance_survey(segments.second)).exact_match
+      matcher.nearest_to(locality) if locality
+    end
   end
 
   # 'components: "country:gb"' is used to restrict the results to within the UK.

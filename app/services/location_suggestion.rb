@@ -14,8 +14,8 @@ class LocationSuggestion
   PLACE_LOCAL_TYPES = (Geocoding::OrdnanceSurvey::LOCAL_TYPES - %w[Postcode]).freeze
   # An outward code and at least the digit of the inward code.
   PARTIAL_POSTCODE = /\A[A-Z]{1,2}\d[A-Z\d]?\s*\d[A-Z]{0,2}\z/i
-  # A place named as an area, or as part of its name (Brighton and "Brighton and Hove"), this close to the area's
-  # centre is taken to be the same place, and only the area is suggested.
+  # A place named after an area, this close to the area's centre, is taken to be the same place, and only the area is
+  # suggested.
   SAME_PLACE_KM = 10
 
   class InsufficientLocationInput < StandardError; end
@@ -33,9 +33,11 @@ class LocationSuggestion
 
   # The suggestions. Raises Geocoding::OrdnanceSurvey::Unavailable if Ordnance Survey can't be used.
   def suggest_locations
-    return postcode_suggestions if PARTIAL_POSTCODE.match?(location_input.strip)
-
-    (typed_location + area_names + place_labels).uniq.first(NUMBER_OF_SUGGESTIONS)
+    if PARTIAL_POSTCODE.match?(location_input.strip)
+      postcode_suggestions
+    else
+      (typed_location + area_names + place_labels).uniq.first(NUMBER_OF_SUGGESTIONS)
+    end
   end
 
   private
@@ -66,44 +68,47 @@ class LocationSuggestion
   # Ordnance Survey place Geocoding picks for it. It comes first, so that the list agrees with the search ("Kingston"
   # searches Kingston upon Thames, "Durham" the city of Durham).
   def typed_location
-    return [] if location_input.include?(",")
-
-    polygon = LocationPolygon.with_name(location_input.strip)
-    return [area_label(polygon)] if polygon
-
-    # A place that is also a suggested area ("Weston" finds Weston-super-Mare) is left to the area.
-    place = matcher.match
-    return [] if place.nil? || same_as_an_area?(place)
-
-    [labelled(place)].compact
+    if location_input.include?(",")
+      []
+    elsif (polygon = LocationPolygon.with_name(location_input.strip))
+      [area_label(polygon)]
+    else
+      # A place that is also a suggested area ("Weston" finds Weston-super-Mare) is left to the area.
+      place = matcher.match
+      place.nil? || same_as_an_area?(place) ? [] : [labelled(place)].compact
+    end
   end
 
-  # How an area typed in full is suggested: by its display name when that names exactly this area ("kingston upon
-  # thames" as "Kingston upon Thames"), otherwise as typed.
+  # How an area typed in full is suggested: by its display name ("essex" as "Essex", "kingston upon thames" as
+  # "Kingston upon Thames"), so that it is not listed twice, otherwise as typed.
   def area_label(polygon)
-    display_name = CITIES_AND_REGIONS[polygon.name]
-    display_name && LocationPolygon.with_name(display_name) == polygon ? display_name : location_input.strip
+    display_names = [CITIES_AND_REGIONS[polygon.name], CITIES_AND_REGIONS.values.find { |name| normalise(name) == normalise(location_input) }]
+    display_names.find { |name| name && LocationPolygon.with_name(name) == polygon } || location_input.strip
   end
 
+  # Without a space "SW11" also starts the postcodes of "SW1 1AA", so those that spell it as typed come first.
   def postcode_suggestions
     search_ordnance_survey(location_input.strip, %w[Postcode])
+      .select(&:in_england?)
       .map(&:name)
       .select { |postcode| normalise(postcode).start_with?(normalise(location_input)) }
+      .sort_by.with_index { |postcode, index| [postcode.upcase.start_with?(location_input.strip.upcase) ? 0 : 1, index] }
       .first(NUMBER_OF_SUGGESTIONS)
   end
 
   # The Names API matches whole words fuzzily ("Nott" finds Bott End and Nottingham), so only the places whose name,
   # or a later word of a town or suburb ("Leam" finds Royal Leamington Spa), starts with the search are kept.
   def candidate_places
-    places.select do |place|
+    places.select(&:in_england?).select do |place|
       words = place.name.split(/[\s-]/)
       starts = place.minor? ? [0] : words.each_index
       starts.any? { |index| normalise(words.drop(index).join).start_with?(search_key) }
     end
   end
 
-  # The places Ordnance Survey returns for the search, at most 100: Geocoding chooses among a different set when the
-  # suggestion is searched, which `qualifiers` allows for.
+  # The places Ordnance Survey returns for the search, in England or not, at most 100: Geocoding chooses among a
+  # different set when the suggestion is searched, which `qualifiers` allows for. Places outside England are kept so
+  # that the match agrees with Geocoding ("Cardiff" is not "Walton Cardiff").
   def places
     @places ||= search_ordnance_survey(search_name, PLACE_LOCAL_TYPES)
       .uniq(&:key)
@@ -113,10 +118,10 @@ class LocationSuggestion
     places.select { |place| place.named?(name) }
   end
 
-  # The results in England for the term. Raises Geocoding::OrdnanceSurvey::Unavailable if Ordnance Survey can't be
+  # The results for the term. Raises Geocoding::OrdnanceSurvey::Unavailable if Ordnance Survey can't be
   # used: the suggestions would be incomplete, so none are given (the endpoint answers 503, which is not cached).
   def search_ordnance_survey(term, local_types)
-    Geocoding::OrdnanceSurvey.search(term, local_types:, maxresults: 100).select(&:in_england?)
+    Geocoding::OrdnanceSurvey.search(term, local_types:, maxresults: 100)
   end
 
   # Up to two regions, counties and cities with a polygon whose name, or a word in it onwards, starts with the search
@@ -152,9 +157,10 @@ class LocationSuggestion
   end
 
   def same_as_an_area?(place)
-    name = normalise(place.name)
+    # Named as the area, or as whole words of its name: Brighton and "Brighton and Hove", not Warwick and "Warwickshire".
+    whole_words = /(\A|[\s-])#{Regexp.escape(place.name)}(\z|[\s-])/i
     areas.any? do |area_name, polygon|
-      normalise(area_name).include?(name) && polygon.centroid &&
+      whole_words.match?(area_name) && polygon.centroid &&
         Geocoder::Calculations.distance_between([polygon.centroid.y, polygon.centroid.x], place.coordinates, units: :km) <= SAME_PLACE_KM
     end
   end

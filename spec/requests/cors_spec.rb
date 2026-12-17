@@ -6,7 +6,7 @@ RSpec.describe "CORS" do
     let(:params) { { api_version: 1, location: location_query, format: "json" } }
 
     before do
-      allow_any_instance_of(LocationSuggestion).to receive(:suggest_locations).and_return([[], []])
+      allow_any_instance_of(LocationSuggestion).to receive(:suggest_locations).and_return([])
       get api_location_suggestion_path(params), headers: headers
     end
 
