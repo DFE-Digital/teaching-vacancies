@@ -39,6 +39,11 @@ Production commands need the `s189 TV production PIM` role, and a second person 
 Request it now and carry on with step 5 while you wait. See
 [Getting Production access on Azure Platform](../infrastructure/hosting.md#getting-production-access-on-azure-platform).
 
+**If a command fails with `Forbidden`** (or asks you to log in), log in to Azure with `az login`, as
+described in [Login from Azure Console](../infrastructure/hosting.md#login-from-azure-console), then run
+the command again. You don't need to get the cluster credentials yourself: the `make` commands on this
+page do that. In production, also check that your PIM role has been approved and hasn't expired.
+
 ### 3. Stop
 
 ```
@@ -118,6 +123,7 @@ service is stopped. If you need one for the ATS keys (item 7 above), or for the 
 
 1. Add the CloudFront block rule from step 5 first, so the public can't reach the app.
 2. `make production scale-app REPLICAS=1 CONFIRM_PRODUCTION=YES`. **Don't start the worker.**
+   Wait for the pod to start before opening the console. If `railsc` fails straight away, try again shortly.
 3. Do what you need to, then run `make production emergency-stop CONFIRM_PRODUCTION=YES` again.
 
 The one pod is still reachable on the direct `teacherservices.cloud` hostname during this window.
@@ -155,8 +161,9 @@ Only do this when it is safe to run the service again.
 
    It sets the replica counts from `terraform/workspace-variables/production.tfvars.json` (currently 8 web
    and 4 worker) and prints the deployments.
-6. Check that the table shows the full counts, that `https://teaching-vacancies.service.gov.uk/check`
-   returns 200, and that you can search for a job.
+6. The table can show `0` under `READY` at first, because the pods are still starting. Wait, then check that
+   both deployments are fully ready (run `emergency-restore` again to reprint the table; it is safe to repeat),
+   that `https://teaching-vacancies.service.gov.uk/check` returns 200, and that you can search for a job.
 7. Look for failed jobs from the stop (`SolidQueue::FailedExecution`) and re-run any that matter.
 8. **Lift the freeze** and tell the team.
 
@@ -166,7 +173,8 @@ workflow. Terraform then sets everything back.
 
 ## Testing this runbook
 
-The Makefile targets work on every environment. Try them on a review app first:
+The Makefile targets work on every environment. If you get `Forbidden`, run `az login` (see step 2).
+Try them on a review app first:
 
 ```
 make review pr_id=NNNN emergency-stop

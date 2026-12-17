@@ -373,7 +373,7 @@ emergency-restore: get-cluster-credentials ## Restore web and worker replicas af
 	@echo
 	kubectl -n $(azure_namespace) get deployment teaching-vacancies-$(env) teaching-vacancies-$(env)-solid-queue-worker
 	@echo
-	@echo "$(env) restored. Check the /check page too."
+	@echo "$(env) is restoring. Pods take a while to start, so READY can show 0 at first. Then check the /check page."
 
 ##@ Help
 
