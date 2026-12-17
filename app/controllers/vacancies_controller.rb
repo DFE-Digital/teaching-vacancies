@@ -171,7 +171,7 @@ class VacanciesController < ApplicationController
     # This is because the coordinates Google (or other providers) use for London (for example) could be miles away from the location of the school, even if the school is
     # actually in London which could potentially confuse jobseekers.
     normalised_query = @form.location&.strip&.downcase
-    normalised_query.nil? || LocationQuery::NATIONWIDE_LOCATIONS.include?(normalised_query) || @vacancies_search.polygon.present?
+    normalised_query.blank? || LocationQuery::NATIONWIDE_LOCATIONS.include?(normalised_query) || @vacancies_search.polygon.present?
   end
 
   def store_jobseeker_location
