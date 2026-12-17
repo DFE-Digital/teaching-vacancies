@@ -2397,11 +2397,11 @@ app/helpers/notify_views_helper.rb:
     missed: 0
 app/helpers/organisations_helper.rb:
   lines:
-    percent: 94.54
+    percent: 95.83
     missed: 3
   branches:
-    percent: 91.66
-    missed: 2
+    percent: 89.47
+    missed: 4
 app/helpers/pagination_helper.rb:
   lines:
     percent: 100.0

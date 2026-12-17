@@ -24,11 +24,11 @@ FactoryBot.define do
     sequence(:urn) { |n| n + 100_000 }
     url { Faker::Internet.url(host: "example.com") }
 
-    trait :with_school_capacity do
-      number_of_pupils { Faker::Number.number(digits: 3) }
-      school_capacity { Faker::Number.number(digits: 4) }
-    end
-
+    # trait :with_school_capacity do
+    #   number_of_pupils { Faker::Number.number(digits: 3) }
+    #   school_capacity { Faker::Number.number(digits: 4) }
+    # end
+    #
     trait :with_image do
       after(:build) do |school|
         blank_image = File.open(Rails.root.join("spec/fixtures/files/blank_image.png"))

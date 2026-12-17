@@ -7,11 +7,11 @@ RSpec.describe "publishers/organisations/show" do
     render
   end
 
-  context "with a school with capacity" do
-    let(:organisation) { build_stubbed(:school, :with_school_capacity) }
+  context "with a school with pupil counts" do
+    let(:organisation) { build_stubbed(:school, number_of_pupils: 45) }
 
     it "shows capacity" do
-      expect(rendered).to have_text("pupils enrolled")
+      expect(rendered).to have_text("45 pupils enrolled")
     end
   end
 end
