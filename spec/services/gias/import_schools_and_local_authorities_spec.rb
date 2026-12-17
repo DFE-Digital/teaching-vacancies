@@ -112,14 +112,14 @@ RSpec.describe Gias::ImportSchoolsAndLocalAuthorities do
           "https://ea-edubase-api-prod.azurewebsites.net/edubase/downloads/public/edubasealldata#{datestring}.csv",
         ).to_return(body:
                         "URN,EstablishmentName,EstablishmentTypeGroup (code)," \
-                          "NumberOfPupils,SchoolCapacity," \
+                          "NumberOfPupils,SchoolCapacity,TrustSchoolFlag (code),Trusts (code)," \
                           "EstablishmentTypeGroup (name),TypeOfEstablishment (name)," \
                           "ReligiousCharacter (name),EstablishmentStatus (name),County (name),LA (name)," \
                           "StatutoryHighAge,StatutoryLowAge,GOR (name),PhaseOfEducation (code),UKPRN," \
                           "SchoolWebsite,Street," \
                           "Town,Postcode\n" \
                           "100000,St John\x92s School,999," \
-                          "27,34," \
+                          "27,34,5,4," \
                           "Independent schools,Other independent school," \
                           "None,Open,Hampshire,," \
                           "11,7,Region,0,11111," \
@@ -139,14 +139,14 @@ RSpec.describe Gias::ImportSchoolsAndLocalAuthorities do
           "https://ea-edubase-api-prod.azurewebsites.net/edubase/downloads/public/edubasealldata#{datestring}.csv",
         ).to_return(body:
                         "URN,EstablishmentName,EstablishmentTypeGroup (code)," \
-                          "NumberOfPupils,SchoolCapacity," \
+                          "NumberOfPupils,SchoolCapacity,TrustSchoolFlag (code),Trusts (code)," \
                           "EstablishmentTypeGroup (name),TypeOfEstablishment (name)," \
                           "ReligiousCharacter (name),EstablishmentStatus (name),County (name),LA (name)," \
                           "StatutoryHighAge,StatutoryLowAge,GOR (name),PhaseOfEducation (code),UKPRN," \
                           "SchoolWebsite,Street," \
                           "Town,Postcode\n" \
                           "100000,St John\x92s School,999," \
-                          "27,34," \
+                          "27,34,5,4," \
                           "Invalid school type,Other independent school," \
                             "None,Open,Hampshire,," \
                             "11,7,Region,0,11111," \
@@ -166,14 +166,14 @@ RSpec.describe Gias::ImportSchoolsAndLocalAuthorities do
         ).to_return(body:
                         "URN,EstablishmentName,EstablishmentTypeGroup (code)," \
                           "EstablishmentTypeGroup (name),TypeOfEstablishment (name)," \
-                          "NumberOfPupils,SchoolCapacity," \
+                          "NumberOfPupils,SchoolCapacity,TrustSchoolFlag (code),Trusts (code)," \
                           "ReligiousCharacter (name),EstablishmentStatus (name),County (name),LA (name)," \
                           "StatutoryHighAge,StatutoryLowAge,GOR (name),PhaseOfEducation (code),UKPRN," \
                           "SchoolWebsite,Street," \
                           "Town,Postcode\n" \
                           "100000,St John\x92s School,999," \
                           "Independent schools,Other independent school," \
-                          "27,34," \
+                          "27,34,5,4," \
                           "None,Open,Hampshire,," \
                             "11,7,Region,0,11111," \
                           "test.com,?,?,?")
@@ -188,14 +188,14 @@ RSpec.describe Gias::ImportSchoolsAndLocalAuthorities do
         ).to_return(body:
                         "URN,EstablishmentName,EstablishmentTypeGroup (code)," \
                           "EstablishmentTypeGroup (name),TypeOfEstablishment (name)," \
-                          "NumberOfPupils,SchoolCapacity," \
+                          "NumberOfPupils,SchoolCapacity,TrustSchoolFlag (code),Trusts (code)," \
                           "ReligiousCharacter (name),EstablishmentStatus (name),County (name),LA (name)," \
                           "StatutoryHighAge,StatutoryLowAge,GOR (name),PhaseOfEducation (code),UKPRN," \
                           "SchoolWebsite,Street," \
                           "Town,Postcode\n" \
                           "100000,St John\x92s School,999," \
                           "Independent schools,Other independent school," \
-                          "27,34," \
+                          "27,34,5,4," \
                             "None,Open,Hampshire,," \
                             "11,7,Region,0,11111," \
                           ",?,?,?")

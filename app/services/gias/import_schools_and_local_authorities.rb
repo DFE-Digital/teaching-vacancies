@@ -41,6 +41,8 @@ class Gias::ImportSchoolsAndLocalAuthorities
       religious_character: "ReligiousCharacter (name)",
       number_of_pupils: "NumberOfPupils",
       school_capacity: "SchoolCapacity",
+      trust_school_flag_code: "TrustSchoolFlag (code)",
+      trusts_code: "Trusts (code)",
     }.freeze
 
     private
