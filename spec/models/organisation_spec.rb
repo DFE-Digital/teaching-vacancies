@@ -184,47 +184,12 @@ RSpec.describe Organisation do
     end
   end
 
-  describe "#refresh_gias_data_hash" do
-    subject { create(:school, gias_data: { foo: "bar" }, gias_data_hash: hash) }
-
-    let(:sha_256_hexdigest_for_foo_bar) { "e1d4f8c43b7b0393ffc10bf5959d52154d99abc9cb4b19f2f6b032d0b991e21e" }
-
-    context "when the gias_data has changed" do
-      let(:hash) { "Foo" }
-
-      it "recomputes the hash" do
-        expect { subject.refresh_gias_data_hash }
-          .to change { subject.gias_data_hash }
-          .from("Foo")
-          .to(sha_256_hexdigest_for_foo_bar)
-      end
-    end
-
-    context "when the gias_data has not changed" do
-      let(:hash) { sha_256_hexdigest_for_foo_bar }
-
-      it "does not change the hash" do
-        subject.refresh_gias_data_hash
-        expect(subject.gias_data_hash_previously_was).to be_nil
-      end
-    end
-  end
-
   describe ".not_closed" do
     let!(:open_trust) { create(:trust, establishment_status: "Open") }
     let!(:closed_trust) { create(:trust, establishment_status: "Closed") }
 
     it "returns open trusts and excludes closed trusts" do
       expect(Organisation.trusts.not_closed).to contain_exactly(open_trust)
-    end
-  end
-
-  describe ".trusts_not_closed" do
-    let!(:open_trust) { create(:trust, gias_data: { "Group Status" => "Open" }) }
-    let!(:closed_trust) { create(:trust, gias_data: { "Group Status" => "Closed" }) }
-
-    it "returns trusts whose group status is not closed" do
-      expect(Organisation.trusts_not_closed).to contain_exactly(open_trust)
     end
   end
 
@@ -278,7 +243,7 @@ RSpec.describe Organisation do
     let(:welsh_school) { create(:school, establishment_status: "Open", detailed_school_type: "Welsh establishment") }
     let(:registered_trust) { create(:trust, name: "Reg Trust") }
     let!(:unregistered_trust) { create(:trust, name: "Unreg Trust") }
-    let!(:closed_trust) { create(:trust, establishment_status: "Closed", gias_data: { "Group Status" => "Closed" }) }
+    let!(:closed_trust) { create(:trust, establishment_status: "Closed") }
 
     before do
       create(:publisher, organisations: [registered_trust,
@@ -294,8 +259,7 @@ RSpec.describe Organisation do
     end
 
     it "does not return closed trusts or closed or out-of-scope schools" do
-      expect(Organisation.visible_to_jobseekers.map(&:name))
-        .to match_array([open_school, registered_trust, unregistered_trust, fe_school].map(&:name))
+      expect(Organisation.visible_to_jobseekers).to contain_exactly(open_school, registered_trust, unregistered_trust, fe_school)
     end
   end
 

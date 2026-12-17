@@ -176,11 +176,6 @@ production:
     class: 'ImportOrganisationDataJob'
     queue: low
 
-  refresh_organisations_gias_data_hash:
-    schedule: '0 23 * * *' # "At 23:00."
-    class: 'RefreshOrganisationsGiasDataHashJob'
-    queue: low
-
   index_newly_published_vacancies:
     schedule: '01 00 * * *' # "At 00:01."
     class: 'IndexNewlyPublishedVacanciesJob'

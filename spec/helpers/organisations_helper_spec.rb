@@ -111,4 +111,22 @@ RSpec.describe OrganisationsHelper do
       end
     end
   end
+
+  describe "#school_size" do
+    context "with pupil couint" do
+      let(:school) { build_stubbed(:school, number_of_pupils: 45) }
+
+      it "shows pupils" do
+        expect(helper.school_size(school)).to eq("45 pupils enrolled")
+      end
+    end
+
+    context "with capacity" do
+      let(:school) { build_stubbed(:school, school_capacity: 300) }
+
+      it "shows capacity" do
+        expect(helper.school_size(school)).to eq("Up to 300 pupils")
+      end
+    end
+  end
 end

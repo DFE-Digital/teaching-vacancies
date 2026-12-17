@@ -84,15 +84,14 @@ module OrganisationsHelper
   end
 
   def school_size(school)
-    if school.gias_data.present?
-      return number_of_pupils(school) if school.gias_data["NumberOfPupils"].present?
-      return school_capacity(school) if school.gias_data["SchoolCapacity"].present?
-    end
+    return number_of_pupils(school) if school.number_of_pupils.present?
+    return school_capacity(school) if school.school_capacity.present?
+
     I18n.t("vacancies.listing.schools.no_information")
   end
 
   def school_has_school_size_data?(school)
-    school.gias_data["NumberOfPupils"].present? || school.gias_data["SchoolCapacity"].present?
+    school.number_of_pupils.present? || school.school_capacity.present?
   end
 
   def school_is_part_of_a_trust?(school)
@@ -115,13 +114,11 @@ module OrganisationsHelper
   private
 
   def number_of_pupils(school)
-    return unless (number = school.gias_data["NumberOfPupils"])
-
-    I18n.t("vacancies.listing.schools.size.enrolled", number: number)
+    I18n.t("vacancies.listing.schools.size.enrolled", number: school.number_of_pupils)
   end
 
   def school_capacity(school)
-    I18n.t("vacancies.listing.schools.size.up_to", capacity: school.gias_data["SchoolCapacity"])
+    I18n.t("vacancies.listing.schools.size.up_to", capacity: school.school_capacity)
   end
 
   def missing_profile_information_notification(prompt)

@@ -141,8 +141,7 @@ class Gias::ImportSchoolsAndLocalAuthorities
                   raw_value
                 end
         [key, value]
-      }.merge(gias_data: row.to_h)
-                     .merge(school_location_data(row))
+      }.merge(school_location_data(row))
                      .transform_values(&:presence)
     end
 
