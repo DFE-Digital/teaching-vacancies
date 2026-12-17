@@ -194,8 +194,8 @@ RSpec.describe Organisation do
     let(:independent_special_school) { create(:school, establishment_status: "Open", detailed_school_type: "Other independent special school") }
     let(:higher_education_school) { create(:school, establishment_status: "Open", detailed_school_type: "Higher education institutions") }
     let(:welsh_school) { create(:school, establishment_status: "Open", detailed_school_type: "Welsh establishment") }
-    let(:registered_trust) { create(:trust, name: 'Reg Trust') }
-    let!(:unregistered_trust) { create(:trust, name: 'Unreg Trust') }
+    let(:registered_trust) { create(:trust, name: "Reg Trust") }
+    let!(:unregistered_trust) { create(:trust, name: "Unreg Trust") }
     let!(:closed_trust) { create(:trust, establishment_status: "Closed") }
 
     before do
