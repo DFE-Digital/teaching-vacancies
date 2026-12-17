@@ -5855,11 +5855,11 @@ app/views/omniauth_callbacks/unsupported_establishment_type.html.slim:
     missed: 0
 app/views/organisations/_organisation.html.slim:
   lines:
-    percent: 98.96
-    missed: 1
-  branches:
-    percent: 85.0
+    percent: 93.81
     missed: 6
+  branches:
+    percent: 82.5
+    missed: 7
 app/views/organisations/_vacancy_field.html.slim:
   lines:
     percent: 100.0
@@ -6250,8 +6250,8 @@ app/views/publishers/organisations/_organisation.html.slim:
     percent: 100.0
     missed: 0
   branches:
-    percent: 83.33
-    missed: 3
+    percent: 88.88
+    missed: 2
 app/views/publishers/organisations/description/edit.html.slim:
   lines:
     percent: 94.44

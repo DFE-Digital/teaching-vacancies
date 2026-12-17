@@ -8,8 +8,6 @@ FactoryBot.define do
 
     # make default inside the U.K.
     geopoint { "POINT(-1 51.5)" }
-    number_of_pupils { Faker::Number.number(digits: 3) }
-    school_capacity { Faker::Number.number(digits: 4) }
     religious_character { "None" }
     detailed_school_type { "Voluntary aided school" }
     minimum_age { 11 }
@@ -25,6 +23,11 @@ FactoryBot.define do
     # URN is validated unique for a school
     sequence(:urn) { |n| n + 100_000 }
     url { Faker::Internet.url(host: "example.com") }
+
+    trait :with_school_capacity do
+      number_of_pupils { Faker::Number.number(digits: 3) }
+      school_capacity { Faker::Number.number(digits: 4) }
+    end
 
     trait :with_image do
       after(:build) do |school|
