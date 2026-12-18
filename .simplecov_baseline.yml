@@ -2400,8 +2400,8 @@ app/helpers/organisations_helper.rb:
     percent: 90.54
     missed: 7
   branches:
-    percent: 76.19
-    missed: 10
+    percent: 77.5
+    missed: 9
 app/helpers/pagination_helper.rb:
   lines:
     percent: 100.0
@@ -3039,6 +3039,13 @@ app/models/concerns/database_indexable.rb:
   branches:
     percent: 100.0
     missed: 0
+app/models/concerns/encrypted_fields_plaintext_mirror.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
 app/models/concerns/malware_scannable.rb:
   lines:
     percent: 100.0
@@ -3524,8 +3531,8 @@ app/models/vacancy_conflict_attempt.rb:
     missed: 0
 app/models/vacancy_template.rb:
   lines:
-    percent: 100.0
-    missed: 0
+    percent: 93.33
+    missed: 2
   branches:
     percent: 100.0
     missed: 0
@@ -3761,6 +3768,27 @@ app/services/document_preview_service/job_application_sample.rb:
     percent: 100.0
     missed: 0
 app/services/email_address_audit.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+app/services/encrypted_fields.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+app/services/encrypted_fields/backfill.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+app/services/encrypted_fields/verification.rb:
   lines:
     percent: 100.0
     missed: 0
@@ -7884,6 +7912,13 @@ lib/tasks/data.rake:
     percent: 100.0
     missed: 0
 lib/tasks/discard_invalid_subscriptions.rake:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+lib/tasks/encrypted_fields.rake:
   lines:
     percent: 100.0
     missed: 0

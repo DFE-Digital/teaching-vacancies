@@ -22,7 +22,7 @@ module OrganisationsHelper
   end
 
   def organisation_type(organisation)
-    return organisation.group_type&.humanize if organisation.school_group?
+    return organisation.group_type.humanize if organisation.school_group?
 
     school_type = if organisation.fe_college?
                     "FE College"
@@ -36,28 +36,28 @@ module OrganisationsHelper
       "ages #{organisation.minimum_age} to #{organisation.maximum_age}",
     ]
 
-    school_type_details.reject(&:blank?).reject { |str| str == I18n.t("vacancies.listing.schools.not_given") }.join(", ")
+    school_type_details.compact.join(", ")
   end
 
   def organisation_label(organisation)
     if organisation.fe_college?
       "College"
-    elsif organisation.school?
-      "School"
-    else
+    elsif organisation.trust_or_la?
       "Organisation"
+    else
+      "School"
     end
   end
 
   def organisation_type_basic(organisation)
     if organisation.fe_college?
       "college"
-    elsif organisation.school?
-      "school"
+    elsif organisation.trust?
+      "trust"
     elsif organisation.local_authority?
       "local authority"
     else
-      "trust"
+      "school"
     end
   end
 

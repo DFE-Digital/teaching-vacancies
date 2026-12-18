@@ -476,7 +476,6 @@ en:
         address: Address
         age_range: Age range
         no_information: No information available
-        not_given: Not given
         ofsted_report: Ofsted report
         organisation_page: '%{organisation_type} page'
         phase: Education phase
