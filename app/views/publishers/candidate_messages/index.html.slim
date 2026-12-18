@@ -1,5 +1,8 @@
 - content_for :page_title_prefix, current_organisation.name
 
+- content_for :breadcrumbs do
+  = account_breadcrumbs t("publishers.your_accounts.show.messages.link")
+
 h1.govuk-heading-l Candidate messages
 
 = tvs_tabs do |t|

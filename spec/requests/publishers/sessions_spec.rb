@@ -53,10 +53,9 @@ RSpec.describe "Redirect to correct authentication method" do
     before do
       allow(organisation).to receive(:profile_complete?).and_return(false)
       allow_any_instance_of(Publishers::BaseController).to receive(:current_organisation).and_return(organisation)
-      allow_any_instance_of(Publishers::VacanciesController).to receive(:signing_in?).and_return(true)
 
       sign_in(publisher, scope: :publisher)
-      get organisation_jobs_with_type_path
+      get publisher_root_path
     end
 
     after { sign_out(publisher) }

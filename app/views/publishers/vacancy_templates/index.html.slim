@@ -1,3 +1,7 @@
+- content_for :breadcrumbs do
+  = account_breadcrumbs t("jobs.dashboard.saved_job_templates.tab_heading"),
+                        t("publishers.your_accounts.show.manage_jobs.link") => organisation_jobs_with_type_path
+
 .govuk-grid-row
   .govuk-grid-column-three-quarters
     .help-guide--mobile.help-guide--border-bottom

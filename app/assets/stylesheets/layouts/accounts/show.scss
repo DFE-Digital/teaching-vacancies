@@ -1,0 +1,70 @@
+@use 'govuk-frontend/dist/govuk/base' as *;
+
+.account-section {
+  display: flex;
+  gap: 15px;
+  align-items: flex-start;
+}
+
+.account-section__icon {
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  background-position: center;
+  background-size: 24px;
+
+  &--applications {
+    background-color: govuk-colour('magenta', $variant: 'tint-80');
+    background-image: url('/svg/icon-account-applications.svg');
+  }
+
+  &--saved-jobs {
+    background-color: govuk-colour('teal', $variant: 'tint-80');
+    background-image: url('/svg/icon-account-saved-jobs.svg');
+  }
+
+  &--job-alerts {
+    background-color: govuk-colour('blue', $variant: 'tint-80');
+    background-image: url('/svg/icon-account-job-alerts.svg');
+  }
+
+  &--notifications {
+    background-color: govuk-colour('green', $variant: 'tint-80');
+    background-image: url('/svg/icon-account-notifications.svg');
+  }
+
+  &--profile {
+    background-color: govuk-colour('purple', $variant: 'tint-80');
+    background-image: url('/svg/icon-account-profile.svg');
+  }
+
+  &--help {
+    background-color: govuk-colour('black', $variant: 'tint-95');
+    background-image: url('/svg/icon-account-help.svg');
+  }
+
+  &--publisher-manage-jobs {
+    background-color: govuk-colour('magenta', $variant: 'tint-80');
+    background-image: url('/svg/icon-account-publisher-manage-jobs.svg');
+  }
+
+  &--publisher-messages {
+    background-color: govuk-colour('teal', $variant: 'tint-80');
+    background-image: url('/svg/icon-account-publisher-messages.svg');
+  }
+
+  &--publisher-statistics {
+    background-color: govuk-colour('blue', $variant: 'tint-80');
+    background-image: url('/svg/icon-account-publisher-statistics.svg');
+  }
+
+  &--publisher-notifications {
+    background-color: govuk-colour('green', $variant: 'tint-80');
+    background-image: url('/svg/icon-account-publisher-notifications.svg');
+  }
+
+  &--publisher-profile {
+    background-color: govuk-colour('black', $variant: 'tint-95');
+    background-image: url('/svg/icon-account-publisher-profile.svg');
+  }
+}

@@ -2,6 +2,7 @@ class Publishers::Vacancies::BuildController < Publishers::Vacancies::WizardBase
   include Wicked::Wizard
   include OrganisationsHelper
 
+  before_action :require_local_authority_to_choose_schools
   before_action :set_vacancy, only: %i[show update]
 
   before_action :set_steps

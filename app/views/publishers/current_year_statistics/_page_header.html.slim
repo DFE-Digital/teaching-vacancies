@@ -1,5 +1,8 @@
 - content_for :page_title_prefix, t(".title")
 
+- content_for :breadcrumbs do
+  = account_breadcrumbs t("publishers.your_accounts.show.statistics.link")
+
 h1.govuk-heading-l = t(".title")
 
 p.govuk-body = t(".this_may_include")
