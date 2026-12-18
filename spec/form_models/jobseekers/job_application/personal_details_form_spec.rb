@@ -21,6 +21,7 @@ RSpec.describe Jobseekers::JobApplication::PersonalDetailsForm, type: :model do
       working_pattern_details: "I will NOT work on Mondays.",
       has_ni_number: "yes",
       national_insurance_number: "DE 45 45 45 D",
+      has_previous_names: "false",
     }
   end
 
@@ -75,6 +76,50 @@ RSpec.describe Jobseekers::JobApplication::PersonalDetailsForm, type: :model do
         expect(form).not_to be_valid
         expect(form.errors.messages).to eq(has_ni_number: ["Select yes if you have a National Insurance number"])
       end
+    end
+  end
+
+  describe "previous last names" do
+    let(:form) { described_class.new(valid_params.merge(has_previous_names:, previous_names:)) }
+    let(:previous_names) { nil }
+
+    context "when the question is not answered" do
+      let(:has_previous_names) { "" }
+
+      it "is not valid" do
+        expect(form).not_to be_valid
+        expect(form.errors.messages).to eq(has_previous_names: ["Select yes if you have used a different last name before"])
+      end
+    end
+
+    context "when the jobseeker has used a different last name without giving it" do
+      let(:has_previous_names) { "true" }
+
+      it "is not valid" do
+        expect(form).not_to be_valid
+        expect(form.errors.messages).to eq(previous_names: ["Enter your previous last name or names"])
+      end
+    end
+
+    context "when the jobseeker gives their previous last names" do
+      let(:has_previous_names) { "true" }
+      let(:previous_names) { "Smith, Jones" }
+
+      it { expect(form).to be_valid }
+    end
+  end
+
+  describe ".load_form" do
+    it "answers yes for an application that only has previous names" do
+      job_application = build_stubbed(:job_application, has_previous_names: nil, previous_names: "Smith")
+
+      expect(described_class.load_form(job_application)[:has_previous_names]).to be(true)
+    end
+
+    it "leaves the question unanswered for an application without previous names" do
+      job_application = build_stubbed(:job_application, has_previous_names: nil, previous_names: nil)
+
+      expect(described_class.load_form(job_application)[:has_previous_names]).to be_nil
     end
   end
 

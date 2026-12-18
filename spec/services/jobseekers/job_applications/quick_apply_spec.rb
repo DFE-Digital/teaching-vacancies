@@ -13,7 +13,7 @@ RSpec.describe Jobseekers::JobApplications::QuickApply do
       before do
         allow(vacancy).to receive(:uploaded_form?).and_return(false)
         allow(vacancy).to receive(:create_job_application_for).with(jobseeker).and_return(new_job_application)
-        allow(jobseeker).to receive_messages(has_submitted_native_job_application?: true)
+        allow(jobseeker).to receive_messages(has_submitted_native_job_application?: true, jobseeker_profile: nil)
       end
 
       it "prefills the new job application from the previous job application" do
@@ -86,6 +86,32 @@ RSpec.describe Jobseekers::JobApplications::QuickApply do
         expect(job_application.last_name).to be_blank
         expect(job_application.phone_number).to be_blank
         expect(job_application.has_right_to_work_in_uk).to be_nil
+      end
+    end
+
+    context "when the jobseeker has answered the previous last name question on their profile" do
+      let(:jobseeker) { create(:jobseeker) }
+      let(:vacancy) { create(:vacancy) }
+
+      before do
+        create(:job_application, :status_submitted, jobseeker:, has_previous_names: true, previous_names: "Doe")
+        create(:jobseeker_profile, jobseeker:, personal_details: build(:personal_details, has_previous_names:, previous_names: "Smith"))
+      end
+
+      context "when they have used a different last name" do
+        let(:has_previous_names) { true }
+
+        it "fills in the previous last names from the profile" do
+          expect(subject.job_application).to have_attributes(has_previous_names: true, previous_names: "Smith")
+        end
+      end
+
+      context "when they have not used a different last name" do
+        let(:has_previous_names) { false }
+
+        it "fills in the answer from the profile" do
+          expect(subject.job_application).to have_attributes(has_previous_names: false, previous_names: nil)
+        end
       end
     end
 

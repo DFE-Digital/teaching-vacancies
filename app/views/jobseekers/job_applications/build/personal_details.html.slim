@@ -10,7 +10,11 @@ p.govuk-body = t(".description")
 
   = f.govuk_text_field :first_name, label: { size: "s" }, width: "one-half", aria: { required: true }, autocomplete: "given-name"
   = f.govuk_text_field :last_name, label: { size: "s" }, width: "one-half", aria: { required: true }, autocomplete: "family-name"
-  = f.govuk_text_field :previous_names, label: { size: "s" }, width: "one-half"
+  p.govuk-body = t(".previous_names_profile_html", link: govuk_link_to(t(".previous_names_profile_link"), jobseekers_profile_path))
+  = f.govuk_radio_buttons_fieldset :has_previous_names, legend: { size: "s" } do
+    = f.govuk_radio_button :has_previous_names, "true", link_errors: true do
+      = f.govuk_text_field :previous_names, label: { size: "s" }, width: "one-half"
+    = f.govuk_radio_button :has_previous_names, "false"
   = f.govuk_fieldset legend: { text: t("helpers.legend.jobseekers_job_application_personal_details_form.your_address") } do
     = f.govuk_text_field :street_address, width: "two-thirds", autocomplete: "street-address"
     = f.govuk_text_field :city, width: "two-thirds", autocomplete: "address-level2"

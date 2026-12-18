@@ -21,7 +21,7 @@ RSpec.describe Jobseekers::JobApplications::PrefillJobApplicationFromPreviousApp
 
       context "when all steps from the most recent application are relevant to the new application" do
         let(:attributes_to_copy) do
-          %i[first_name last_name previous_names street_address city country postcode phone_number
+          %i[first_name last_name previous_names has_previous_names street_address city country postcode phone_number
              national_insurance_number qualified_teacher_status qualified_teacher_status_year qualified_teacher_status_details
              is_statutory_induction_complete is_support_needed support_needed_details notify_before_contact_referers]
         end

@@ -26,7 +26,7 @@ RSpec.describe BlankJobApplicationPdf do
       [
         [I18n.t("first_name", scope:), nil],
         [I18n.t("last_name", scope:), nil],
-        [I18n.t("previous_names_optional", scope:), nil],
+        [I18n.t("previous_names_review", scope:), nil],
         [I18n.t("helpers.legend.jobseekers_job_application_personal_details_form.your_address"), nil],
         [I18n.t("phone_number", scope:), nil],
         [I18n.t("email_address", scope:), nil],

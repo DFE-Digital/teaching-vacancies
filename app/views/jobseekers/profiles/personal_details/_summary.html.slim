@@ -12,6 +12,12 @@ ruby:
       row.with_action(text: t("buttons.change"), href: edit_jobseekers_profile_personal_details_path(back_to_review: true), visually_hidden_text: " name")
     end
 
+    summary_list.with_row do |row|
+      row.with_key text: t("jobseekers.profiles.personal_details.summary.previous_names")
+      row.with_value text: model.has_previous_names.nil? ? "" : model.previous_names.presence || t("helpers.label.personal_details.has_previous_names_options.false")
+      row.with_action(text: t("buttons.change"), href: edit_jobseekers_profile_personal_details_path(back_to_review: true), visually_hidden_text: " previous last name or names")
+    end
+
     attributes.each do |attribute, options|
       value = model.public_send(attribute)
 

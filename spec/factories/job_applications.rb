@@ -15,7 +15,8 @@ FactoryBot.define do
     first_name { Faker::Name.first_name.rjust(5, "abcd") }
     # avoid last names with single quotes, as they are escaped and make tests fail sometimes
     last_name { Faker::Name.last_name.delete("'") }
-    previous_names { Faker::Name.name }
+    has_previous_names { true }
+    previous_names { Faker::Name.last_name }
     street_address { Faker::Address.street_address }
     city { Faker::Address.city }
     postcode { Faker::Address.postcode }
@@ -173,6 +174,7 @@ FactoryBot.define do
       # Personal details
       first_name { "" }
       last_name { "" }
+      has_previous_names { nil }
       previous_names { "" }
       street_address { "" }
       city { "" }
@@ -355,6 +357,7 @@ FactoryBot.define do
     trait :with_personal_details do
       first_name { Faker::Name.first_name }
       last_name {  Faker::Name.last_name }
+      has_previous_names { false }
       street_address { Faker::Address.street_address }
       city { Faker::Address.city }
       postcode { Faker::Address.postcode }

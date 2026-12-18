@@ -32,6 +32,12 @@ RSpec.describe JobApplication do
         expect(job_application.is_support_needed).to be(false)
       end
     end
+
+    it "answering no to previous last names clears them" do
+      job_application.update!(has_previous_names: false, previous_names: "Smith")
+
+      expect(job_application.reload.previous_names).to be_nil
+    end
   end
 
   describe "basic state machine" do
