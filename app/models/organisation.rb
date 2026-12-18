@@ -134,7 +134,6 @@ class Organisation < ApplicationRecord
       %w[address
          county
          detailed_school_type
-         email
          establishment_status
          group_type
          local_authority_code
