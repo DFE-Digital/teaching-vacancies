@@ -41,8 +41,8 @@ RSpec.describe "Jobseekers can sign in with fallback email authentication" do
           # Expect that the link in the email goes to the landing page
           visit consume_jobseekers_login_key_path(login_key)
 
-          expect(page).to have_content("Saved jobs")
-          expect(page).to have_current_path(jobseeker_root_path)
+          expect(page).to have_css("h1", text: I18n.t("jobseekers.accounts.show.page_title"))
+          expect(page).to have_current_path(jobseekers_account_path)
 
           expect(:jobseeker_sign_in_attempt).to have_been_enqueued_as_tvs_analytics_events_with_data({ success: "true", errors: nil }) # rubocop:disable RSpec/ExpectActual
 
@@ -57,7 +57,7 @@ RSpec.describe "Jobseekers can sign in with fallback email authentication" do
           visit consume_jobseekers_login_key_path(login_key)
           expect(page).to have_content("used")
           expect(page).to have_content("Sign in unsuccessful")
-          expect(page).to have_no_current_path(jobseeker_root_path)
+          expect(page).to have_no_current_path(jobseekers_account_path)
         end
       end
 

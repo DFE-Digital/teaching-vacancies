@@ -13,10 +13,7 @@ class Jobseekers::SessionsController < Devise::SessionsController
     end
 
     super do
-      unless redirected?
-        store_return_location(jobseeker_root_path, scope: :jobseeker)
-        session[:after_sign_in] = true
-      end
+      store_return_location(jobseeker_root_path, scope: :jobseeker) unless redirected?
     end
   end
 
