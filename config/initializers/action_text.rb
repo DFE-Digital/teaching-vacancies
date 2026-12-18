@@ -4,7 +4,7 @@ Rails.application.config.after_initialize do
   ActionText::ContentHelper.sanitizer = Rails::HTML4::Sanitizer.safe_list_sanitizer.new
 end
 
-class ActionText::RichText < ApplicationRecord
+class ActionText::RichText < ActiveRecord::Base
   class << self
     def ransackable_attributes(_auth_object = nil)
       []
