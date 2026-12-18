@@ -167,7 +167,6 @@ en:
 
   home:
     index:
-      browse_all: Browse all school and college jobs in England
       description: Search for teaching, leadership and school-based support jobs in England.
       jobseeker_section:
         signed_in:
@@ -204,7 +203,6 @@ en:
       education_phases: School phases
       fe_phases: FE College phase
       job_roles: Job roles
-      jobs_by_location: School and college jobs by location
       jobs_by_school_type_and_role: School jobs by role, phase and subject
       jobs_by_fe_type_and_role: Further education jobs by role, phase and subject
       subjects: Subjects

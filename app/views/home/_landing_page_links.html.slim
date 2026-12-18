@@ -23,5 +23,3 @@
       span id="fe_subjects"
         = render "subjects_section", subjects_columns: landing_page_fe_subjects_columns,
                                      tallied_subjects: page_tallier(fe_counts.subjects_counts, landing_page_fe_subjects_list, fe_child_subjects_list)
-    - accordion.with_section(heading_text: t(".jobs_by_location")) do
-      = render "regional_counts_section"
