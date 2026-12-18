@@ -232,3 +232,4 @@ ats_organisations << { organisations: [weydon_trust], phase: weydon_schools.firs
     organisations: organisation[:organisations],
   )
 end
+# AdminUser.create!(email: "admin@example.com", password: "password", password_confirmation: "password") if Rails.env.development?
