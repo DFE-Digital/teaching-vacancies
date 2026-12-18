@@ -41,7 +41,7 @@ COPY . .
 ENV DOCUMENTS_AZURE_STORAGE_ACCESS_KEY=throwaway_value
 ENV IMAGES_LOGOS_AZURE_STORAGE_ACCESS_KEY=throwaway_value
 
-RUN --mount=type=secret,id=master_key,env=RAILS_MASTER_KEY RAILS_ENV=production SECRET_KEY_BASE=required-to-run-but-not-used RAILS_SERVE_STATIC_FILES=1 bundle exec rake assets:precompile
+RUN --mount=type=secret,id=master_key,env=RAILS_MASTER_KEY RAILS_ENV=production DOMAIN=required-but-not-used SECRET_KEY_BASE=required-to-run-but-not-used RAILS_SERVE_STATIC_FILES=1 bundle exec rake assets:precompile
 
 # govuk-frontend fonts and images are referenced by hardcoded paths in the compiled CSS.
 # Copy them to public/assets before node_modules is deleted so they are served correctly.
