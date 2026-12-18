@@ -111,6 +111,7 @@ if ENV.fetch("COVERAGE", 0).to_i.positive?
     skip "app/views/publishers/vacancy_templates/_salary_details.html.slim"
     skip "app/views/support_users/service_data/index.html.slim"
     skip "lib/dsi_client.rb"
+    skip "app/components/vacancy_form_page_heading_component/vacancy_form_page_heading_component.html.slim"
 
     # These are markdown files, so coverage does not really make sense
     posts = %w[index show subcategory]
