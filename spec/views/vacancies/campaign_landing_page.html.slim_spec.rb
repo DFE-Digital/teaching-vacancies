@@ -41,9 +41,8 @@ RSpec.describe "vacancies/campaign_landing_page" do
   end
   let(:vacancies) { [recent_part_time_maths_job, older_part_time_maths_job].map(&:decorate) }
   let(:campaign_page) { CampaignPage["FAKE1+CAMPAIGN"] }
-  let(:campaign_params) { CampaignSearchParamsMerger.new({}, campaign_page).merged_params }
-  let(:form) { Jobseekers::SearchForm.new(campaign_params.merge(landing_page: campaign_page)) }
-  let(:vacancies_search) { Search::VacancySearch.new(form.to_hash, sort: form.sort) }
+  let(:campaign_params) { CampaignSearchParamsMerger.new({ email_parttime: "true" }, campaign_page).merged_params }
+  let(:vacancies_search) { Search::VacancySearch.new(form.to_hash) }
   let(:pagy) { pagy_array(vacancies).first }
   let(:search_results) { campaign_landing_view.find_by_id("search-results") }
 
@@ -60,13 +59,33 @@ RSpec.describe "vacancies/campaign_landing_page" do
     render
   end
 
-  it "contains the expected content and vacancies with personalized jobseeker name" do
-    expect(campaign_landing_view).to have_css("h1", text: "John, find the right mathematics fake job for you")
+  context "with a location" do
+    let(:form) { Jobseekers::SearchForm.new(campaign_params.merge(landing_page: campaign_page, location: "London")) }
 
-    expect(campaign_landing_view).to have_css("#search-results")
-    expect(search_results).to have_link(recent_part_time_maths_job.job_title, href: job_path(recent_part_time_maths_job))
-    expect(search_results).to have_link(older_part_time_maths_job.job_title, href: job_path(older_part_time_maths_job))
-    expect(campaign_landing_view).to have_css(".sort-container")
-    expect(campaign_landing_view).to have_select("Sort by", selected: "Ending soon")
+    it "sorts by distance" do
+      expect(campaign_landing_view).to have_select("Sort by", selected: "Distance")
+    end
+  end
+
+  context "without a location" do
+    let(:form) { Jobseekers::SearchForm.new(campaign_params.merge(landing_page: campaign_page)) }
+
+    context "with no results" do
+      let(:vacancies) { [] }
+
+      it "has no results" do
+        expect(campaign_landing_view).to have_css("h1", text: "John, find the right mathematics fake job for you")
+      end
+    end
+
+    it "contains the expected content and vacancies with personalized jobseeker name" do
+      expect(campaign_landing_view).to have_css("h1", text: "John, find the right mathematics fake job for you")
+
+      expect(campaign_landing_view).to have_css("#search-results")
+      expect(search_results).to have_link(recent_part_time_maths_job.job_title, href: job_path(recent_part_time_maths_job))
+      expect(search_results).to have_link(older_part_time_maths_job.job_title, href: job_path(older_part_time_maths_job))
+      expect(campaign_landing_view).to have_css(".sort-container")
+      expect(campaign_landing_view).to have_select("Sort by", selected: "Ending soon")
+    end
   end
 end

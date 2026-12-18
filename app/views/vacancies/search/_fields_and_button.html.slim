@@ -1,12 +1,12 @@
 .search-results-controls
 
-  - if local_assigns.fetch(:show_keyword, true)
+  - if show_keyword
     = render "vacancies/search/keyword", f: f
   - if @vacancies_search.organisation_slug.blank?
-    = render "vacancies/search/location", show_hint: false, f: f
+    = render "vacancies/search/location", show_hint: false, f: f, point_coordinates: point_coordinates
     = render "vacancies/search/current_location", target: "location-field"
     = render "vacancies/search/radius", f: f, wide: true
-  = f.hidden_field :sort_by, value: form.sort.sort_by
+  = f.hidden_field :sort_by, value: f.object.sort.sort_by
 
   .search-results-controls__submit
     = f.govuk_submit t("buttons.search"), class: "govuk-button"

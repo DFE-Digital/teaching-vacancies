@@ -114,6 +114,10 @@ Style/BlockDelimiters:
 Style/ClassAndModuleChildren:
   Enabled: false
 
+#  false positive in view
+Style/CollectionQuerying:
+  Enabled: false
+
 Style/Documentation:
   Enabled: false
 
