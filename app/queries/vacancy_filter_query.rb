@@ -14,7 +14,19 @@ class VacancyFilterQuery
 
   JOB_ROLES_FILTERS = %i[job_roles teaching_job_roles support_job_roles].freeze
 
+  # Organisation type filters used to be stored as their display text.
+  LEGACY_ORGANISATION_TYPES = {
+    "Academy" => "academy",
+    "Local authority maintained schools" => "local_authority",
+    "FE Colleges" => "fe_colleges",
+  }.freeze
+
   class << self
+    # Keeps job alerts and bookmarked searches saved with the old display text values working.
+    def map_legacy_organisation_types(organisation_types)
+      organisation_types.map { |organisation_type| LEGACY_ORGANISATION_TYPES.fetch(organisation_type, organisation_type) }
+    end
+
     def call(scope, filters)
       job_roles_scope = job_roles_filters(filters)
       scopes = FILTERS.slice(*filters.keys)
@@ -48,17 +60,18 @@ class VacancyFilterQuery
     end
 
     def organisation_type_filters(organisation_types)
+      organisation_types = map_legacy_organisation_types(organisation_types)
       selected_school_types = []
 
-      if organisation_types.include?("Academy")
+      if organisation_types.include?("academy")
         selected_school_types.push(School::ACADEMY_TYPE, School::FREE_SCHOOL_TYPE)
       end
 
-      if organisation_types.include?("Local authority maintained schools")
+      if organisation_types.include?("local_authority")
         selected_school_types << School::LA_SCHOOL_TYPE
       end
 
-      if organisation_types.include?("FE Colleges")
+      if organisation_types.include?("fe_colleges")
         selected_school_types << School::COLLEGE_SCHOOL_TYPE
       end
 

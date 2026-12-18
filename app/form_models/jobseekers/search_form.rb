@@ -70,7 +70,7 @@ class Jobseekers::SearchForm
     @quick_apply = params[:quick_apply] || []
     @working_patterns = params[:working_patterns] || []
     @organisation_slug = params[:organisation_slug]
-    @organisation_types = params[:organisation_types] || []
+    @organisation_types = VacancyFilterQuery.map_legacy_organisation_types(params[:organisation_types] || [])
     @school_types = params[:school_types] || []
   end
 

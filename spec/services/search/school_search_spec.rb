@@ -81,16 +81,16 @@ RSpec.describe Search::SchoolSearch do
       let(:local_authority_school) { create(:school, name: "local authority", school_type: "Local authority maintained schools") }
       let(:other_school) { create(:school, name: "local authority", school_type: "Other types") }
 
-      context "when organisation_types == ['Academy']" do
-        let(:organisation_types) { ["Academy"] }
+      context "when organisation_types == ['academy']" do
+        let(:organisation_types) { ["academy"] }
 
         it "will return academies and free schools" do
           expect(subject.organisations).to contain_exactly(academies, academy, free_school, free_schools)
         end
       end
 
-      context "when organisation_types == ['Local authority maintained schools']" do
-        let(:organisation_types) { ["Local authority maintained schools"] }
+      context "when organisation_types == ['local_authority']" do
+        let(:organisation_types) { ["local_authority"] }
 
         it "will return local authority maintained schools" do
           expect(subject.organisations).to contain_exactly(local_authority_school)
@@ -103,8 +103,8 @@ RSpec.describe Search::SchoolSearch do
         end
       end
 
-      context "when organisation_types includes both 'Academy' and 'Local authority maintained schools'" do
-        let(:organisation_types) { ["Academy", "Local authority maintained schools"] }
+      context "when organisation_types includes both 'academy' and 'local_authority'" do
+        let(:organisation_types) { ["academy", "local_authority"] }
         it "will return local authority maintained schools, academies and free schools" do
           expect(subject.organisations).to contain_exactly(academies, academy, free_school, free_schools, local_authority_school)
         end
@@ -182,7 +182,7 @@ RSpec.describe Search::SchoolSearch do
 
     let(:name) { "Bexleyheath Academy" }
     let(:location) { "Sevenoaks" }
-    let(:organisation_types) { ["Academy"] }
+    let(:organisation_types) { ["academy"] }
     let(:key_stage) { ["ks2"] }
     let(:job_availability) { "true" }
     let(:school_types) { ["special_school"] }

@@ -115,4 +115,12 @@ RSpec.describe SchoolSearchForm, type: :model do
       it { is_expected.to eq(expected_hash) }
     end
   end
+
+  describe "#organisation_types" do
+    let(:organisation_types) { ["Academy", "Local authority maintained schools"] }
+
+    it "maps legacy display text values to the current keys" do
+      expect(school_search_form.organisation_types).to eq(%w[academy local_authority])
+    end
+  end
 end

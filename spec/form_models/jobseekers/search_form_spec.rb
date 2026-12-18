@@ -94,4 +94,12 @@ RSpec.describe Jobseekers::SearchForm, type: :model do
       end
     end
   end
+
+  describe "#organisation_types" do
+    let(:params) { { organisation_types: ["FE Colleges", "academy"] } }
+
+    it "maps legacy display text values to the current keys" do
+      expect(subject.organisation_types).to eq(%w[fe_colleges academy])
+    end
+  end
 end

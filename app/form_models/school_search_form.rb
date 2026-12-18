@@ -28,13 +28,17 @@ class SchoolSearchForm < OrganisationSearchForm
 
   def organisation_type_options
     [
-      [I18n.t("helpers.label.publishers_job_listing_contract_information_form.organisation_type_options.academy"), "includes free schools"],
-      [I18n.t("helpers.label.publishers_job_listing_contract_information_form.organisation_type_options.local_authority"), nil],
+      ["academy", I18n.t("helpers.label.publishers_job_listing_contract_information_form.organisation_type_options.academy"), "includes free schools"],
+      ["local_authority", I18n.t("helpers.label.publishers_job_listing_contract_information_form.organisation_type_options.local_authority"), nil],
     ]
   end
 
   def school_type_options
     %w[faith_school special_school].map { |school_type| [school_type, I18n.t("organisations.filters.#{school_type}")] }
+  end
+
+  def organisation_types=(value)
+    super(VacancyFilterQuery.map_legacy_organisation_types(Array(value)))
   end
 
   def assign_attributes(new_attributes)
