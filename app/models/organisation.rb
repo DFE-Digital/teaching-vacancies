@@ -133,7 +133,6 @@ class Organisation < ApplicationRecord
     def ransackable_attributes(_auth_object = nil) # rubocop:disable Metrics/MethodLength
       %w[address
          county
-         description
          detailed_school_type
          email
          establishment_status

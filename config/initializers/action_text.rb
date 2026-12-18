@@ -3,10 +3,3 @@
 Rails.application.config.after_initialize do
   ActionText::ContentHelper.sanitizer = Rails::HTML4::Sanitizer.safe_list_sanitizer.new
 end
-
-# don't allow rich text to be searchable
-class ActionText::RichText < ApplicationRecord
-  def self.ransackable_attributes(_auth_object = nil)
-    []
-  end
-end
