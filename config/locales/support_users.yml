@@ -11,6 +11,7 @@ en:
       service_data_link: View service data
       jobs_link: View Mission Control Jobs dashboard
       ab_dash_link: View Field Test (A/B Tests) dashboard
+      admin_link: Active Admin
       api_clients_link: View ATS API clients
 
     fallback_sessions:

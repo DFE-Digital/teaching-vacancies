@@ -7,6 +7,7 @@ gem "actionmailer", RAILS_VERSION
 gem "actionpack", RAILS_VERSION
 gem "actionpack-action_caching"
 gem "actiontext", RAILS_VERSION
+gem "activeadmin-rails"
 gem "activejob", RAILS_VERSION
 gem "activemodel", RAILS_VERSION
 gem "activerecord", RAILS_VERSION
@@ -29,7 +30,7 @@ gem "aws-sdk-s3"
 gem "azure-blob", require: false
 gem "business_time"
 gem "chartkick"
-gem "devise"
+gem "devise", "< 5"
 gem "dfe-analytics", github: "DFE-Digital/dfe-analytics", tag: "v1.16.4"
 gem "discard", "~> 2.0"
 gem "draper"

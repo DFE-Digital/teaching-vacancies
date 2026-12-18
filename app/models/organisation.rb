@@ -108,7 +108,50 @@ class Organisation < ApplicationRecord
     through: 7,
   }
 
-  self.ignored_columns += %i[locality address3]
+  self.ignored_columns += %i[description locality address3]
+
+  # for ActiveAdmin
+  class << self
+    # simplecov:disable
+    def ransackable_associations(_auth_object = nil)
+      %w[logo_attachment
+         logo_blob
+         organisation_publisher_preferences
+         organisation_publishers
+         organisation_vacancies
+         photo_attachment
+         photo_blob
+         publisher_preferences
+         publisher_vacancies
+         publishers
+         rich_text_description
+         slugs
+         vacancies
+         vacancy_templates]
+    end
+
+    def ransackable_attributes(_auth_object = nil)
+      %w[address
+         county
+         detailed_school_type
+         establishment_status
+         group_type
+         local_authority_code
+         local_authority_within
+         maximum_age
+         minimum_age
+         name
+         phase
+         postcode
+         region
+         religious_character
+         school_type
+         town
+         uid
+         urn]
+    end
+    # simplecov:enable
+  end
 
   def live_group_vacancies
     Vacancy.none

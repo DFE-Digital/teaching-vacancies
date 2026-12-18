@@ -1,4 +1,7 @@
 Rails.application.routes.draw do
+  # devise_for :support_users, ActiveAdmin::Devise.config
+  ActiveAdmin.routes(self)
+
   mount Rswag::Ui::Engine => "/ats-api-docs"
   mount Rswag::Api::Engine => "/ats-api-docs"
 
