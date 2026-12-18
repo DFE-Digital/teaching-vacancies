@@ -290,7 +290,6 @@ GEM
       websocket-driver (~> 0.7)
     ffaker (2.25.0)
     ffi (1.17.4-arm64-darwin)
-    ffi (1.17.4-x86_64-linux-gnu)
     field_test (1.0.0)
       activerecord (>= 7.2)
       browser (>= 2)
@@ -341,8 +340,6 @@ GEM
     google-cloud-errors (1.7.1)
     google-logging-utils (0.2.2)
     google-protobuf (4.37.0-arm64-darwin)
-      rake (~> 13.3)
-    google-protobuf (4.37.0-x86_64-linux-gnu)
       rake (~> 13.3)
     googleauth (1.17.10)
       faraday (>= 1.0, < 3.a)
@@ -539,8 +536,6 @@ GEM
     nio4r (2.7.5)
     nokogiri (1.19.7-arm64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.7-x86_64-linux-gnu)
-      racc (~> 1.4)
     noticed (3.2.0)
       rails (>= 7.1.0)
     notiffany (0.1.3)
@@ -608,7 +603,6 @@ GEM
       hashery (~> 2.0)
       ttfunk
     pg (1.7.1-arm64-darwin)
-    pg (1.7.1-x86_64-linux)
     pg_search (2.4.0)
       activerecord (>= 8.0)
       activesupport (>= 8.0)
@@ -847,8 +841,6 @@ GEM
     rubyzip (3.7.1)
     sass-embedded (1.109.0-arm64-darwin)
       google-protobuf (~> 4.31)
-    sass-embedded (1.109.0-x86_64-linux-gnu)
-      google-protobuf (~> 4.31)
     securerandom (0.4.1)
     selenium-webdriver (4.54.0)
       base64 (~> 0.2)
@@ -1017,7 +1009,6 @@ PLATFORMS
   arm64-darwin-23
   arm64-darwin-25
   arm64-darwin-27
-  x86_64-linux
 
 DEPENDENCIES
   actionmailer (< 8.2)
@@ -1177,7 +1168,7 @@ CHECKSUMS
   actiontext (8.1.4.1) sha256=fb59611dc16e2b6bbfcec66793acfae6cdd64b1e35ef3f9175424f31e62c38da
   actionview (8.1.4.1) sha256=d25b4d9cf8d0c0195ffcfe8b2cf3fcbe6fea54fd7c17f1a9cb8182881463f12b
   active_storage_validations (4.1.1) sha256=0975eb88921bf6095b4b9ea9f9cd1187e873f8952c2b77132bb362bd0f3d6a0f
-  activeadmin-rails (1.8.0) sha256=583e4aa65048ae493a6d57142a156b2c9ecf3661d662ceae9007748486d470db
+  activeadmin-rails (1.8.0)
   activejob (8.1.4.1) sha256=82c4c9311ea1016d5f7f134a0c5f9b6527cad5a6237f5f3f60aa17984ef36229
   activemodel (8.1.4.1) sha256=063caf105372fbc98b2d789e4be23de63ac5c043f7d9330f04e2caddb7012805
   activemodel-serializers-xml (1.0.3) sha256=fa1b16305e7254cc58a59c68833e3c0a593a59c8ab95d3be5aaea7cd9416c397
@@ -1191,7 +1182,7 @@ CHECKSUMS
   aes_key_wrap (1.1.0) sha256=b935f4756b37375895db45669e79dfcdc0f7901e12d4e08974d5540c8e0776a5
   afm (1.0.1) sha256=4fc98c6ea9cad60c25ae12bad517513b0d6fdbedc099e25be88bf47977b7d879
   amazing_print (3.0.0) sha256=2ceb5886e9b3593a7af357eb819b198fe65c982a30cda37914ccef30ba346bbe
-  arbo (1.3.1) sha256=c31e90585f1d66a13f0182831970c97eb42bc0625afd46f62e3bab73e6261b3a
+  arbo (1.3.1)
   array_enum (1.6.0) sha256=ec5c2a1c7ccb2bae6f78664f887b1ab095253a10dd4a3d6d3f0bf1e14b9fbfb5
   ast (2.4.3) sha256=954615157c1d6a382bc27d690d973195e79db7f55e9765ac7c481c60bdb4d383
   attr_required (1.0.2) sha256=f0ebfc56b35e874f4d0ae799066dbc1f81efefe2364ca3803dc9ea6a4de6cb99
@@ -1236,7 +1227,7 @@ CHECKSUMS
   cssbundling-rails (1.4.3) sha256=53aecd5a7d24ac9c8fcd92975acd0e830fead4ee4583d3d3d49bb64651946e41
   csv (3.3.7) sha256=15a3f16f6628da8664d455eb634e7f22031bcf53044923caf56975109e71b9f8
   cuprite (0.21) sha256=fa5b3232fda92d15eaf6a5404eefee4c7289aac33acd1e20462d1850e9bc58bf
-  dartsass-rails (0.5.1) sha256=f19510fb1b29c76c1739a06954d615f1d20ad653b6fc668dd7c68542bb303a1a
+  dartsass-rails (0.5.1)
   database_consistency (2.1.3) sha256=d9efd931e951132f3941b048ed43787adb876d4269e2d72ded6b0b79c534e37e
   date (3.7.0) sha256=8676f1f164308c4c8f93d7123559f3b7ac05663e91d19787b1b511d7fa78cbd0
   debug (1.11.1) sha256=2e0b0ac6119f2207a6f8ac7d4a73ca8eb4e440f64da0a3136c30343146e952b6
@@ -1270,7 +1261,6 @@ CHECKSUMS
   ferrum (0.21.0) sha256=7e86981a13c8aad62d31dfb9d44894e071aadc7a09f3b913f19df6be1fe68b5e
   ffaker (2.25.0) sha256=e485c5adf8195aac55662875b7f515469bca46d77b60d0e7d08db6861bcbec40
   ffi (1.17.4-arm64-darwin) sha256=19071aaf1419251b0a46852abf960e77330a3b334d13a4ab51d58b31a937001b
-  ffi (1.17.4-x86_64-linux-gnu) sha256=9d3db14c2eae074b382fa9c083fe95aec6e0a1451da249eab096c34002bc752d
   field_test (1.0.0) sha256=8a6f10d3791cbb2d48fc3dbda1fe8f8b3f3231ff1c2bd9866ae06204397cf9b6
   formatador (1.2.3) sha256=19fa898133c2c26cdbb5d09f6998c1e137ad9427a046663e55adfe18b950d894
   formtastic (6.0.0) sha256=c398906b65978fec3d045d6792f82cf9641f086ac9f17357b2b382f723126165
@@ -1288,8 +1278,7 @@ CHECKSUMS
   google-cloud-env (2.4.3) sha256=e135d0701a6c9b8622e966a2ac98c55907819ef7be5196aa192e1836bf2d699a
   google-cloud-errors (1.7.1) sha256=818bcf30998d10f28f30532a2595b49438cb7abf42f6ac495843078839987207
   google-logging-utils (0.2.2) sha256=ad2436ef22e918e2b1c3ad2bbaf5949f42f5389d49fd37e41b43bbdd3068e27c
-  google-protobuf (4.37.0-arm64-darwin) sha256=3bc38a326e9cf10aaf9dec6088cda6bfd5e59d9b8a1b5c4c2999965752710a46
-  google-protobuf (4.37.0-x86_64-linux-gnu) sha256=53aeb6985838d39d7ef07afe046adac0b8d7f140b66db829c1a93583b2432596
+  google-protobuf (4.37.0-arm64-darwin)
   googleauth (1.17.10) sha256=c5b546ae7de156e32d6bc7830505c4fa7ccdad11c65ecf078d617f6c30f047b9
   govuk-components (6.6.0) sha256=99edf19e81f7560fdc752b709a8b661d379a92074f2186ac4c9eaddcffbae308
   govuk_design_system_formbuilder (6.6.0) sha256=f4f60620989b50beec1e8f6d1af4b3065a48cb1a86ebb6d01689b676ea9370c4
@@ -1363,7 +1352,6 @@ CHECKSUMS
   net-ssh (8.2.0) sha256=9ccb5e49b007a7d0050980c708e3f178769edfe710379a5d92d32fa97eda31c3
   nio4r (2.7.5) sha256=6c90168e48fb5f8e768419c93abb94ba2b892a1d0602cb06eef16d8b7df1dca1
   nokogiri (1.19.7-arm64-darwin) sha256=f27d7f25f4873fbc3aa35a2cc2fb680c98555fec1925348da439d0869d541142
-  nokogiri (1.19.7-x86_64-linux-gnu) sha256=25865ccb462f714e712fdf8906fde07849cb6704a808e3d629d75baa5af5dd3b
   noticed (3.2.0) sha256=a62fdda04e94ce59743f7c45039de5ab11f5bfd6e10b56d3a4d4c9b9b27ad489
   notiffany (0.1.3) sha256=d37669605b7f8dcb04e004e6373e2a780b98c776f8eb503ac9578557d7808738
   notifications-ruby-client (6.5.1) sha256=d6289c07f3e1228c90c55f4d599e1a4bbf1e276c47dafc65d2308ff234945d74
@@ -1390,7 +1378,6 @@ CHECKSUMS
   pdf-inspector (1.3.0) sha256=fc107579d6f29b636e2da3d6743479b2624d9e390bf2d84beef8fd4ebe1a05bd
   pdf-reader (2.16.0) sha256=bf1b5564c085264d8279bde3cf1467778b75841494d20c0fe7da3dad475f3732
   pg (1.7.1-arm64-darwin) sha256=5b50373b222910a1020da446e1536c6628824b6588644dcc29e070cb245d5502
-  pg (1.7.1-x86_64-linux) sha256=38fb454ea0858eb76585c93807bfc4c7660d8edca7f098cdb422368511ba5c2f
   pg_search (2.4.0) sha256=8b0b518aad9d0dcb507f7de35c0145d495c0dbe3c6e0babeeb3b226b5981ccaf
   pp (0.6.4) sha256=dfcb0fce700c41456265922884f9fe195d7fbb0674a3578e6c0f69588e82b570
   prawn (2.5.0) sha256=f4e20e3b4f30bf5b9ae37dad15eb421831594553aa930b2391b0fa0a99c43cb6
@@ -1469,8 +1456,7 @@ CHECKSUMS
   ruby-progressbar (1.13.0) sha256=80fc9c47a9b640d6834e0dc7b3c94c9df37f08cb072b7761e4a71e22cff29b33
   ruby2_keywords (0.0.5) sha256=ffd13740c573b7301cf7a2e61fc857b2a8e3d3aff32545d6f8300d8bae10e3ef
   rubyzip (3.7.1) sha256=483aa0f698822a290c0edf2aee6f41bc80870878cb5cd74af03b48d006c85e9e
-  sass-embedded (1.109.0-arm64-darwin) sha256=200cddff1a57168386325a13c4978b7e73950c8b98a080f35e01a05d44b84a89
-  sass-embedded (1.109.0-x86_64-linux-gnu) sha256=df1ce21d3791a616456c31b29c63379b679eed65fe0f7b65c3e4906f0be387f7
+  sass-embedded (1.109.0-arm64-darwin)
   securerandom (0.4.1) sha256=cc5193d414a4341b6e225f0cb4446aceca8e50d5e1888743fac16987638ea0b1
   selenium-webdriver (4.54.0) sha256=05d70985b35d340db8d9d976ef5ed6e4559f2fad849f44359cc83d9c46698f7d
   semantic_logger (5.4.0) sha256=93039395bee1b7c39fccaf0290084a4293cb1fea174ca0b41c5c2cc3d0af1a29
