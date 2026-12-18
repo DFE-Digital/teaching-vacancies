@@ -118,6 +118,12 @@ if ENV.fetch("COVERAGE", 0).to_i.positive?
       skip "app/views/posts/#{l}.html.slim"
     end
 
+    # ignore active admin files
+    admin_files = %w[dashboard]
+    admin_files.each do |f|
+      skip "app/admin/#{f}.rb"
+    end
+
     # Each group will be displayed in the report as its own Tab.
     group "Components", "app/components"
     group "Queries", "app/queries"
