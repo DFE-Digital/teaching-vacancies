@@ -111,8 +111,9 @@ class Organisation < ApplicationRecord
   self.ignored_columns += %i[locality address3]
 
   # for ActiveAdmin
-  def self.ransackable_associations(_auth_object = nil)
-    %w[logo_attachment
+  class << self
+    def ransackable_associations(_auth_object = nil)
+      %w[logo_attachment
        logo_blob
        organisation_publisher_preferences
        organisation_publishers
@@ -126,6 +127,7 @@ class Organisation < ApplicationRecord
        slugs
        vacancies
        vacancy_templates]
+    end
   end
 
   def live_group_vacancies
