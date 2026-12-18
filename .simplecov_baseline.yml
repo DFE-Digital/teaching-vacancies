@@ -2446,10 +2446,10 @@ app/helpers/status_tag_helper.rb:
     missed: 0
 app/helpers/vacancies_helper.rb:
   lines:
-    percent: 95.18
+    percent: 95.4
     missed: 8
   branches:
-    percent: 91.89
+    percent: 92.3
     missed: 6
 app/helpers/vacancies_options_helper.rb:
   lines:
@@ -3036,6 +3036,13 @@ app/models/concerns/database_indexable.rb:
   lines:
     percent: 88.23
     missed: 2
+  branches:
+    percent: 100.0
+    missed: 0
+app/models/concerns/encrypted_fields_plaintext_mirror.rb:
+  lines:
+    percent: 100.0
+    missed: 0
   branches:
     percent: 100.0
     missed: 0
@@ -3761,6 +3768,27 @@ app/services/document_preview_service/job_application_sample.rb:
     percent: 100.0
     missed: 0
 app/services/email_address_audit.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+app/services/encrypted_fields.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+app/services/encrypted_fields/backfill.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+app/services/encrypted_fields/verification.rb:
   lines:
     percent: 100.0
     missed: 0
@@ -7563,10 +7591,10 @@ app/views/vacancies/campaign_landing_page.html.slim:
     missed: 12
 app/views/vacancies/index.html.slim:
   lines:
-    percent: 97.5
+    percent: 98.14
     missed: 1
   branches:
-    percent: 90.0
+    percent: 92.3
     missed: 2
 app/views/vacancies/listing/_banner.html.slim:
   lines:
@@ -7673,6 +7701,13 @@ app/views/vacancies/search/_filters.html.slim:
   branches:
     percent: 50.0
     missed: 7
+app/views/vacancies/search/_filters_toggle_button.html.slim:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
 app/views/vacancies/search/_job_roles_filters.html.slim:
   lines:
     percent: 100.0
@@ -7884,6 +7919,13 @@ lib/tasks/data.rake:
     percent: 100.0
     missed: 0
 lib/tasks/discard_invalid_subscriptions.rake:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+lib/tasks/encrypted_fields.rake:
   lines:
     percent: 100.0
     missed: 0

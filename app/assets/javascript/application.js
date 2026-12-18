@@ -35,6 +35,7 @@ import LocationFinderController from './js_components/locationFinder/locationFin
 import ManageQualificationsController from './js_components/manageQualifications/manageQualifications';
 import MultiSelectController from './js_components/multiSelect/multiSelect';
 import PanelController from './js_components/panel/panel';
+import SearchSummaryController from './js_components/searchSummary/searchSummary';
 import ShowHiddenContentController from './js_components/showHiddenContent/showHiddenContent';
 import TrackedLinkController from './js_components/trackedLink/trackedLink';
 import UtilsController from './js_components/utils';
@@ -75,6 +76,7 @@ application.register('map', MapController);
 application.register('map-sidebar', MapSidebarController);
 application.register('panel', PanelController);
 application.register('searchable-collection', SearchableCollectionComponent);
+application.register('search-summary', SearchSummaryController);
 application.register('editor', EditorController);
 application.register('editor-preview', EditorPreviewController);
 application.register('show-hidden-content', ShowHiddenContentController);

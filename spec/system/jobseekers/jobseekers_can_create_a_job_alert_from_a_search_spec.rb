@@ -157,7 +157,7 @@ RSpec.describe "Jobseekers can create a job alert from a search", :stub_google_m
 
     scenario "successfully reaches the new job alert page after filtering by colleges" do
       expect(page).to have_content(college.name)
-      click_on I18n.t("subscriptions.link.text")
+      first(:link, I18n.t("subscriptions.link.text")).click
       expect(page).to have_content(I18n.t("subscriptions.new.title"))
     end
   end

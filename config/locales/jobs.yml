@@ -81,6 +81,10 @@ en:
       - Schools have listed %{count} jobs but they have since expired.
 
     search:
+      filters_toggle:
+        zero: Filters
+        one: Filters (%{count})
+        other: Filters (%{count})
       keyword: Keywords
       keyword_ect_hint: >-
         Tell us what teaching job you’re looking for and what kind of school you’d like to teach in.
@@ -109,6 +113,15 @@ en:
       sorted_by_expires_at: "Jobs (%{count}) ending soon"
       sorted_by_expires_at_non_default: "Jobs (%{count}) ending soon"
       sorted_by_distance: "Jobs (%{count}) sorted by distance"
+    search_summary:
+      change: Change search
+      empty: Search by keyword or location
+      empty_keyword_only: Search by keyword
+      label: "Your search: "
+      within_miles:
+        one: within %{count} mile
+        other: within %{count} miles
+    search_location_heading: Jobs in or near %{location}
 
     legacy_job_alert:
       link: Receive a job alert

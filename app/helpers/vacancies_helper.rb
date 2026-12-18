@@ -5,6 +5,8 @@ module VacanciesHelper
 
   WORD_EXCEPTIONS = %w[and the of upon].freeze
 
+  SEARCH_SUMMARY_SEPARATOR = " · ".freeze
+
   TAG_COLOURS = {
     published: "green",
     draft: "grey",
@@ -253,6 +255,16 @@ module VacanciesHelper
     else
       :draft
     end
+  end
+
+  def search_summary_text(vacancies_search)
+    parts = [vacancies_search.keyword.presence]
+    if vacancies_search.organisation_slug.blank? && vacancies_search.location.present?
+      parts << vacancies_search.location
+      radius = vacancies_search.radius.to_i
+      parts << t("jobs.search_summary.within_miles", count: radius) if radius.positive?
+    end
+    parts.compact.join(SEARCH_SUMMARY_SEPARATOR).presence
   end
 
   def organisation_type_options
