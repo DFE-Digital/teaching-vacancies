@@ -95,8 +95,6 @@ class Organisation < ApplicationRecord
 
   validates :email, email_address: true, if: -> { email_changed? } # Allows data created prior to validation to still be valid
 
-  alias_attribute :data, :gias_data
-
   enum :phase, {
     not_applicable: 0,
     nursery: 1,

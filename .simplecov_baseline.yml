@@ -2397,11 +2397,11 @@ app/helpers/notify_views_helper.rb:
     missed: 0
 app/helpers/organisations_helper.rb:
   lines:
-    percent: 90.54
-    missed: 7
+    percent: 91.89
+    missed: 6
   branches:
-    percent: 76.19
-    missed: 10
+    percent: 78.57
+    missed: 9
 app/helpers/pagination_helper.rb:
   lines:
     percent: 100.0
@@ -3039,6 +3039,13 @@ app/models/concerns/database_indexable.rb:
   branches:
     percent: 100.0
     missed: 0
+app/models/concerns/encrypted_fields_plaintext_mirror.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
 app/models/concerns/malware_scannable.rb:
   lines:
     percent: 100.0
@@ -3293,7 +3300,7 @@ app/models/option.rb:
     missed: 0
 app/models/organisation.rb:
   lines:
-    percent: 98.16
+    percent: 98.14
     missed: 2
   branches:
     percent: 100.0
@@ -3761,6 +3768,27 @@ app/services/document_preview_service/job_application_sample.rb:
     percent: 100.0
     missed: 0
 app/services/email_address_audit.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+app/services/encrypted_fields.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+app/services/encrypted_fields/backfill.rb:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+app/services/encrypted_fields/verification.rb:
   lines:
     percent: 100.0
     missed: 0
@@ -5834,11 +5862,11 @@ app/views/omniauth_callbacks/unsupported_establishment_type.html.slim:
     missed: 0
 app/views/organisations/_organisation.html.slim:
   lines:
-    percent: 93.81
-    missed: 6
+    percent: 98.96
+    missed: 1
   branches:
-    percent: 82.5
-    missed: 7
+    percent: 85.0
+    missed: 6
 app/views/organisations/_vacancy_field.html.slim:
   lines:
     percent: 100.0
@@ -6226,8 +6254,8 @@ app/views/publishers/new_features/reminder.html.slim:
     missed: 0
 app/views/publishers/organisations/_organisation.html.slim:
   lines:
-    percent: 95.16
-    missed: 3
+    percent: 100.0
+    missed: 0
   branches:
     percent: 83.33
     missed: 3
@@ -7884,6 +7912,13 @@ lib/tasks/data.rake:
     percent: 100.0
     missed: 0
 lib/tasks/discard_invalid_subscriptions.rake:
+  lines:
+    percent: 100.0
+    missed: 0
+  branches:
+    percent: 100.0
+    missed: 0
+lib/tasks/encrypted_fields.rake:
   lines:
     percent: 100.0
     missed: 0

@@ -276,8 +276,8 @@ RSpec.describe Organisation do
     let(:independent_special_school) { create(:school, establishment_status: "Open", detailed_school_type: "Other independent special school") }
     let(:higher_education_school) { create(:school, establishment_status: "Open", detailed_school_type: "Higher education institutions") }
     let(:welsh_school) { create(:school, establishment_status: "Open", detailed_school_type: "Welsh establishment") }
-    let(:registered_trust) { create(:trust) }
-    let!(:unregistered_trust) { create(:trust) }
+    let(:registered_trust) { create(:trust, name: "Reg Trust") }
+    let!(:unregistered_trust) { create(:trust, name: "Unreg Trust") }
     let!(:closed_trust) { create(:trust, establishment_status: "Closed", gias_data: { "Group Status" => "Closed" }) }
 
     before do
@@ -294,7 +294,8 @@ RSpec.describe Organisation do
     end
 
     it "does not return closed trusts or closed or out-of-scope schools" do
-      expect(Organisation.visible_to_jobseekers).to contain_exactly(open_school, registered_trust, unregistered_trust, fe_school)
+      expect(Organisation.visible_to_jobseekers.map(&:name))
+        .to match_array([open_school, registered_trust, unregistered_trust, fe_school].map(&:name))
     end
   end
 
