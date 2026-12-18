@@ -114,19 +114,19 @@ class Organisation < ApplicationRecord
   class << self
     def ransackable_associations(_auth_object = nil)
       %w[logo_attachment
-       logo_blob
-       organisation_publisher_preferences
-       organisation_publishers
-       organisation_vacancies
-       photo_attachment
-       photo_blob
-       publisher_preferences
-       publisher_vacancies
-       publishers
-       rich_text_description
-       slugs
-       vacancies
-       vacancy_templates]
+         logo_blob
+         organisation_publisher_preferences
+         organisation_publishers
+         organisation_vacancies
+         photo_attachment
+         photo_blob
+         publisher_preferences
+         publisher_vacancies
+         publishers
+         rich_text_description
+         slugs
+         vacancies
+         vacancy_templates]
     end
   end
 
