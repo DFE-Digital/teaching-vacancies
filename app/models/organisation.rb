@@ -108,7 +108,7 @@ class Organisation < ApplicationRecord
     through: 7,
   }
 
-  self.ignored_columns += %i[locality address3]
+  self.ignored_columns += %i[description locality address3]
 
   # for ActiveAdmin
   class << self
@@ -130,7 +130,7 @@ class Organisation < ApplicationRecord
          vacancy_templates]
     end
 
-    def ransackable_attributes(_auth_object = nil) # rubocop:disable Metrics/MethodLength
+    def ransackable_attributes(_auth_object = nil)
       %w[address
          county
          detailed_school_type
