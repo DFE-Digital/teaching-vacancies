@@ -81,7 +81,7 @@ section#job-details class="govuk-!-margin-bottom-5"
     .govuk-body.editor-rendered-content == vacancy.flexi_working
 
   h2.govuk-heading-m = t("jobseekers.job_applications.further_details.heading")
-  .govuk_body = t("jobseekers.job_applications.further_details.dbs_check_info")
+  .govuk-body = t("jobseekers.job_applications.further_details.dbs_check_info")
   = govuk_inset_text text: t("vacancies.sponsorship_available.#{vacancy.visa_sponsorship_available}")
   .govuk-body = t("vacancies.international_teacher_advice.text_html", link: tracked_link_to(t("vacancies.international_teacher_advice.link"), "https://getintoteaching.education.gov.uk/non-uk-teachers", link_type: :international_teacher_advice_link_job_listing))
   .govuk-body == vacancy.further_details
