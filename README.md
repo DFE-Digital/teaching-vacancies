@@ -67,6 +67,7 @@ tech lead to do that and also [complete the other onboarding steps](documentatio
 * [BAU tasks](/documentation/operations/maintenance/bau-tasks.md)
 * [Disaster Recovery](/documentation/operations/maintenance/disaster-recovery.md)
 * [Maintenance Mode](/documentation/operations/maintenance/maintenance-mode.md)
+* [Emergency shutdown](/documentation/operations/maintenance/emergency-shutdown.md)
 * [Offline Site](/documentation/operations/maintenance/offline-site.md)
 * [Application secrets](/documentation/operations/maintenance/application-secrets.md)
 * [User Support Requests](/documentation/operations/maintenance/support-requests.md)

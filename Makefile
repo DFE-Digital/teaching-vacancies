@@ -331,7 +331,7 @@ show-service: get-cluster-credentials ## Show current deployment replica counts
 	$(if $(env), , $(error Missing <env>. Usage: "make <env> show-service"))
 	@echo "=== Deployment status for $(env) ==="
 	kubectl -n $(azure_namespace) get deployment teaching-vacancies-$(env) -o=jsonpath='{.metadata.name}: {.spec.replicas} replicas{"\n"}'
-	kubectl -n $(azure_namespace) get deployment teaching-vacancies-worker-$(env) -o=jsonpath='{.metadata.name}: {.spec.replicas} replicas{"\n"}'
+	kubectl -n $(azure_namespace) get deployment teaching-vacancies-$(env)-solid-queue-worker -o=jsonpath='{.metadata.name}: {.spec.replicas} replicas{"\n"}'
 
 # make qa scale-app REPLICAS=0
 .PHONY: scale-app
@@ -345,7 +345,35 @@ scale-app: get-cluster-credentials ## Scale the web app deployment
 scale-worker: get-cluster-credentials ## Scale the worker deployment
 	$(if $(env), , $(error Missing <env>. Usage: "make <env> scale-worker REPLICAS=<n>"))
 	$(if $(REPLICAS), , $(error Missing REPLICAS. Usage: "make <env> scale-worker REPLICAS=<n>"))
-	kubectl -n $(azure_namespace) scale deployment/teaching-vacancies-worker-$(env) --replicas=$(REPLICAS)
+	kubectl -n $(azure_namespace) scale deployment/teaching-vacancies-$(env)-solid-queue-worker --replicas=$(REPLICAS)
+
+# The worker deployment is named by the terraform module as <service>-<env>-<name>, see terraform/app/modules/paas/aks_application.tf
+# make review pr_id=5432 emergency-stop
+# make production emergency-stop CONFIRM_PRODUCTION=YES
+# See documentation/operations/maintenance/emergency-shutdown.md
+.PHONY: emergency-stop
+emergency-stop: get-cluster-credentials ## EMERGENCY: scale web and worker to 0. Data is kept, any deploy undoes it
+	$(if $(env), , $(error Missing <env>. Usage: "make <env> emergency-stop"))
+	kubectl -n $(azure_namespace) scale deployment/teaching-vacancies-$(env) deployment/teaching-vacancies-$(env)-solid-queue-worker --replicas=0
+	@echo
+	kubectl -n $(azure_namespace) get deployment teaching-vacancies-$(env) teaching-vacancies-$(env)-solid-queue-worker
+	@echo
+	@echo "!!! $(env) is STOPPED: web and worker are at 0 replicas."
+	@echo "!!! Any merge or deploy will bring it back. Keep the deploy freeze in place."
+	@echo "!!! Restore with the same command and arguments, replacing emergency-stop with emergency-restore."
+
+# make review pr_id=5432 emergency-restore
+# make production emergency-restore CONFIRM_PRODUCTION=YES
+# Replica counts come from the environment's tfvars file, defaulting to 1 like terraform/app/variables.tf
+.PHONY: emergency-restore
+emergency-restore: get-cluster-credentials ## Restore web and worker replicas after emergency-stop
+	$(if $(env), , $(error Missing <env>. Usage: "make <env> emergency-restore"))
+	kubectl -n $(azure_namespace) scale deployment/teaching-vacancies-$(env) --replicas=$$(jq -r '.aks_web_app_instances // 1' terraform/workspace-variables/$(var_file).tfvars.json)
+	kubectl -n $(azure_namespace) scale deployment/teaching-vacancies-$(env)-solid-queue-worker --replicas=$$(jq -r '.aks_worker_app_instances // 1' terraform/workspace-variables/$(var_file).tfvars.json)
+	@echo
+	kubectl -n $(azure_namespace) get deployment teaching-vacancies-$(env) teaching-vacancies-$(env)-solid-queue-worker
+	@echo
+	@echo "$(env) is restoring. Pods take a while to start, so READY can show 0 at first. Then check the /check page."
 
 ##@ Help
 

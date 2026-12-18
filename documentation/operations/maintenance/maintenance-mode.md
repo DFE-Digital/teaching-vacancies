@@ -1,5 +1,8 @@
 # Maintenance mode
 
+> Maintenance mode only swaps the public page: the application and worker keep running behind it. To take the
+> service down completely, see [Emergency shutdown](emergency-shutdown.md).
+
 The application has a github action to enable maintenance mode in 'actions/workflows/maintenance.yml'
 
 ### Enable Maintenance mode
