@@ -27,12 +27,14 @@ kubectl apply -n ${NAMESPACE} -f maintenance_page/manifests/${CONFIG}/ingress_ex
 echo Configure internal ingress to point at the maintenance app
 kubectl apply -n ${NAMESPACE} -f maintenance_page/manifests/${CONFIG}/ingress_internal_to_maintenance.yml
 
-echo Create temp ingress
-kubectl apply -n ${NAMESPACE} -f maintenance_page/manifests/${CONFIG}/ingress_temp_to_main.yml
-
-# Retrieve the teacherservices.cloud internal domain from the temp ingress manifest
-TEMP_URL=$(awk '/name:.*cloud/ {print $2}' ./maintenance_page/manifests/${CONFIG}/ingress_temp_to_main.yml)
-
-echo
 echo Maintenance page enabled at main URL
-echo Application available for testing at https://${TEMP_URL}
+if [[ "${TEMP_ROUTE:-true}" == "true" ]]; then
+  echo Create temp ingress
+  kubectl apply -n ${NAMESPACE} -f maintenance_page/manifests/${CONFIG}/ingress_temp_to_main.yml
+  # Retrieve the teacherservices.cloud internal domain from the temp ingress manifest
+  TEMP_URL=$(awk '/name:.*cloud/ {print $2}' ./maintenance_page/manifests/${CONFIG}/ingress_temp_to_main.yml)
+  echo Application available for testing at https://${TEMP_URL}
+else
+  kubectl -n ${NAMESPACE} delete --ignore-not-found=true -f maintenance_page/manifests/${CONFIG}/ingress_temp_to_main.yml
+  echo Temporary maintenance route not created or removed
+fi

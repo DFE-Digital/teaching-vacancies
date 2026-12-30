@@ -225,13 +225,17 @@ maintenance-image-push:
 
 maintenance-fail-over: get-cluster-credentials
 	$(eval export CONFIG)
+	$(eval export TEMP_ROUTE)
 	./maintenance_page/scripts/failover.sh
+	$(if $(filter true,$(STOP_SERVICE)),make ci ${CONFIG} scale-app env=${CONFIG} REPLICAS=0,)
 
 # make qa enable-maintenance
 enable-maintenance: maintenance-image-push maintenance-fail-over
 
 disable-maintenance: get-cluster-credentials
 	$(eval export CONFIG)
+	$(eval REPLICAS=$(shell jq -r '.aks_web_app_instances // 1' terraform/workspace-variables/${var_file}.tfvars.json)) make ci ${CONFIG} scale-app env=${CONFIG} REPLICAS=${REPLICAS}
+	kubectl -n "$$(jq -r '.namespace' terraform/workspace-variables/${var_file}.tfvars.json)" rollout status deployment/teaching-vacancies-${CONFIG} --timeout=300s
 	./maintenance_page/scripts/failback.sh
 
 # make review pr_id=5432 railsc
